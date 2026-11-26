@@ -9,5 +9,5 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 - Add to what exists; don't rewrite cards he likes. The A7 II has no "ISO AUTO Min. SS".
 - After any change, bump the `CACHE` name in `sw.js` (e.g. field-cards-v3). The app opens from its saved copy first and fetches updates in the background, so he sees a change on the second open with service.
 - Fonts are bundled in `fonts/` (no Google Fonts in the app) so nothing external is needed offline. The footer shows "Saved on this phone" when the offline copy exists.
-- Each tab is split into views at its `.sec` headings (chips built in JS; SHORT maps long headings to chip labels). Notes with lists fold. Search box filters every card. Keep new content inside a `sec(...)` section.
+- Each tab is split into views at its `.sec` headings (chips built in JS; SHORT maps long headings to chip labels). Tips and notes always show in full (he wants nothing hidden). Search box filters every card. Keep new content inside a `sec(...)` section.
 - Run `node --check` on the extracted script before pushing.
