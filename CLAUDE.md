@@ -5,6 +5,7 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 
 ## How to update
 - All content lives in `index.html` (data arrays near the top of the script: SETUPS, NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, DOF...).
+- `slot: "1"` on a setup card shows a "Saved on dial 1" pill; only mark slots Kody has actually saved (slot 1 = Holiday table, as of Nov 2026).
 - Setup cards: `ma: true` = Manual + Auto ISO, `m: true` = full Manual, neither = Aperture priority.
 - Add to what exists; don't rewrite cards he likes. The A7 II has no "ISO AUTO Min. SS".
 - After any change, bump the `CACHE` name in `sw.js` (e.g. field-cards-v3). The app opens from its saved copy first and fetches updates in the background, so he sees a change on the second open with service.

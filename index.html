@@ -338,6 +338,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   text-transform: uppercase;
   color: var(--muted);
 }
+.setup .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.mode.saved { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .setup p.tip {
   margin: 4px 0 0;
   display: -webkit-box;
@@ -458,7 +460,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   ];
 
   var INDOOR_SETUPS = [
-    { n: "Holiday table, people eating and talking", ma: true, ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+    { n: "Holiday table, people eating and talking", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
       t: "Face Detection on. Stand with the window behind you so it lights their faces. Step to f/4 when two people at different distances share the frame." },
     { n: "Kitchen chaos: carving, mashing, pouring", ma: true, ap: "f/2.8–4", iso: "100–3200", ss: "1/400", af: "AF-C · Cont Hi",
       t: "Hands move fastest. Shoot short bursts and keep the sharpest frame." },
@@ -538,7 +540,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   ];
 
   var SLOTS = [
-    ["1", "People indoors", "Holiday table card: Manual, f/2.8, 1/250, Auto ISO 100–3200, AF-C, Wide, Face Detection on, Cont Hi."],
+    ["1", "People indoors", "Saved. Holiday table card: Manual, f/2.8, 1/250, Auto ISO 100–3200, AF-C, Wide, Face Detection on, Cont Hi."],
     ["2", "People moving outdoors", "Kids and dogs card: Manual, f/4, 1/1000, Auto ISO 100–6400, AF-C, Cont Hi."],
     ["M1", "Landscapes and hikes", "Aperture priority, f/8, Auto ISO 100–800, AF-S, Single."],
     ["M2", "Low light, handheld", "Manual, f/2, 1/125, Auto ISO 100–6400, AF-S, Single."]
@@ -616,7 +618,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       '<div class="stat"><small>Aperture</small><strong>' + s.ap + '</strong></div>' +
       '<div class="stat"><small>' + (s.m ? 'ISO' : 'Auto ISO') + '</small><strong>' + s.iso + '</strong></div>' +
       '<div class="stat"><small>Shutter</small><strong>' + s.ss + '</strong></div>' +
-      '</div><div class="focus"><span><small>Focus</small>' + s.af + '</span><span class="mode">' + mode + '</span></div><p class="tip">' + s.t + '</p></div>';
+      '</div><div class="focus"><span><small>Focus</small>' + s.af + '</span><span class="pills">' + (s.slot ? '<span class="mode saved">Saved on dial ' + s.slot + '</span>' : '') + '<span class="mode">' + mode + '</span></span></div><p class="tip">' + s.t + '</p></div>';
   }
 
   function setupsHTML() {
