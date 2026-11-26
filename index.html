@@ -11,12 +11,15 @@
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
+@font-face { font-family: "Barlow"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
 </style>
 <title>A7 II Field Cards</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: sticky five-tab bar over a single column of glanceable rows. Big condensed value on the left, the reason on the right. */
 :root {
@@ -286,7 +289,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
   <main id="panels"></main>
 
-  <footer>Starting points for 24 MP full frame. Adjust to your light and your lens.</footer>
+  <footer>Starting points for 24 MP full frame. Adjust to your light and your lens.<div id="offline-status" style="margin-top:6px"></div></footer>
 </div>
 
 <script>
@@ -733,8 +736,16 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 </script>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
-}
+(function () {
+  var el = document.getElementById("offline-status");
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+  navigator.serviceWorker.ready.then(function () {
+    return caches.keys();
+  }).then(function (keys) {
+    var ok = keys.some(function (k) { return k.indexOf("field-cards-") === 0; });
+    if (el) el.textContent = ok ? "\u2713 Saved on this phone for use without service" : "Not saved for offline yet. Open once with service.";
+  }).catch(function () {});
+})();
 </script>
 </html>

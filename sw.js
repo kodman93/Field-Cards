@@ -1,6 +1,9 @@
-const CACHE = "field-cards-v1";
-const FONTS = "field-cards-fonts";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "field-cards-v2";
+const FILES = [
+  "./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+  "fonts/barlow-latin-400-normal.woff2", "fonts/barlow-latin-500-normal.woff2", "fonts/barlow-latin-600-normal.woff2",
+  "fonts/barlow-condensed-latin-500-normal.woff2", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2"
+];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -8,28 +11,22 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== CACHE && k !== FONTS).map(k => caches.delete(k))
+    keys.filter(k => k !== CACHE).map(k => caches.delete(k))
   )).then(() => self.clients.claim()));
 });
 
+// Saved copy first, always: opens instantly with no service or one weak bar.
+// When there is service, a fresh copy is fetched in the background for next time.
 self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(FONTS).then(async c => {
-      const hit = await c.match(e.request);
-      const net = fetch(e.request).then(r => { c.put(e.request, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
-    }));
-    return;
-  }
-  if (e.request.mode === "navigate") {
-    // with service: get the newest cards; in the mountains: use the saved copy
-    e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put("index.html", copy));
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const key = e.request.mode === "navigate" ? "index.html" : e.request;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    const hit = await c.match(key, { ignoreSearch: true });
+    const refresh = fetch(e.request).then(r => {
+      if (r && r.ok) c.put(key, r.clone());
       return r;
-    }).catch(() => caches.match("index.html")));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+    }).catch(() => null);
+    if (hit) { e.waitUntil(refresh); return hit; }
+    return (await refresh) || Response.error();
+  }));
 });

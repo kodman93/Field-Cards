@@ -7,5 +7,6 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 - All content lives in `index.html` (data arrays near the top of the script: SETUPS, NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, DOF...).
 - Setup cards: `ma: true` = Manual + Auto ISO, `m: true` = full Manual, neither = Aperture priority.
 - Add to what exists; don't rewrite cards he likes. The A7 II has no "ISO AUTO Min. SS".
-- After any change, bump the `CACHE` name in `sw.js` (any new string) so the installed app picks up the new version next time it opens with service.
+- After any change, bump the `CACHE` name in `sw.js` (e.g. field-cards-v3). The app opens from its saved copy first and fetches updates in the background, so he sees a change on the second open with service.
+- Fonts are bundled in `fonts/` (no Google Fonts in the app) so nothing external is needed offline. The footer shows "Saved on this phone" when the offline copy exists.
 - Run `node --check` on the extracted script before pushing.
