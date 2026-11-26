@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b68">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>A7 II Field Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky five-tab bar over a single column of glanceable rows. Big condensed value on the left, the reason on the right. */
+:root {
+  --bg: #eef1f2;
+  --surface: #ffffff;
+  --surface-2: #e3e8ea;
+  --fg: #12201f;
+  --muted: #52615f;
+  --line: #cbd3d4;
+  --accent: #0b6b68;
+  --accent-ink: #ffffff;
+  --good: #1e7a3c;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1516;
+    --surface: #172122;
+    --surface-2: #1f2c2d;
+    --fg: #e6efee;
+    --muted: #9aaba9;
+    --line: #2c3b3c;
+    --accent: #5ecfc7;
+    --accent-ink: #06201f;
+    --good: #5ccb84;
+    --warn: #e3a23b;
+    --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1516;
+  --surface: #172122;
+  --surface-2: #1f2c2d;
+  --fg: #e6efee;
+  --muted: #9aaba9;
+  --line: #2c3b3c;
+  --accent: #5ecfc7;
+  --accent-ink: #06201f;
+  --good: #5ccb84;
+  --warn: #e3a23b;
+  --bad: #ff8a80;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  padding-block: 14px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+.wrap { max-width: 640px; margin: 0 auto; }
+
+header { padding-bottom: 6px; }
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.05;
+  margin: 2px 0 0;
+  text-wrap: balance;
+}
+
+.tabs {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--bg);
+  padding-block: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.tab {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.tab:focus-visible, .pill:focus-visible, .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.stack { display: grid; gap: 10px; padding-top: 6px; }
+.sec {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.lede { margin: 2px 0 4px; color: var(--muted); font-size: 15px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: fit-content(42%) 1fr;
+  gap: 8px 14px;
+  align-items: start;
+}
+.val {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 8vw, 32px);
+  line-height: 1;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.what { min-width: 0; }
+.what b { display: block; font-weight: 600; font-size: 16px; }
+.what span { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+.full { grid-column: 1 / -1; }
+.meter { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; background: var(--c); }
+.pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 600;
+}
+.depth { display: flex; align-items: center; gap: 3px; margin-top: 8px; }
+.depth i { width: 22px; height: 6px; border-radius: 2px; background: var(--surface-2); }
+.depth i.on { background: var(--accent); }
+.depth small { margin-left: 6px; font-size: 12px; color: var(--muted); }
+
+.setup h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+.setup .sethead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+.setup .sethead h3 { margin: 0; }
+.mode {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+.sec { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 520px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.stat small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.setup p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+.note {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+.note b { font-weight: 600; }
+.note ol, .note ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 10px 6px 0;
+  white-space: nowrap;
+}
+td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+td:first-child { font-weight: 600; }
+
+footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab { transition: background-color 0.12s, color 0.12s; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Sony A7 II · 24 MP full frame</div>
+    <h1>Field Cards</h1>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Setting cards" id="tabs"></div>
+
+  <main id="panels"></main>
+
+  <footer>Starting points for 24 MP full frame. Adjust to your light and your lens.</footer>
+</div>
+
+<script>
+(function () {
+  var TABS = [
+    ["setups", "Setups"],
+    ["iso", "ISO"],
+    ["aperture", "Aperture"],
+    ["shutter", "Shutter"],
+    ["more", "More"]
+  ];
+
+  /* ---------- data ---------- */
+  var SETUPS = [
+    { n: "Landscape", ap: "f/8–11", iso: "100–800", ss: "1/125+", af: "AF-S · Single",
+      t: "Focus a third of the way into the scene. On a tripod: ISO 100, Steady Shot off, 2 s timer." },
+    { n: "Portrait", ap: "f/2–2.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Single",
+      t: "Focus on the nearer eye. Switch to AF-C if they are moving." },
+    { n: "Family or group", ap: "f/5.6–8", iso: "100–3200", ss: "1/250+", af: "AF-S · Single",
+      t: "Everyone in one row works at f/4. Staggered rows need f/8." },
+    { n: "Kids and dogs on the move", ma: true, ap: "f/4–5.6", iso: "100–6400", ss: "1/1000+", af: "AF-C · Cont Hi",
+      t: "Use Manual with Auto ISO to hold 1/1000, then let ISO float." },
+    { n: "Sports and fast action", ma: true, ap: "f/2.8–4", iso: "100–12800", ss: "1/1600+", af: "AF-C · Cont Hi",
+      t: "Grain is cheaper than blur. Open the aperture before you give up shutter speed." },
+    { n: "Wildlife, walking or standing", ma: true, ap: "f/5.6–8", iso: "100–6400", ss: "1/500+", af: "AF-C · Flex Spot",
+      t: "Use 1/1000 or faster with a long lens. Animals twitch even when they look still." },
+    { n: "Birds in flight", ma: true, ap: "f/6.3–8", iso: "100–12800", ss: "1/2500+", af: "AF-C · Cont Hi",
+      t: "Wing tips need the speed. Wide AF area, then track." },
+    { n: "Low light, indoors or dusk", ma: true, ap: "f/1.8–2.8", iso: "100–6400", ss: "1/125+", af: "AF-S · Single",
+      t: "Go down to 1/60 for still subjects. Steady Shot only helps with your shake, not their motion." },
+    { n: "Tripod, silky water", ap: "f/11", iso: "100", ss: "½–2 s", af: "AF-S · 2 s timer",
+      t: "Steady Shot off. Overcast light or an ND filter keeps daytime shutter speeds long enough." }
+  ];
+
+  var NIGHT_SETUPS = [
+    { n: "Trick-or-treating, candid", ma: true, ap: "f/2–2.8", iso: "100–12800", ss: "1/250+", af: "AF-C · Cont Hi",
+      t: "Wait for porch light or streetlight to reach their faces. Use Manual with Auto ISO: f/2.8, 1/250, and ISO floats. Denoise in Lightroom." },
+    { n: "Night street or porch, people", ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125+", af: "AF-S · Single",
+      t: "Stand next to a light and face the people toward it. A lit face gains two or three stops over a backlit one." },
+    { n: "Campfire, candles, dim rooms", ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/100+", af: "AF-S · Single",
+      t: "Let the fire be the light. Dial exposure comp to –0.3 to –0.7 so the glow keeps its detail." },
+    { n: "Deep dark, handheld", ma: true, ap: "f/1.8", iso: "100–25600", ss: "1/60", af: "AF-S · Single",
+      t: "Last resort. Brace on something solid, keep Steady Shot on, and expect heavy grain. AI Denoise helps a lot." },
+    { n: "Night city or buildings, tripod", m: true, ap: "f/8–11", iso: "100–400", ss: "2–10 s", af: "AF-S · 2 s timer",
+      t: "Manual mode. Steady Shot off. Streetlights turn into starbursts around f/11." },
+    { n: "Car trails and traffic", m: true, ap: "f/11", iso: "100–200", ss: "10–30 s", af: "AF-S · 2 s timer",
+      t: "Manual mode, tripod. Start at 15 s. Use Bulb for anything longer than 30 s." },
+    { n: "Stars and night sky", m: true, ap: "f/1.8–2.8", iso: "3200–6400", ss: "8 s", af: "Manual focus",
+      t: "Manual mode with the 50 mm. Seconds = 400 ÷ focal length, so longer makes stars streak. Focus on a bright star with Focus Magnifier." },
+    { n: "Fireworks", m: true, ap: "f/8–11", iso: "100", ss: "2–4 s", af: "Manual focus · 2 s timer",
+      t: "Manual mode, tripod. Focus on a distant light before the show starts. Open as the burst launches and close after." }
+  ];
+
+  var ISO_NIGHT = [
+    ["100–400", "Still scene on a tripod", "Any darkness. Lengthen the shutter instead of raising ISO and it stays clean at any print size."],
+    ["3200–6400", "Porch light, streetlight, lit storefront", "People standing near a light, handheld."],
+    ["6400–12800", "Campfire, candles, dim rooms", "Fine for screens and small prints after denoise."],
+    ["12800+", "Deep dusk, almost no light", "The A7 II tops out at 25600. Use it to get the shot, not for big prints."]
+  ];
+
+  var AP_NIGHT = [
+    ["f/1.8–2.8", "Handheld in the dark", "Wide open for light. Take extra frames, because focus misses go up."],
+    ["f/2.8–4", "Two or more people, or moving subjects", "Step down a stop when they are at different distances."],
+    ["f/8–11", "Tripod night scenes", "Cityscapes and buildings. Streetlights turn into starbursts."],
+    ["f/1.8–2.8", "Stars", "Wide open, or one stop down if the corners look smeared."]
+  ];
+
+  var SS_NIGHT = [
+    ["1/60", "People standing still, handheld, dark room", "Anyone who moves will blur. Brace your elbows."],
+    ["1/125–250", "People walking or moving a little", "Keeps hands and faces from smearing in dim light."],
+    ["2–10 s", "Cityscapes, buildings, lit streets", "Tripod, f/8–11, ISO 100–400, 2 s timer, Steady Shot off."],
+    ["2–4 s", "Fireworks", "Tripod, f/8–11, ISO 100. Open as the burst launches, close after."],
+    ["10–30 s", "Car trails, traffic", "Tripod, f/11, ISO 100–200. Start at 15 s."],
+    ["8 s", "Stars with a 50 mm lens", "Seconds = 400 ÷ focal length. Longer makes the stars streak."]
+  ];
+
+  var MORE_NIGHT = [
+    ["AF Illum.", "Focus help in the dark", "Camera menu, AF Illuminator, Auto. The lamp only reaches a few feet."],
+    ["Focus Mag", "Manual focus in the dark", "Assign a button to Focus Magnifier. Aim at a bright light or star, magnify, turn the ring."],
+    ["Spot", "Metering for a face in the dark", "Meters on the face so the darkness around it does not blow out the light."],
+    ["–0.7 to –1", "Exposure comp near strong lights", "Jack-o'-lanterns, stage lights, city lights. Keeps the bright parts from clipping."],
+    ["2 s timer", "Drive mode on a tripod", "No hand on the camera when the shutter opens."],
+    ["Long NR", "Long Exposure NR", "On for a single long shot. Off when you shoot many frames, since it doubles the wait."],
+    ["LCD dim", "Monitor and viewfinder brightness", "Turn them down so you judge exposure correctly and keep your night vision."]
+  ];
+
+  var INDOOR_SETUPS = [
+    { n: "Holiday table, people eating and talking", ma: true, ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Face Detection on. Stand with the window behind you so it lights their faces. Step to f/4 when two people at different distances share the frame." },
+    { n: "Kitchen chaos: carving, mashing, pouring", ma: true, ap: "f/2.8–4", iso: "100–3200", ss: "1/400", af: "AF-C · Cont Hi",
+      t: "Hands move fastest. Shoot short bursts and keep the sharpest frame." },
+    { n: "Food on the table, window light", ap: "f/2.8–4", iso: "100–800", ss: "1/60+", af: "AF-S · Single",
+      t: "Polarizer on, turned partway so a little shine stays. Shoot from a 45° angle and focus on the front third of the dish. The 50 mm focuses no closer than about 1.5 ft." },
+    { n: "Food overhead, the full spread", ap: "f/4", iso: "100–800", ss: "1/60+", af: "AF-S · Single",
+      t: "Stand on a chair and hold the camera level with the table. Shoot it before anyone sits down." },
+    { n: "Whole table, candid", ma: true, ap: "f/4–5.6", iso: "100–3200", ss: "1/160", af: "AF-S · Single",
+      t: "The 50 mm is tight indoors. Back into a doorway or stand on a chair at the end of the table, and focus a third of the way down it." },
+    { n: "Christmas morning, gifts", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/250", af: "AF-C · Cont Hi",
+      t: "Turn on every light and open the blinds once it's light out. Tree lights blur into soft circles behind faces at f/2.8." },
+    { n: "Birthday candles", ma: true, ap: "f/2", iso: "100–6400", ss: "1/125", af: "AF-S · Single",
+      t: "Exposure comp –0.7 so the flames keep their glow. Focus on the face behind the candles, not the cake." },
+    { n: "Christmas card or family portrait, posed", ap: "f/5.6", iso: "100–400", ss: "1/200+", af: "AF-S · 10 s timer",
+      t: "Tripod and Self-timer (Cont.) so you get several frames with you in them. Window light or open shade. Use f/8 for two staggered rows." },
+    { n: "School program, gym, indoor sports", ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/250–500", af: "AF-C · Cont Hi",
+      t: "Gym and stage light is dim. Get as close as you're allowed, since the 50 mm is short. Plan on 8.5×11 prints at most." }
+  ];
+
+  var OUTDOOR_SETUPS = [
+    { n: "Harvest photo, hunter and animal", ap: "f/5.6–8", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "Get low and put the hunter just behind the animal so f/5.6 keeps both sharp. Clean up blood and tuck the tongue. Shoot before the light goes." },
+    { n: "Golden hour portrait outdoors", ap: "f/2–2.8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Sun behind or beside them. Exposure comp +0.7 to +1 so faces don't go dark." },
+    { n: "Trail and camp candids", ma: true, ap: "f/4–5.6", iso: "100–1600", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Walk ahead and turn back. Shade under trees is darker than it looks, so let ISO float." },
+    { n: "Pool and water play", ma: true, ap: "f/4–5.6", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Polarizer on in bright sun to cut glare off the water. Splashes freeze at 1/1000." },
+    { n: "Snow scenes", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Exposure comp +1 to +1.7 or the snow turns gray. Keep a spare battery warm in an inside pocket." },
+    { n: "Fall colors", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Polarizer on. It cuts glare off the leaves and deepens the color. Overcast days make the color glow." },
+    { n: "Sunrise or sunset landscape", ap: "f/8–11", iso: "100", ss: "1/60+", af: "AF-S · 2 s timer",
+      t: "Exposure comp –0.7 to keep color in the sky. Put it on a tripod once the sun is down." }
+  ];
+
+  var PRINTS = [
+    ["8.5×11", "Ricoh", "470", "3200", "Keep half the frame"],
+    ["11×17", "Ricoh", "350", "1600", "Keep two-thirds"],
+    ["18×24", "HP T650", "220", "800", "Almost none"]
+  ];
+
+  var CPL_ROWS = [
+    ["On", "Blue sky", "Strongest with the sun at your side. Turn it until the sky deepens."],
+    ["On", "Water, wet rocks, leaves", "Cuts the glare so color and the bottom of the stream show."],
+    ["Partway", "Food and glassware", "Leave a little shine so food looks moist."],
+    ["Off", "Indoors, low light, night", "Costs about 1.5 stops, which roughly triples your ISO."],
+    ["Careful", "Rainbows", "Turned the wrong way, it can erase them."]
+  ];
+
+  var ROAD_SETUPS = [
+    { n: "Scenic pullout", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Polarizer on for sky and water. Put a person or the truck small in the frame for scale." },
+    { n: "Family at a sign or viewpoint", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "f/8 keeps the landmark recognizable behind them. Back up until it fits, since the 50 mm is tight, and focus on their faces." },
+    { n: "The truck on the road", ap: "f/5.6–8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Get low at golden hour. Turn the polarizer to cut glare off the paint and windshield." },
+    { n: "Out the window, moving", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Passenger seat only. Put the lens close to the glass to cut reflections, and take the polarizer off." },
+    { n: "Roadside wildlife from the truck", ma: true, ap: "f/2.8–4", iso: "100–3200", ss: "1/1000", af: "AF-C · Flex Spot",
+      t: "Engine off to stop the shake. Rest the lens on a jacket over the window frame. The 50 mm is short, so plan on 8.5×11 crops." },
+    { n: "Towns, diners, landmarks", ap: "f/4–5.6", iso: "100–1600", ss: "1/250+", af: "AF-S · Single",
+      t: "Look for signs, neon and local details. Indoors, use the Low light card in Everyday." }
+  ];
+
+  var HIKE_SETUPS = [
+    { n: "Summit or overlook with people", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Put them off center with the view behind. Exposure comp –0.3 keeps the sky from washing out. Polarizer on." },
+    { n: "Waterfall, handheld", ma: true, ap: "f/8", iso: "100–1600", ss: "1/500", af: "AF-S · Single",
+      t: "A fast shutter freezes the spray. For silky water, use the Tripod card in Everyday." },
+    { n: "Forest trail, dappled light", ap: "f/4–5.6", iso: "100–1600", ss: "1/250+", af: "AF-S · Single",
+      t: "Exposure comp –0.3 to –0.7 so sun spots don't blow out. For people walking, use Trail and camp candids." },
+    { n: "Wildflowers and close details", ap: "f/4–5.6", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "At the 1.5 ft minimum, f/2.8 keeps only about half an inch sharp and f/5.6 about an inch. Wait for the wind to drop." },
+    { n: "Lake reflections", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Go early while the water is calm. Turn the polarizer carefully, since it can erase the reflection you want." }
+  ];
+
+  var SLOTS = [
+    ["1", "People indoors", "Holiday table card: Manual, f/2.8, 1/250, Auto ISO 100–3200, AF-C, Wide, Face Detection on, Cont Hi."],
+    ["2", "People moving outdoors", "Kids and dogs card: Manual, f/4, 1/1000, Auto ISO 100–6400, AF-C, Cont Hi."],
+    ["M1", "Landscapes and hikes", "Aperture priority, f/8, Auto ISO 100–800, AF-S, Single."],
+    ["M2", "Low light, handheld", "Manual, f/2, 1/125, Auto ISO 100–6400, AF-S, Single."]
+  ];
+
+  var DOF = [
+    ["f/1.8", "2.5 in", "10 in", "1.9 ft", "5.3 ft"],
+    ["f/2.8", "4 in", "1.3 ft", "3 ft", "8.5 ft"],
+    ["f/4", "6 in", "1.9 ft", "4.3 ft", "12.7 ft"],
+    ["f/5.6", "7 in", "2.6 ft", "6.2 ft", "19.5 ft"],
+    ["f/8", "11 in", "3.9 ft", "9.4 ft", "35 ft"]
+  ];
+
+  var ISO_ROWS = [
+    ["400", 400, "Gallery wall, 30×40 in and up", "Zero visible grain"],
+    ["800", 800, "Large print, 24×36 in", "Clean"],
+    ["1600", 1600, "16×20 in", "Light grain in shadows"],
+    ["3200", 3200, "11×14 in", "Light grain in shadows"],
+    ["6400", 6400, "8×10 in and smaller", "Visible up close"],
+    ["12800", 12800, "Phone, social, screen only", "Visible up close"]
+  ];
+
+  var AP_ROWS = [
+    ["f/1.4–2", 1, "Eyes sharp, background gone", "Close portraits, dim rooms. Nose and ears go soft, and a small focus miss ruins the shot."],
+    ["f/2.8", 2, "Face sharp, background soft", "Single portraits, kids, details."],
+    ["f/4", 3, "One subject with a hint of the scene", "Two people, animals standing still, food."],
+    ["f/5.6–8", 4, "Most things sharp, lens at its best", "Groups, wildlife, street, general use."],
+    ["f/8–11", 5, "Near to far, all sharp", "Landscapes, buildings, anything with a foreground."],
+    ["f/16+", 0, "Avoid", "Diffraction softens the whole frame. Use only for sunstars."]
+  ];
+
+  var HYPER = [
+    ["24 mm", "f/8", "8 ft", "4 ft to ∞"],
+    ["24 mm", "f/11", "6 ft", "3 ft to ∞"],
+    ["35 mm", "f/8", "17 ft", "8.5 ft to ∞"],
+    ["50 mm", "f/8", "34 ft", "17 ft to ∞"]
+  ];
+
+  var SS_ROWS = [
+    ["½–2 s", "Silky water, moving clouds", "Tripod, ISO 100, f/11, Steady Shot off, 2 s timer."],
+    ["1/60–125", "Still subject, wide lens", "Handheld with Steady Shot on and a braced stance."],
+    ["1/250", "Posed people, portraits", "People shift and blink. This keeps faces crisp."],
+    ["1/250–500", "Walking, street, slow animals", "Arms and legs mid-stride freeze at 1/500."],
+    ["1/500+", "Kids at play, deer walking", "Go to 1/1000 with a long lens."],
+    ["1/1000", "Running kids, dogs, bikes, cars", "Fast enough that nothing looks smeared."],
+    ["1/2000", "Field sports, jumping, water spray", "Droplets stay round."],
+    ["1/2500+", "Birds in flight", "Wing tips blur below this."],
+    ["1/4000+", "Hummingbird wings, splash detail", "A7 II tops out at 1/8000."],
+    ["1/30–125", "Panning on a car or bike", "Swing with the subject. Background streaks, subject stays sharp."],
+    ["20 s", "Stars at 20 mm", "Seconds = 400 ÷ focal length, so 24 mm is about 16 s."]
+  ];
+
+  var MORE_ROWS = [
+    ["AF-S", "Focus mode, still subject", "Locks once. Use for landscapes and posed people."],
+    ["AF-C", "Focus mode, moving subject", "Keeps tracking. Use for kids, animals, sports."],
+    ["Flex Spot", "Focus area", "Small point for one subject. Wide for fast or erratic action."],
+    ["Cont Hi", "Drive mode", "Burst for action. Single for everything else."],
+    ["Multi", "Metering", "Default. Switch to Spot when a subject is backlit."],
+    ["+1 / –0.7", "Exposure comp", "+1 for snow, sand, bright sky. –0.7 for a dark subject in harsh sun."],
+    ["Auto", "White balance", "Fine for most light. Pick Daylight if you want sunsets to stay warm."],
+    ["On / Off", "Steady Shot", "On handheld. Off on a tripod."],
+    ["MR 1 / 2", "Memory Recall on the mode dial", "Save your two most used setups here and recall them with one turn."]
+  ];
+
+  /* ---------- helpers ---------- */
+  function sec(t, id) { return '<div class="sec"' + (id ? ' id="' + id + '"' : '') + '>' + t + '</div>'; }
+  function row(val, title, sub) {
+    return '<div class="card"><div class="row"><div class="val">' + val + '</div><div class="what"><b>' + title + '</b><span>' + sub + '</span></div></div></div>';
+  }
+
+  /* ---------- panels ---------- */
+  function setupCard(s) {
+    var mode = s.m ? 'Manual' : (s.ma ? 'Manual + Auto ISO' : 'Aperture priority');
+    return '<div class="card setup"><div class="sethead"><h3>' + s.n + '</h3><span class="mode">' + mode + '</span></div><div class="stats">' +
+      '<div class="stat"><small>Aperture</small><strong>' + s.ap + '</strong></div>' +
+      '<div class="stat"><small>' + (s.m ? 'ISO' : 'Auto ISO') + '</small><strong>' + s.iso + '</strong></div>' +
+      '<div class="stat"><small>' + (s.m || s.ma ? 'Shutter' : 'Min shutter') + '</small><strong>' + s.ss + '</strong></div>' +
+      '<div class="stat"><small>Focus · Drive</small><strong>' + s.af + '</strong></div>' +
+      '</div><p>' + s.t + '</p></div>';
+  }
+
+  function setupsHTML() {
+    var h = '<p class="lede">Pick the situation, copy the four numbers. Each card names its mode. In Aperture priority the camera picks the shutter speed, so cards where motion matters use Manual + Auto ISO.</p>';
+    h += '<div class="jump">' +
+      '<button type="button" class="chip" data-jump="g-day">Everyday</button>' +
+      '<button type="button" class="chip" data-jump="g-night">Dark and night</button>' +
+      '<button type="button" class="chip" data-jump="g-indoor">Indoors and holidays</button>' +
+      '<button type="button" class="chip" data-jump="g-outdoor">Outdoors and seasons</button>' +
+      '<button type="button" class="chip" data-jump="g-road">Road trips</button>' +
+      '<button type="button" class="chip" data-jump="g-hike">Hikes</button>' +
+      '</div>';
+    h += sec("Everyday", "g-day");
+    SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += sec("Dark and night", "g-night");
+    h += '<p class="lede">In full Manual you set ISO and shutter yourself.</p>';
+    NIGHT_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += sec("Indoors and holidays", "g-indoor");
+    h += '<div class="note"><b>Set it once, then just shoot:</b> before anyone arrives, dial in the Holiday table card below and save it to 1 on the mode dial (camera menu, Memory, 1). Turn the dial to 1 and leave everything else alone. Take five test frames in each room and check them once.</div>';
+    h += '<div class="note"><b>Around people:</b><ul>' +
+      '<li>Have the camera out from the first knock at the door. People stop noticing it after about 15 minutes.</li>' +
+      '<li>Shoot from spots you would stand in anyway: a doorway, the end of the counter, across the table.</li>' +
+      '<li>Skip checking the screen after every shot. Glance once per room.</li>' +
+      '<li>When you feel awkward, shoot hands and food. Carving, passing dishes, a kid grabbing a roll.</li>' +
+      '<li>If someone stops to pose, take it and smile, then keep shooting once they relax. The next frame is usually the real one.</li></ul></div>';
+    INDOOR_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += '<div class="note"><b>Holiday shot list:</b><ul>' +
+      '<li>Food coming out of the oven</li>' +
+      '<li>The table before anyone sits</li>' +
+      '<li>Carving</li>' +
+      '<li>Hands passing dishes</li>' +
+      '<li>The kids at their table</li>' +
+      '<li>Someone mid-laugh</li>' +
+      '<li>Dessert</li>' +
+      '<li>Leftovers and dishes</li>' +
+      '<li>The after-dinner couch</li></ul></div>';
+    h += sec("Outdoors and seasons", "g-outdoor");
+    OUTDOOR_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += sec("Road trips", "g-road");
+    h += '<div class="note"><b>On the road:</b><ul>' +
+      '<li>The A7 II charges over its micro-USB port, so top it off from the truck between stops.</li>' +
+      '<li>Keep the camera on the seat, not in a bag in the back. The good pullouts come fast.</li>' +
+      '<li>Take the polarizer off when shooting through glass. It turns the windshield into rainbow stress patterns.</li></ul></div>';
+    ROAD_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += sec("Hikes", "g-hike");
+    h += '<div class="note"><b>On the trail:</b><ul>' +
+      '<li>A backpack strap clip keeps the camera at your chest instead of buried in the pack.</li>' +
+      '<li>The A7 II eats batteries. Carry two spares and keep them warm in the cold.</li>' +
+      '<li>A zip bag and a lens cloth handle rain and spray.</li>' +
+      '<li>Morning and evening light beats midday. Shade under trees is darker than it looks.</li></ul></div>';
+    HIKE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    return h;
+  }
+
+  function isoHTML() {
+    var h = '<p class="lede">Auto ISO minimum stays at 100. Set the maximum from how big you will print.</p>';
+    ISO_ROWS.forEach(function (r) {
+      var pct = Math.round(Math.log(r[1] / 100) / Math.log(256) * 1000) / 10;
+      var color = r[1] <= 800 ? "var(--good)" : (r[1] <= 3200 ? "var(--warn)" : "var(--bad)");
+      h += '<div class="card"><div class="row"><div class="val">' + r[0] + '</div>' +
+        '<div class="what"><b>' + r[2] + '</b><span class="pill" style="--c:' + color + '">' + r[3] + '</span></div>' +
+        '<div class="meter full" style="--c:' + color + '" role="img" aria-label="Position on the ISO scale from 100 to 25600"><i style="width:' + pct + '%"></i></div></div></div>';
+    });
+    h += '<div class="note"><b>Set it:</b> camera menu, ISO, then ISO AUTO Max/Min. Menu wording shifts a little between firmware versions.</div>';
+    h += '<div class="note"><b>Cleaner files:</b><ul>' +
+      '<li>Grain shows in shadows and skies first.</li>' +
+      '<li>Expose bright, with the histogram leaning right, then pull it down later. Brightening a dark file adds grain.</li>' +
+      '<li>Skip ISO 50. It costs highlight range.</li>' +
+      '<li>These maximums are cautious. Noise reduction can buy back about a stop.</li></ul></div>';
+    h += sec("Night and low light");
+    h += '<p class="lede">In the dark, the print-size maximums above are often too low for moving subjects. Take the shot over the grain, then denoise.</p>';
+    ISO_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Your printers");
+    h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Print</th><th>Printer</th><th>Pixels/in</th><th>Max ISO</th><th>Crop room</th></tr></thead><tbody>';
+    PRINTS.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+    h += '<p class="lede">Pixels per inch with no crop. 18×24 and 8.5×11 are squarer than the sensor, so the sides get trimmed. Leave room left and right for heads and hands. When an 18×24 candidate needs a crop, Lightroom Super Resolution doubles the pixels.</p>';
+    return h;
+  }
+
+  function apertureHTML() {
+    var h = '<p class="lede">Choose by what you want sharp, then check the background.</p>';
+    h += '<div class="note"><b>Small number, big opening.</b> f/1.8 and f/2.8 let in the most light and blur the background. f/8 and f/11 keep more in focus but let in less light, so ISO goes up. Each full stop (2.8, 4, 5.6, 8) halves the light and Auto ISO doubles to make up for it. Indoors, going from f/2.8 to f/8 turns ISO 800 into ISO 6400.</div>';
+    h += sec("How much is sharp with your 50 mm");
+    h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Aperture</th><th>Subject 4 ft</th><th>8 ft</th><th>12 ft</th><th>20 ft</th></tr></thead><tbody>';
+    DOF.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+    h += '<p class="lede">Total front-to-back depth that looks sharp. A little more of it falls behind the focus point than in front.</p>';
+    h += sec("By what you want sharp");
+    AP_ROWS.forEach(function (r) {
+      var gauge = "";
+      if (r[1] > 0) {
+        gauge = '<div class="depth" role="img" aria-label="Sharp zone ' + r[1] + ' of 5">';
+        for (var i = 1; i <= 5; i++) gauge += '<i class="' + (i <= r[1] ? 'on' : '') + '"></i>';
+        gauge += '<small>sharp zone</small></div>';
+      }
+      h += '<div class="card"><div class="row"><div class="val">' + r[0] + '</div><div class="what"><b>' + r[2] + '</b><span>' + r[3] + '</span>' + gauge + '</div></div></div>';
+    });
+    h += '<div class="note"><b>Thinner focus when:</b><ul>' +
+      '<li>You are closer to the subject.</li>' +
+      '<li>You zoom in or use a longer lens.</li>' +
+      '<li>The background is farther behind the subject.</li></ul></div>';
+    h += sec("Landscape focus distance");
+    h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Lens</th><th>Aperture</th><th>Focus at</th><th>Sharp from</th></tr></thead><tbody>';
+    HYPER.forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+    h += '<p class="lede">Approximate for 24 MP full frame. Focus at the distance in the third column and everything from the fourth to infinity is sharp.</p>';
+    h += sec("Night and low light");
+    AP_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    return h;
+  }
+
+  function shutterHTML() {
+    var h = '<p class="lede">Minimum speeds to stop the subject. Slow to fast.</p>';
+    SS_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<div class="note"><b>Holding your shutter speed:</b> the A7 II has no minimum shutter setting for Auto ISO, so Aperture priority picks its own speed and it is often too slow for moving people.<ol>' +
+      '<li>Shoot Manual with Auto ISO. You pick aperture and shutter, ISO floats between your min and max, and the exposure comp dial still works. This acts like Aperture priority with the shutter locked.</li>' +
+      '<li>Or use Shutter priority when motion is all that matters.</li></ol>' +
+      '<div style="margin-top:8px">If ISO reaches your max, the shutter slows (Aperture priority) or the shot underexposes (Manual). Open the aperture or raise the max.</div></div>';
+    h += '<div class="note"><b>Handheld floor:</b> 1 ÷ focal length, doubled for 24 MP. A 50 mm lens wants 1/100 and a 200 mm lens wants 1/400. Steady Shot helps your shake, never subject motion.</div>';
+    h += sec("Night and low light");
+    SS_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<div class="note"><b>Night in Aperture priority:</b> once ISO hits your max, the camera starts slowing the shutter below what people can hold still for. Switch to Manual with Auto ISO at 1/125 for people or 1/250 for moving kids, and raise your max ISO. Anything over a second belongs in Manual mode on a tripod.</div>';
+    return h;
+  }
+
+  function moreHTML() {
+    var h = '<p class="lede">The rest of the dials.</p>';
+    MORE_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<div class="note"><b>Back-button focus:</b> menu, Custom Settings, Custom Key Settings, AEL Button, AF On. Then turn off AF with the shutter button.</div>';
+    h += sec("Your dial slots");
+    h += '<div class="note"><b>Save a setup to the mode dial:</b><ol>' +
+      '<li>Set everything first. Turn the dial to M or A, then set aperture, shutter, Auto ISO min and max, focus mode, focus area and drive.</li>' +
+      '<li>MENU, Camera Settings, Memory. Pick 1, 2 or M1 to M4 and press the center button.</li>' +
+      '<li>To use it, turn the dial to 1 or 2, press left or right on the wheel to pick the slot, then press the center button.</li>' +
+      '<li>Changes you make while on a slot are not saved unless you register them again. To change a slot, set it up and save over it.</li>' +
+      '<li>Set the exposure comp dial on top by hand. M1 to M4 only show up with a memory card in the camera.</li></ol></div>';
+    SLOTS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Night and low light");
+    MORE_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Polarizer");
+    CPL_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    return h;
+  }
+
+  var BUILDERS = { setups: setupsHTML, iso: isoHTML, aperture: apertureHTML, shutter: shutterHTML, more: moreHTML };
+
+  /* ---------- tabs ---------- */
+  var tabsEl = document.getElementById("tabs");
+  var panelsEl = document.getElementById("panels");
+
+  TABS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    b.id = "t-" + t[0];
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "p-" + t[0]);
+    b.textContent = t[1];
+    b.addEventListener("click", function () {
+      if (location.hash.slice(1) === t[0]) { show(t[0]); } else { location.hash = t[0]; }
+    });
+    tabsEl.appendChild(b);
+
+    var p = document.createElement("section");
+    p.className = "stack";
+    p.id = "p-" + t[0];
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", "t-" + t[0]);
+    p.innerHTML = BUILDERS[t[0]]();
+    p.hidden = true;
+    panelsEl.appendChild(p);
+  });
+
+  panelsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-jump]");
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute("data-jump"));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+
+  function show(id) {
+    if (!BUILDERS[id]) id = "setups";
+    TABS.forEach(function (t) {
+      var on = t[0] === id;
+      document.getElementById("t-" + t[0]).setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("p-" + t[0]).hidden = !on;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+}
+</script>
+</html>
