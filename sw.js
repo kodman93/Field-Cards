@@ -1,4 +1,4 @@
-const CACHE = "field-cards-c6f5520ecd";
+const CACHE = "field-cards-v1";
 const FONTS = "field-cards-fonts";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
