@@ -274,6 +274,70 @@ td:first-child { font-weight: 600; }
 
 footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
+.search { position: relative; padding-top: 10px; }
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 44px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 16px var(--font-body);
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.search .clear {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 22px var(--font-body);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.views { display: grid; gap: 10px; }
+.setup { padding: 12px; cursor: pointer; }
+.setup .sethead { margin-bottom: 8px; }
+.setup .sethead h3 { font-size: 21px; }
+.setup .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.setup .stat { padding: 6px 8px; }
+.setup .stat strong { font-size: 19px; overflow-wrap: anywhere; }
+.setup .focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.setup .focus small {
+  margin-right: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.setup p.tip {
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.setup.open p.tip { display: block; }
+.note.fold { cursor: pointer; }
+.note.fold:not(.open) { max-height: calc(1.4em + 24px); padding-bottom: 0; border-bottom: 12px solid var(--surface-2); overflow: hidden; }
+.note.fold:not(.open) > b::after { content: " Tap to open"; font-weight: 400; color: var(--muted); }
+.setup:focus-visible, .note.fold:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .tab { transition: background-color 0.12s, color 0.12s; }
 }
@@ -283,6 +347,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   <header>
     <div class="eyebrow">Sony A7 II · 24 MP full frame</div>
     <h1>Field Cards</h1>
+    <div class="search">
+      <input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="Find a card: snow, pool, birds, ISO" aria-label="Find a card">
+      <button type="button" class="clear" id="qclear" aria-label="Clear search" hidden>×</button>
+    </div>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Setting cards" id="tabs"></div>
@@ -530,29 +598,20 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
   /* ---------- panels ---------- */
   function setupCard(s) {
-    var mode = s.m ? 'Manual' : (s.ma ? 'Manual + Auto ISO' : 'Aperture priority');
-    return '<div class="card setup"><div class="sethead"><h3>' + s.n + '</h3><span class="mode">' + mode + '</span></div><div class="stats">' +
+    var mode = s.m ? 'Dial M' : (s.ma ? 'Dial M · Auto ISO' : 'Dial A');
+    return '<div class="card setup" tabindex="0" aria-expanded="false"><div class="sethead"><h3>' + s.n + '</h3></div><div class="stats">' +
       '<div class="stat"><small>Aperture</small><strong>' + s.ap + '</strong></div>' +
       '<div class="stat"><small>' + (s.m ? 'ISO' : 'Auto ISO') + '</small><strong>' + s.iso + '</strong></div>' +
-      '<div class="stat"><small>' + (s.m || s.ma ? 'Shutter' : 'Min shutter') + '</small><strong>' + s.ss + '</strong></div>' +
-      '<div class="stat"><small>Focus · Drive</small><strong>' + s.af + '</strong></div>' +
-      '</div><p>' + s.t + '</p></div>';
+      '<div class="stat"><small>Shutter</small><strong>' + s.ss + '</strong></div>' +
+      '</div><div class="focus"><span><small>Focus</small>' + s.af + '</span><span class="mode">' + mode + '</span></div><p class="tip">' + s.t + '</p></div>';
   }
 
   function setupsHTML() {
-    var h = '<p class="lede">Pick the situation, copy the four numbers. Each card names its mode. In Aperture priority the camera picks the shutter speed, so cards where motion matters use Manual + Auto ISO.</p>';
-    h += '<div class="jump">' +
-      '<button type="button" class="chip" data-jump="g-day">Everyday</button>' +
-      '<button type="button" class="chip" data-jump="g-night">Dark and night</button>' +
-      '<button type="button" class="chip" data-jump="g-indoor">Indoors and holidays</button>' +
-      '<button type="button" class="chip" data-jump="g-outdoor">Outdoors and seasons</button>' +
-      '<button type="button" class="chip" data-jump="g-road">Road trips</button>' +
-      '<button type="button" class="chip" data-jump="g-hike">Hikes</button>' +
-      '</div>';
+    var h = '<p class="lede">Tap a card to read its tip. On Dial A the camera picks the shutter speed, so action cards use Dial M with Auto ISO.</p>';
     h += sec("Everyday", "g-day");
     SETUPS.forEach(function (s) { h += setupCard(s); });
     h += sec("Dark and night", "g-night");
-    h += '<p class="lede">In full Manual you set ISO and shutter yourself.</p>';
+    h += '<p class="lede">On Dial M cards you set ISO and shutter yourself.</p>';
     NIGHT_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += sec("Indoors and holidays", "g-indoor");
     h += '<div class="note"><b>Set it once, then just shoot:</b> before anyone arrives, dial in the Holiday table card below and save it to 1 on the mode dial (camera menu, Memory, 1). Turn the dial to 1 and leave everything else alone. Take five test frames in each room and check them once.</div>';
@@ -711,16 +770,126 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     panelsEl.appendChild(p);
   });
 
-  panelsEl.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-jump]");
-    if (!b) return;
-    var el = document.getElementById(b.getAttribute("data-jump"));
-    if (!el) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  /* ---------- one section at a time ---------- */
+  var FIRST = { setups: "Everyday", iso: "By print size", aperture: "Basics", shutter: "By activity", more: "Settings" };
+  var SHORT = {
+    "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
+    "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots"
+  };
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+
+  TABS.forEach(function (t) {
+    var panel = document.getElementById("p-" + t[0]);
+    var groups = [], cur = null, lede = null;
+    Array.prototype.slice.call(panel.children).forEach(function (k) {
+      if (k.classList.contains("jump")) { k.remove(); return; }
+      if (k.classList.contains("sec")) { cur = { label: k.textContent, nodes: [] }; groups.push(cur); k.remove(); return; }
+      if (!cur && !lede && k.classList.contains("lede")) { lede = k; return; }
+      if (!cur) { cur = { label: FIRST[t[0]], nodes: [] }; groups.push(cur); }
+      cur.nodes.push(k);
+    });
+    var bar = document.createElement("div");
+    bar.className = "jump";
+    var views = groups.map(function (g, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = SHORT[g.label] || g.label;
+      b.setAttribute("data-view", i);
+      bar.appendChild(b);
+      var v = document.createElement("div");
+      v.className = "views";
+      v.setAttribute("data-label", SHORT[g.label] || g.label);
+      g.nodes.forEach(function (n) { v.appendChild(n); });
+      panel.appendChild(v);
+      return v;
+    });
+    panel.insertBefore(bar, lede ? lede.nextSibling : panel.firstChild);
+    function pick(i) {
+      views.forEach(function (v, j) { v.hidden = j !== i; });
+      Array.prototype.forEach.call(bar.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      store("fc-view-" + t[0], String(i));
+    }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-view]");
+      if (b) pick(+b.getAttribute("data-view"));
+    });
+    var saved = parseInt(store("fc-view-" + t[0]), 10);
+    pick(saved >= 0 && saved < views.length ? saved : 0);
   });
 
+  /* ---------- tap a card or note to open it ---------- */
+  Array.prototype.forEach.call(panelsEl.querySelectorAll(".note"), function (n) {
+    if (n.querySelector("ul, ol")) { n.classList.add("fold"); n.tabIndex = 0; n.setAttribute("aria-expanded", "false"); }
+  });
+  panelsEl.addEventListener("click", function (e) {
+    if (e.target.closest("a, button, input")) return;
+    var c = e.target.closest(".card.setup, .note.fold");
+    if (!c) return;
+    var open = c.classList.toggle("open");
+    c.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  panelsEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var c = e.target.closest(".card.setup, .note.fold");
+    if (!c || c !== e.target) return;
+    e.preventDefault();
+    c.click();
+  });
+
+  /* ---------- search every card ---------- */
+  var results = document.createElement("section");
+  results.className = "stack";
+  results.id = "p-results";
+  results.hidden = true;
+  panelsEl.appendChild(results);
+  var q = document.getElementById("q");
+  var qclear = document.getElementById("qclear");
+  function runSearch() {
+    var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    qclear.hidden = !words.length;
+    results.innerHTML = "";
+    if (!words.length) { results.hidden = true; show(location.hash.slice(1)); return; }
+    var count = 0;
+    TABS.forEach(function (t) {
+      document.getElementById("p-" + t[0]).hidden = true;
+      document.getElementById("t-" + t[0]).setAttribute("aria-selected", "false");
+      Array.prototype.forEach.call(document.querySelectorAll("#p-" + t[0] + " .views"), function (v) {
+        var hits = Array.prototype.filter.call(v.querySelectorAll(".card, .note"), function (c) {
+          var s = c.textContent.toLowerCase();
+          return words.every(function (w) { return s.indexOf(w) !== -1; });
+        });
+        if (!hits.length) return;
+        var h = document.createElement("div");
+        h.className = "sec";
+        h.textContent = t[1] + " · " + v.getAttribute("data-label");
+        results.appendChild(h);
+        hits.forEach(function (c) {
+          var k = c.cloneNode(true);
+          k.classList.remove("open");
+          k.setAttribute("aria-expanded", "false");
+          results.appendChild(k);
+          count++;
+        });
+      });
+    });
+    if (!count) {
+      var p = document.createElement("p");
+      p.className = "lede";
+      p.textContent = "No cards match. Try one word, like snow, pool or ISO.";
+      results.appendChild(p);
+    }
+    results.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  q.addEventListener("input", runSearch);
+  qclear.addEventListener("click", function () { q.value = ""; runSearch(); q.focus(); });
+
   function show(id) {
+    if (!results.hidden) { q.value = ""; qclear.hidden = true; results.hidden = true; results.innerHTML = ""; }
     if (!BUILDERS[id]) id = "setups";
     TABS.forEach(function (t) {
       var on = t[0] === id;
