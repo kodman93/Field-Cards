@@ -302,7 +302,20 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .views { display: grid; gap: 10px; }
-.setup { padding: 12px; }
+.setup { position: relative; padding: 12px; cursor: pointer; }
+.setup .sethead h3 { padding-right: 26px; }
+.setup::after, .note.fold::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+.setup.open::after, .note.fold.open::after { top: 22px; transform: rotate(-135deg); }
 .setup .sethead { margin-bottom: 8px; }
 .setup .sethead h3 { font-size: 21px; }
 .setup .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -325,7 +338,18 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   text-transform: uppercase;
   color: var(--muted);
 }
-.setup p.tip { margin: 6px 0 0; }
+.setup p.tip {
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.setup.open p.tip { display: block; }
+.note.fold { position: relative; padding-right: 40px; cursor: pointer; }
+.note.fold:not(.open) { max-height: calc(1.4em + 24px); padding-bottom: 0; border-bottom: 12px solid var(--surface-2); overflow: hidden; }
+.note.fold:not(.open) > b::after { content: " Tap to open"; font-weight: 400; color: var(--muted); }
+.setup:focus-visible, .note.fold:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .tab { transition: background-color 0.12s, color 0.12s; }
@@ -588,7 +612,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   /* ---------- panels ---------- */
   function setupCard(s) {
     var mode = s.m ? 'Dial M' : (s.ma ? 'Dial M · Auto ISO' : 'Dial A');
-    return '<div class="card setup"><div class="sethead"><h3>' + s.n + '</h3></div><div class="stats">' +
+    return '<div class="card setup" tabindex="0" aria-expanded="false"><div class="sethead"><h3>' + s.n + '</h3></div><div class="stats">' +
       '<div class="stat"><small>Aperture</small><strong>' + s.ap + '</strong></div>' +
       '<div class="stat"><small>' + (s.m ? 'ISO' : 'Auto ISO') + '</small><strong>' + s.iso + '</strong></div>' +
       '<div class="stat"><small>Shutter</small><strong>' + s.ss + '</strong></div>' +
@@ -596,7 +620,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   }
 
   function setupsHTML() {
-    var h = '<p class="lede">On Dial A the camera picks the shutter speed, so action cards use Dial M with Auto ISO.</p>';
+    var h = '<p class="lede">Tap a card or note to open it. On Dial A the camera picks the shutter speed, so action cards use Dial M with Auto ISO.</p>';
     h += sec("Everyday", "g-day");
     SETUPS.forEach(function (s) { h += setupCard(s); });
     h += sec("Dark and night", "g-night");
@@ -775,7 +799,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     var groups = [], cur = null, lede = null;
     Array.prototype.slice.call(panel.children).forEach(function (k) {
       if (k.classList.contains("jump")) { k.remove(); return; }
-      if (k.classList.contains("sec")) { cur = { label: k.textContent, nodes: [k] }; groups.push(cur); return; }
+      if (k.classList.contains("sec")) { cur = { label: k.textContent, nodes: [] }; groups.push(cur); k.remove(); return; }
       if (!cur && !lede && k.classList.contains("lede")) { lede = k; return; }
       if (!cur) { cur = { label: FIRST[t[0]], nodes: [] }; groups.push(cur); }
       cur.nodes.push(k);
@@ -810,6 +834,25 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     pick(saved >= 0 && saved < views.length ? saved : 0);
   });
 
+  /* ---------- tap a card or note to open it ---------- */
+  Array.prototype.forEach.call(panelsEl.querySelectorAll(".note"), function (n) {
+    if (n.querySelector("ul, ol")) { n.classList.add("fold"); n.tabIndex = 0; n.setAttribute("aria-expanded", "false"); }
+  });
+  panelsEl.addEventListener("click", function (e) {
+    if (e.target.closest("a, button, input")) return;
+    var c = e.target.closest(".card.setup, .note.fold");
+    if (!c) return;
+    var open = c.classList.toggle("open");
+    c.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  panelsEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var c = e.target.closest(".card.setup, .note.fold");
+    if (!c || c !== e.target) return;
+    e.preventDefault();
+    c.click();
+  });
+
   /* ---------- search every card ---------- */
   var results = document.createElement("section");
   results.className = "stack";
@@ -839,6 +882,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
         results.appendChild(h);
         hits.forEach(function (c) {
           var k = c.cloneNode(true);
+          k.classList.remove("open");
+          k.setAttribute("aria-expanded", "false");
           results.appendChild(k);
           count++;
         });
