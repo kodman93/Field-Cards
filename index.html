@@ -570,6 +570,26 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       t: "Steam shows best with the sun behind the mug. Get in close on hands and faces, as near as 1.5 ft." }
   ];
 
+  var SHOTS = {
+    everyday: ["Morning window light on someone still waking up", "Kids playing, shot from their eye level", "Hands at work: cooking, building, fixing something", "Someone reading or on the couch, candid", "A wide shot of the whole room or yard", "Small details: shoes by the door, a drawing on the fridge", "Golden hour in the backyard", "Hand the camera off once so you're in a photo too"],
+    halloween: ["Costumes on the porch before dark", "Carving and lighting the jack-o'-lanterns", "Heading out the door with buckets", "The door opening", "The candy grab", "Faces lit by porch lights", "Dumping and sorting the haul at home"],
+    campfire: ["Building the fire and the first flames", "Faces lit by the fire", "Roasting marshmallows, close on hands", "Silhouettes against the flames", "Stars over camp, on a tripod", "The fire burned down to coals"],
+    fireworks: ["Setting up chairs and blankets at dusk", "Kids with sparklers", "Faces looking up, lit by the bursts", "Bursts over the crowd or skyline, on a tripod"],
+    christmas: ["Stockings and the tree before anyone is up", "Kids coming down the stairs", "First look at the tree", "Faces while unwrapping", "The wrapping paper mess", "Playing with the new stuff", "Christmas breakfast"],
+    birthday: ["Decorations and the cake before the party", "Guests arriving", "Candles lit, faces glowing", "Blowing them out", "Cake on faces", "Opening gifts", "The aftermath"],
+    program: ["Getting ready before the show", "Waiting backstage or in line", "On stage, close as you're allowed", "Spotting family in the crowd", "Bows and applause", "Flowers or hugs after"],
+    hunting: ["Loading the truck and gear the night before", "Headlamps and the truck before dawn", "First light over the unit", "Glassing, with the view behind", "Hands on gear: rifle, pack, tag", "The hike in, hunters from behind", "The harvest photo, cleaned up and respectful", "Packing out", "Camp, the fire and the drive home"],
+    camping: ["Packing up and the road in", "Setting up the tent or camper", "Camp from a distance, small in the landscape", "Cooking breakfast, close on the pan and hands", "Kids exploring around camp", "Campfire faces at dusk", "Stars over the tent, on a tripod", "Morning coffee and fog"],
+    pool: ["Cannonball mid-air", "Faces coming up for air", "Wet footprints on the deck", "Floating in the shade", "Towels and popsicles after"],
+    snow: ["Fresh snow before anyone walks on it", "Bundling up at the door", "Sledding, from the bottom as they come at you", "A snowball mid-throw", "Building a snowman", "Red cheeks and snowy gloves up close", "Hot drinks back inside"],
+    road: ["Packing the truck", "The road ahead through the windshield, from the passenger seat", "Welcome signs and state lines", "Gas station stops and snacks", "Scenic pullouts with the truck for scale", "Kids asleep in the back", "The diner or campground at night", "Maps, tickets and little details", "Unloading back home"],
+    hike: ["Trailhead sign and boots on", "The group from behind on the trail", "Kids leading the way", "Small details: wildflowers, tracks, moss", "Stream crossings and waterfalls", "The snack break", "The summit or overlook, with people for scale", "Heading back down in evening light"],
+    tree: ["Loading the saw and the thermos", "The snowy road up the mountain", "Everyone pointing at different trees", "The pick, with the family around it", "The first cut and the sawdust", "Dragging it back to the truck", "Strapping it on", "Hot cocoa", "Bringing it through the front door", "First lights on the tree"]
+  };
+  function shots(title, key) {
+    return '<div class="note"><b>' + title + ' shot list:</b><ul><li>' + SHOTS[key].join('</li><li>') + '</li></ul></div>';
+  }
+
   var DOF = [
     ["f/1.8", "2.5 in", "10 in", "1.9 ft", "5.3 ft"],
     ["f/2.8", "4 in", "1.3 ft", "3 ft", "8.5 ft"],
@@ -651,9 +671,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     var h = '<p class="lede">Tap a card or note to open it. On Dial A the camera picks the shutter speed, so action cards use Dial M with Auto ISO.</p>';
     h += sec("Everyday", "g-day");
     SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Everyday", "everyday");
     h += sec("Dark and night", "g-night");
     h += '<p class="lede">On Dial M cards you set ISO and shutter yourself.</p>';
     NIGHT_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Halloween", "halloween");
+    h += shots("Campfire night", "campfire");
+    h += shots("Fireworks", "fireworks");
     h += sec("Indoors and holidays", "g-indoor");
     h += '<div class="note"><b>Set it once, then just shoot:</b> before anyone arrives, dial in the Holiday table card below and save it to 1 on the mode dial (camera menu, Memory, 1). Turn the dial to 1 and leave everything else alone. Take five test frames in each room and check them once.</div>';
     h += '<div class="note"><b>Around people:</b><ul>' +
@@ -673,14 +697,22 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       '<li>Dessert</li>' +
       '<li>Leftovers and dishes</li>' +
       '<li>The after-dinner couch</li></ul></div>';
+    h += shots("Christmas morning", "christmas");
+    h += shots("Birthday", "birthday");
+    h += shots("School program", "program");
     h += sec("Outdoors and seasons", "g-outdoor");
     OUTDOOR_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Hunting trip", "hunting");
+    h += shots("Camping", "camping");
+    h += shots("Pool day", "pool");
+    h += shots("Snow day", "snow");
     h += sec("Road trips", "g-road");
     h += '<div class="note"><b>On the road:</b><ul>' +
       '<li>The A7 II charges over its micro-USB port, so top it off from the truck between stops.</li>' +
       '<li>Keep the camera on the seat, not in a bag in the back. The good pullouts come fast.</li>' +
       '<li>Take the polarizer off when shooting through glass. It turns the windshield into rainbow stress patterns.</li></ul></div>';
     ROAD_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Road trip", "road");
     h += sec("Hikes", "g-hike");
     h += '<div class="note"><b>On the trail:</b><ul>' +
       '<li>A backpack strap clip keeps the camera at your chest instead of buried in the pack.</li>' +
@@ -688,6 +720,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       '<li>A zip bag and a lens cloth handle rain and spray.</li>' +
       '<li>Morning and evening light beats midday. Shade under trees is darker than it looks.</li></ul></div>';
     HIKE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Hike", "hike");
     h += sec("Christmas tree trip", "g-tree");
     h += '<div class="note"><b>Cold and snow:</b><ul>' +
       '<li>Exposure comp +1 to +1.7 so snow stays white. Back to 0 when the frame is mostly dark trees.</li>' +
@@ -696,6 +729,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       '<li>Before going into the warm truck or house, zip the camera in a bag and let it warm up for an hour. That keeps fog and moisture off the lens and sensor.</li>' +
       '<li>Thin liner gloves let you work the dials. The lens hood keeps snow off the glass.</li></ul></div>';
     TREE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Christmas tree", "tree");
     return h;
   }
 
