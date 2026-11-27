@@ -557,6 +557,19 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     ["49 / 55", "Polarizer fit", "Your polarizer is 49 mm, so it fits the 50 only. For both lenses later, a 55 mm polarizer plus a 49–55 mm step-up ring covers them."]
   ];
 
+  var TREE_SETUPS = [
+    { n: "Hunting for the tree, family on the move", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Turn the dial to 2 and the exposure comp dial to +1. Walk ahead and turn back as they come through the trees. Same for sledding and snowball fights." },
+    { n: "Cutting it down", ma: true, ap: "f/4–5.6", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2 works here too. Get low by the trunk and shoot a burst as it starts to tip. Stay well clear of where it falls." },
+    { n: "Family with the tree", ap: "f/5.6", iso: "100–400", ss: "1/250+", af: "AF-S · 10 s timer",
+      t: "Back up 15 to 20 ft so the whole tree fits on the 50. Exposure comp +1 for the snow. Set the camera on a stump or the truck hood with Self-timer (Cont.) to get yourself in it. A good Christmas card shot." },
+    { n: "Tree on the truck", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Get low at the front bumper with the mountains behind. Polarizer on for a deep blue sky and less glare off the paint." },
+    { n: "Hot cocoa break", ma: true, ap: "f/2–2.8", iso: "100–3200", ss: "1/250", af: "AF-S · Single",
+      t: "Steam shows best with the sun behind the mug. Get in close on hands and faces, as near as 1.5 ft." }
+  ];
+
   var DOF = [
     ["f/1.8", "2.5 in", "10 in", "1.9 ft", "5.3 ft"],
     ["f/2.8", "4 in", "1.3 ft", "3 ft", "8.5 ft"],
@@ -675,6 +688,14 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       '<li>A zip bag and a lens cloth handle rain and spray.</li>' +
       '<li>Morning and evening light beats midday. Shade under trees is darker than it looks.</li></ul></div>';
     HIKE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += sec("Christmas tree trip", "g-tree");
+    h += '<div class="note"><b>Cold and snow:</b><ul>' +
+      '<li>Exposure comp +1 to +1.7 so snow stays white. Back to 0 when the frame is mostly dark trees.</li>' +
+      '<li>Full sun on open snow is too bright for f/4 at 1/1000, even at ISO 100. Spin the shutter to 1/2000 to 1/4000 or stop down to f/8.</li>' +
+      '<li>Cold drains batteries fast. Keep two spares in an inside pocket and swap often.</li>' +
+      '<li>Before going into the warm truck or house, zip the camera in a bag and let it warm up for an hour. That keeps fog and moisture off the lens and sensor.</li>' +
+      '<li>Thin liner gloves let you work the dials. The lens hood keeps snow off the glass.</li></ul></div>';
+    TREE_SETUPS.forEach(function (s) { h += setupCard(s); });
     return h;
   }
 
@@ -806,7 +827,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
