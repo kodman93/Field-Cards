@@ -590,7 +590,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     park: ["The park entrance sign with the family", "Old Faithful going off, and the crowd watching", "The boardwalk through the steam", "Hot spring colors up close", "Bison on the road ahead, from the truck", "The Tetons from Mormon Row or Oxbow Bend at sunrise", "Mesa Falls on the way", "A picnic stop", "Kids asleep on the drive home"],
     fishing: ["Rigging up at the truck", "Waders and boots", "The water at first light", "Casting, from behind with the river ahead", "Kids with their first rod", "Fish on, rod bent", "The net shot", "Holding the catch", "The release", "Lunch on the bank"],
     dunes: ["Untouched dunes before anyone walks on them", "Footprints leading up the ridge", "Kids racing to the top", "Jumping and rolling down", "Sandboarding runs", "Sand pouring out of shoes", "The family small on the crest", "Silhouettes at sunset"],
-    fair: ["The entrance and the crowd", "Fair food, close up", "Kids with the animals", "The midway at blue hour", "Faces on the rides", "The flag and grandstand as the rodeo starts", "The gate opening", "The ride itself", "Cowboys waiting by the chutes, from the stands", "Walking out with cotton candy"],
+    yard: ["Pool cover off, the first swim of the year", "Cannonballs", "Water fight", "Popsicles dripping", "Burgers on the grill", "Dinner outside at golden hour", "Bubbles and chalk drawings", "Wet towels on the fence", "Sunset in the yard", "Kids asleep after a long day"],
+    winter: ["First snowfall, from the window", "Bundling up at the door", "Tracks in fresh snow", "Shoveling the driveway", "The snowman from start to finish", "Snowball fight", "Sledding runs", "Red cheeks up close", "Icicles and frost", "Hot cocoa back inside", "Snow gear drying by the door", "Christmas lights at blue hour"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
   };
@@ -652,17 +653,34 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       t: "Put them on the ridge against the sky. Exposure comp –1 to –1.7 turns them into clean shapes." }
   ];
 
-  var FAIR_SETUPS = [
-    { n: "Bronc or bull riding", ma: true, ap: "f/2.8", iso: "100–12800", ss: "1/1000", af: "AF-C · Cont Hi",
-      t: "Burst from the moment the gate opens. Focus on the rider. Under arena lights, open to f/1.8 if you need to and let ISO climb." },
-    { n: "Barrel racing", ma: true, ap: "f/2.8–4", iso: "100–12800", ss: "1/1000", af: "AF-C · Cont Hi",
-      t: "Pre-focus on the barrel nearest you and burst as the horse turns around it." },
-    { n: "Kids with animals in the barns", ma: true, ap: "f/2", iso: "100–6400", ss: "1/250", af: "AF-S · Single",
-      t: "Barns are dim. Get down to the animal's level with the kid's face in the frame." },
-    { n: "Kids on the rides", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Cont Hi",
-      t: "Stand where the ride swings toward you and burst. Ride lights on faces look great at dusk." },
-    { n: "Ferris wheel lit up", m: true, ap: "f/8", iso: "100", ss: "1–4 s", af: "AF-S · 2 s timer",
-      t: "Manual mode, tripod, at blue hour. The turning wheel becomes rings of light." }
+  var YARD_SETUPS = [
+    { n: "Pool jumps and cannonballs", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Pre-focus on the spot they jump from and burst from takeoff to splash. Polarizer on to cut glare off the water." },
+    { n: "Sprinklers and water fights", ma: true, ap: "f/4", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Put the sun behind the spray so the drops light up. A dark background like trees or the house makes them pop." },
+    { n: "Swings and trampoline", ma: true, ap: "f/4", iso: "100–3200", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Get low and shoot up so they fly against the sky. Burst at the top of the swing or bounce, where they hang for a moment." },
+    { n: "Bubbles at golden hour", ma: true, ap: "f/2.8", iso: "100–1600", ss: "1/500", af: "AF-C · Single",
+      t: "Low sun behind the bubbles makes the colors glow. Focus on the kid's face and let the bubbles blur around them." },
+    { n: "Backyard dinner at golden hour", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "Shoot down the length of the table with the low sun behind people. Exposure comp +0.7 so faces aren't dark." },
+    { n: "Sunset in the yard", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Exposure comp –0.7 to –1 for color. Put a kid, the dog or the swing set in front as a silhouette." }
+  ];
+
+  var WINTER_SETUPS = [
+    { n: "Snowball fight", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2 and exposure comp +1. Burst as the snowball leaves the hand. Expect to take a few hits." },
+    { n: "Sledding hill", ma: true, ap: "f/4–5.6", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Stand off to the side near the bottom and burst as they come at you. In full sun on snow, go to 1/2000 or f/8." },
+    { n: "Building a snowman", ap: "f/4", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "Exposure comp +1. Shoot the whole build, from the first snowball to the hat going on." },
+    { n: "Falling snow", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/250", af: "AF-S · Single",
+      t: "A dark background like trees or the house makes the flakes show. 1/250 gives soft streaks; 1/1000 freezes each flake." },
+    { n: "Frost and icicles", ap: "f/4–5.6", iso: "100–400", ss: "1/125+", af: "AF-S · Flex Spot",
+      t: "Early sun from behind makes ice glow. Get as close as 1.5 ft and focus on the sharpest edge." },
+    { n: "Christmas lights on the house", m: true, ap: "f/8", iso: "100–400", ss: "2–4 s", af: "AF-S · 2 s timer",
+      t: "Manual mode, tripod, 15 to 30 minutes after sunset so the sky is still deep blue." }
   ];
 
   var SKY_SETUPS = [
@@ -692,7 +710,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     park: ["The 50 is not a wildlife lens. Stay 25 yards from bison and elk and 100 yards from bears and wolves.", "Get to sunrise spots 30 minutes early. The best color often comes before the sun clears the horizon.", "Geyser steam shows best on cold mornings with the sun behind or beside it.", "Stay on the boardwalks in thermal areas."],
     fish: ["Polarizer on. It cuts the glare so you can see into the water.", "Keep the fish wet and the photo quick. Have the camera ready before it comes out of the net.", "Hold the fish close to your body, a little toward the camera, with wet hands.", "Early and late light on the water beats midday.", "Keep the camera in a dry bag in the boat or on the bank."],
     dune: ["Side light at sunrise or sunset shows the ripples and ridges. Midday flattens everything.", "Sand is bright like snow. Exposure comp +0.7 to +1.", "Keep the camera in a bag between shots and never change lenses on the sand. Wind blows grit everywhere.", "Footprints ruin clean dunes. Shoot the untouched side first.", "Stay well clear of dune buggies and UTVs."],
-    fair: ["Arenas are dim at night. Use f/1.8 to f/2.8 at 1/1000 and let Auto ISO climb. Grain beats blur.", "Sit low and near the end of the arena where the action comes toward you.", "Stay behind the fences. Never lean over or climb the rails.", "Midway lights and rides look best at blue hour, about 20 minutes after sunset.", "Animal barns are dim too. f/2 at 1/250 with ISO floating."],
+    yard: ["Golden hour, the last hour before sunset, is the best light in the yard.", "Midday sun means squinting and harsh shadows. Move people into open shade.", "Get down to the kids' level instead of shooting down at them.", "Keep the camera out of splash range, or in a towel between shots."],
+    winter: ["Exposure comp +1 to +1.7 so snow stays white.", "Cold drains batteries fast. Keep spares in an inside pocket.", "Zip the camera in a bag before going back inside and let it warm up, so it doesn't fog.", "Overcast days give soft, even light on faces in the snow.", "The lens hood keeps falling snow off the glass."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
   };
@@ -857,10 +876,14 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     h += tips("On the dunes", "dune");
     DUNE_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Sand dunes", "dunes");
-    h += sec("Fair and rodeo", "g-fair");
-    h += tips("At the fair", "fair");
-    FAIR_SETUPS.forEach(function (s) { h += setupCard(s); });
-    h += shots("Fair and rodeo", "fair");
+    h += sec("Backyard summer", "g-yard");
+    h += tips("In the yard", "yard");
+    YARD_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Backyard summer", "yard");
+    h += sec("Winter at home", "g-winter");
+    h += tips("In the snow", "winter");
+    WINTER_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Winter at home", "winter");
     h += sec("Dark sky trip", "g-sky");
     h += tips("Night sky", "sky");
     SKY_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1006,7 +1029,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Fair and rodeo": "Rodeo", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
