@@ -588,9 +588,9 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     backcountry: ["Gear laid out the night before", "Predawn at the trailhead", "Boots and trekking poles on the climb", "First light from your glassing spot", "Spotting scope with the basin behind", "Spike camp and dinner on the stove", "Tired faces at the end of the day", "Packing out", "The truck at the trailhead after"],
     youth: ["Getting the tag", "Practice at the range", "Getting dressed in orange in the dark", "Sitting together on the hill or in the blind", "The hand-on-the-shoulder moments", "Their first animal, their face up close", "Their reaction, before the posed photo", "Telling the story at home"],
     park: ["The park entrance sign with the family", "Old Faithful going off, and the crowd watching", "The boardwalk through the steam", "Hot spring colors up close", "Bison on the road ahead, from the truck", "The Tetons from Mormon Row or Oxbow Bend at sunrise", "Mesa Falls on the way", "A picnic stop", "Kids asleep on the drive home"],
-    truck: ["The hero shot at golden hour", "Wheel and tire close-up", "Lift and suspension from down low", "Interior and dash", "Muddy after the trail", "Climbing an obstacle", "Panning shot on a dirt road", "Lights on at blue hour", "Parked at camp with the view"],
-    range: ["Loading the truck and the range bag", "Setting up targets", "Hands loading magazines", "Eye and ear protection, close up", "The shot with brass in the air", "Checking groups at the target", "Kids learning with a parent right beside them", "Targets kept as souvenirs"],
-    camper: ["Before: inside and out, every wall", "Parts and tools laid out", "Wiring and the battery bank before the covers go on", "Solar panels on the roof", "Hands at work", "Each stage from the same spot", "Lights on inside at blue hour", "Finished, parked at its first camp"],
+    fishing: ["Rigging up at the truck", "Waders and boots", "The water at first light", "Casting, from behind with the river ahead", "Kids with their first rod", "Fish on, rod bent", "The net shot", "Holding the catch", "The release", "Lunch on the bank"],
+    dunes: ["Untouched dunes before anyone walks on them", "Footprints leading up the ridge", "Kids racing to the top", "Jumping and rolling down", "Sandboarding runs", "Sand pouring out of shoes", "The family small on the crest", "Silhouettes at sunset"],
+    fair: ["The entrance and the crowd", "Fair food, close up", "Kids with the animals", "The midway at blue hour", "Faces on the rides", "The flag and grandstand as the rodeo starts", "The gate opening", "The ride itself", "Cowboys waiting by the chutes, from the stands", "Walking out with cotton candy"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
   };
@@ -626,41 +626,43 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       t: "Stay at least 25 yards back. With the 50, make the animal small with the valley around it." }
   ];
 
-  var TRUCK_SETUPS = [
-    { n: "Hero shot, parked", ap: "f/5.6–8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
-      t: "Front corner angle from about 25 ft back, camera at headlight height. Turn the front wheels so the face of the wheel shows." },
-    { n: "Details and mods", ap: "f/2.8–4", iso: "100–800", ss: "1/125+", af: "AF-S · Flex Spot",
-      t: "Badges, wheels, lift, lights, interior. Get close, as near as 1.5 ft, and let the background blur." },
-    { n: "Crawling over rocks", ma: true, ap: "f/5.6", iso: "100–3200", ss: "1/1000", af: "AF-C · Cont Hi",
-      t: "Get low near the obstacle so the truck climbs toward you. Stand well clear of where it could slide or roll." },
-    { n: "Panning, truck moving", ma: true, ap: "f/11–16", iso: "100–1600", ss: "1/60", af: "AF-C · Cont Hi",
-      t: "Someone else drives past at 20 to 30 mph. Swing with the truck and keep shooting. In sun, the polarizer helps keep the slow shutter from overexposing. Expect lots of misses." },
-    { n: "Lights on at blue hour", m: true, ap: "f/8", iso: "100", ss: "2–8 s", af: "AF-S · 2 s timer",
-      t: "Manual mode, tripod. 15 to 30 minutes after sunset with every light on." }
+  var FISH_SETUPS = [
+    { n: "Casting, line in the air", ma: true, ap: "f/4–5.6", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Shoot from the side with the light behind the line so it glows. Burst the whole cast." },
+    { n: "Fish on, reeling in", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Watch the face, not the fish. The bent rod and the grin are the shot." },
+    { n: "Holding the catch", ap: "f/4", iso: "100–400", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Focus on the eyes. Get low so the water is behind them. Wet hands, a few quick frames, then back in the water." },
+    { n: "The release", ma: true, ap: "f/4", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Get low at the water's edge and burst as it swims off. The splash freezes at 1/1000." },
+    { n: "Sunrise on the river", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Exposure comp –0.7 for color. Fog on the water usually burns off within an hour of sunrise, so be there early." }
   ];
 
-  var GEAR_SETUPS = [
-    { n: "Rifle or handgun on a backdrop", ap: "f/8", iso: "100", ss: "Tripod", af: "AF-S · 2 s timer",
-      t: "Side window light. Keep the camera square on to the firearm so the whole length stays sharp. Wood, canvas or a dark blanket behind it." },
-    { n: "Gear flat-lay, overhead", ap: "f/5.6–8", iso: "100", ss: "Tripod", af: "AF-S · 2 s timer",
-      t: "Lay everything square on a plain surface with even gaps. Shoot straight down from a chair or ladder." },
-    { n: "Details: engraving, optics, ammo", ap: "f/4–5.6", iso: "100–400", ss: "Tripod", af: "AF-S · Flex Spot",
-      t: "1.5 ft is as close as the 50 focuses. Crop in later for more." },
-    { n: "Range day, the shot", ma: true, ap: "f/4–5.6", iso: "100–3200", ss: "1/2000+", af: "AF-C · Cont Hi",
-      t: "Stand behind the firing line and off to the side, never forward of it. Burst on the shot to catch brass in the air." },
-    { n: "Hunter and rifle portrait", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
-      t: "Open shade or golden hour. Focus on the eyes and let the rifle go a little soft." }
+  var DUNE_SETUPS = [
+    { n: "Ripples and ridgelines", ap: "f/8", iso: "100", ss: "1/250+", af: "AF-S · Single",
+      t: "Low side light at sunrise or sunset. Get low and let the ripples lead into the frame." },
+    { n: "People small on a big dune", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Have them walk the ridge while you stay below. Tiny people make the dune look huge." },
+    { n: "Kids running and jumping down", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2 and exposure comp +1 for the bright sand. Shoot from the bottom as they come at you." },
+    { n: "Sandboarding and sledding", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/2000", af: "AF-C · Cont Hi",
+      t: "Get low at the bottom and off to the side. 1/2000 freezes the sand spray." },
+    { n: "Silhouettes on the crest at sunset", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Put them on the ridge against the sky. Exposure comp –1 to –1.7 turns them into clean shapes." }
   ];
 
-  var BUILD_SETUPS = [
-    { n: "3D print, product style", ap: "f/5.6–8", iso: "100", ss: "Tripod", af: "AF-S · 2 s timer",
-      t: "Curve white or black poster board up behind the print for a seamless background. Side window light." },
-    { n: "Progress shot, same spot each time", ap: "f/8", iso: "100–800", ss: "1/60+", af: "AF-S · Single",
-      t: "Mark where you stand with tape so before, during and after line up. In tight spaces the 50 may be too tight to fit it all." },
-    { n: "Hands at work", ma: true, ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Single",
-      t: "Focus on the hands and the tool. Use 1/1000 to freeze sparks and sawdust." },
-    { n: "The finished reveal", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
-      t: "Golden hour, from the same angle as the before shot." }
+  var FAIR_SETUPS = [
+    { n: "Bronc or bull riding", ma: true, ap: "f/2.8", iso: "100–12800", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Burst from the moment the gate opens. Focus on the rider. Under arena lights, open to f/1.8 if you need to and let ISO climb." },
+    { n: "Barrel racing", ma: true, ap: "f/2.8–4", iso: "100–12800", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Pre-focus on the barrel nearest you and burst as the horse turns around it." },
+    { n: "Kids with animals in the barns", ma: true, ap: "f/2", iso: "100–6400", ss: "1/250", af: "AF-S · Single",
+      t: "Barns are dim. Get down to the animal's level with the kid's face in the frame." },
+    { n: "Kids on the rides", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Stand where the ride swings toward you and burst. Ride lights on faces look great at dusk." },
+    { n: "Ferris wheel lit up", m: true, ap: "f/8", iso: "100", ss: "1–4 s", af: "AF-S · 2 s timer",
+      t: "Manual mode, tripod, at blue hour. The turning wheel becomes rings of light." }
   ];
 
   var SKY_SETUPS = [
@@ -688,9 +690,9 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   var TIPS = {
     hunt: ["Keep the camera on a chest strap clip so it's out in seconds. The rifle always comes first.", "Shoot the hunt, not just the harvest: the dark start, the glassing, the miles.", "Dawn and dusk are dim. Use Manual with Auto ISO and let ISO climb before the shutter drops below 1/250 for people.", "Keep harvest photos respectful: clean the blood, tuck the tongue, no straddling, no gut pile in the frame.", "Keep landmarks that give away a spot out of photos you share."],
     park: ["The 50 is not a wildlife lens. Stay 25 yards from bison and elk and 100 yards from bears and wolves.", "Get to sunrise spots 30 minutes early. The best color often comes before the sun clears the horizon.", "Geyser steam shows best on cold mornings with the sun behind or beside it.", "Stay on the boardwalks in thermal areas."],
-    truck: ["Golden hour or overcast. Midday sun puts hard reflections all over the paint.", "Polarizer on to cut reflections off the paint and glass.", "Check the background: no other cars, poles or trash cans growing out of the roof.", "For rolling and panning shots, someone else drives. Never shoot while driving."],
-    gear: ["Window light from the side, with a white board or sheet opposite to fill the shadows.", "Tripod, ISO 100 and the 2 s timer. Nothing moves, so the shutter can be as slow as it needs.", "Wipe off fingerprints and dust first. They show at f/8.", "The polarizer cuts glare on blued steel, optics and glossy stocks.", "Clear the firearm before a photo session and keep muzzles pointed in a safe direction the whole time."],
-    build: ["Take the before photo. Everyone forgets it.", "Shoot each stage from the same spot so the photos line up.", "Window light for small parts. Turn off mixed overhead lights.", "Put hands and people in some frames so it's not just parts."],
+    fish: ["Polarizer on. It cuts the glare so you can see into the water.", "Keep the fish wet and the photo quick. Have the camera ready before it comes out of the net.", "Hold the fish close to your body, a little toward the camera, with wet hands.", "Early and late light on the water beats midday.", "Keep the camera in a dry bag in the boat or on the bank."],
+    dune: ["Side light at sunrise or sunset shows the ripples and ridges. Midday flattens everything.", "Sand is bright like snow. Exposure comp +0.7 to +1.", "Keep the camera in a bag between shots and never change lenses on the sand. Wind blows grit everywhere.", "Footprints ruin clean dunes. Shoot the untouched side first.", "Stay well clear of dune buggies and UTVs."],
+    fair: ["Arenas are dim at night. Use f/1.8 to f/2.8 at 1/1000 and let Auto ISO climb. Grain beats blur.", "Sit low and near the end of the arena where the action comes toward you.", "Stay behind the fences. Never lean over or climb the rails.", "Midway lights and rides look best at blue hour, about 20 minutes after sunset.", "Animal barns are dim too. f/2 at 1/250 with ISO floating."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
   };
@@ -847,18 +849,18 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     h += tips("In the parks", "park");
     PARK_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Yellowstone and Tetons", "park");
-    h += sec("Truck and off-road", "g-truck");
-    h += tips("Truck photos", "truck");
-    TRUCK_SETUPS.forEach(function (s) { h += setupCard(s); });
-    h += shots("Truck day", "truck");
-    h += sec("Gear and firearms", "g-gear");
-    h += tips("Gear photos", "gear");
-    GEAR_SETUPS.forEach(function (s) { h += setupCard(s); });
-    h += shots("Range day", "range");
-    h += sec("Builds and projects", "g-build");
-    h += tips("Documenting a build", "build");
-    BUILD_SETUPS.forEach(function (s) { h += setupCard(s); });
-    h += shots("Camper build", "camper");
+    h += sec("Fishing trip", "g-fish");
+    h += tips("On the water", "fish");
+    FISH_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Fishing trip", "fishing");
+    h += sec("Sand dunes", "g-dune");
+    h += tips("On the dunes", "dune");
+    DUNE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Sand dunes", "dunes");
+    h += sec("Fair and rodeo", "g-fair");
+    h += tips("At the fair", "fair");
+    FAIR_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Fair and rodeo", "fair");
     h += sec("Dark sky trip", "g-sky");
     h += tips("Night sky", "sky");
     SKY_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1004,7 +1006,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Truck and off-road": "Truck", "Gear and firearms": "Gear", "Builds and projects": "Builds", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Fair and rodeo": "Rodeo", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
