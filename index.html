@@ -380,6 +380,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   backdrop-filter: blur(12px);
 }
 .sky-on body::before { background: transparent; }
+.sky-on .tabs { padding: 6px; margin-inline: -6px; border-radius: 14px; }
 footer a { color: inherit; }
 .light-card .lt-day {
   margin: 4px 0 6px;
@@ -635,6 +636,11 @@ footer a { color: inherit; }
     camping: ["Loading the truck", "The road in and the first view", "Picking the spot", "Tent or camper going up", "Kids exploring the creek or trees", "Camp chairs and the view", "Dinner on the stove", "Campfire faces and marshmallows", "Headlamps and stars", "Frost and coffee in the morning", "Packing up and one last look"],
     lake: ["Loading the cooler and life jackets", "The first look at the water", "Toes in the water", "Jumping off the dock", "Paddling out", "Skipping rocks", "Sandcastles or rock stacks", "Lunch on the shore", "Wet hair and towels", "Sunset on the water"],
     town: ["Getting out of the truck", "Holding hands crossing the street", "Reflections in shop windows", "Treats: ice cream, donuts, hot chocolate", "The playground", "Murals and signs", "Feeding ducks or watching the river", "Long shadows on the walk back", "The unplanned moment you almost missed"],
+    home: ["Breakfast chaos", "Homework at the table", "Baking, flour everywhere", "Game night faces", "Dancing in the kitchen", "Blanket forts", "Brushing teeth in the mirror", "Bedtime stories", "Sleeping kids", "The front door on a busy morning"],
+    farm: ["Barns and old trucks", "Fence lines leading to the mountains", "Fields at golden hour", "Sprinklers glowing at sunset", "Harvest dust and machines", "Horses or cows along the fence", "Kids on a gravel road", "Big sky and storm clouds", "The drive home at blue hour"],
+    storm: ["Clouds building over the mountains", "First drops on the window", "Puddle jumping", "Rain boots by the door", "The rainbow", "Storm light breaking through", "Fog the next morning", "Lightning, from cover"],
+    shed: ["Boots and packs at the truck", "First glassing of the day", "Spread out across the hill", "The first find, where it lay", "The kid who found it", "Matching sets side by side", "Lunch on a ridge", "Packs loaded with antlers", "The pile on the tailgate"],
+    parade: ["Saving the curb spot", "Flags and face paint", "The first float", "Bands and horses", "Candy flying", "Kids running for candy", "Grandparents watching", "The crowd from behind", "Sticky hands after"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
   };
@@ -780,6 +786,69 @@ footer a { color: inherit; }
       t: "Storefronts, neon and holiday lights. Let them light the faces." }
   ];
 
+  var HOME_SETUPS = [
+    { n: "Baking or cooking together", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. Get flour, hands and faces in the frame. Shoot from across the counter." },
+    { n: "Game night", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. Shoot faces across the table at the big moment: the win, the groan, the accusation." },
+    { n: "Reading and bedtime", ma: true, ap: "f/1.8–2.8", iso: "100–6400", ss: "1/125", af: "AF-S · Single",
+      t: "Use just the bedside lamp. Faces close together, soft light. Stay quiet and take a few." },
+    { n: "Window light portrait", ap: "f/2–2.8", iso: "100–1600", ss: "1/200+", af: "AF-S · Flex Spot",
+      t: "Sit them beside a window, turned a little toward it. Focus on the nearer eye." },
+    { n: "Blanket forts and rainy days", ma: true, ap: "f/2", iso: "100–6400", ss: "1/250", af: "AF-S · Single",
+      t: "Shoot from the fort's doorway with a flashlight or string lights inside." }
+  ];
+
+  var FARM_SETUPS = [
+    { n: "Old barn", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Shoot from the road with the mountains or a big sky behind it." },
+    { n: "Fields at golden hour", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Get low so the crop fills the bottom and the sun sits near the horizon. Exposure comp –0.3 to –0.7." },
+    { n: "Sprinklers at sunset", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/1000", af: "AF-S · Single",
+      t: "Shoot toward the low sun so the spray glows. 1/1000 freezes the drops." },
+    { n: "Harvest dust", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Potato and grain harvest kick up dust that glows at sunset. Shoot from the road and stay well clear of the machines." },
+    { n: "Kids on a gravel road", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Kids running down the road with the fields and mountains behind." }
+  ];
+
+  var STORM_SETUPS = [
+    { n: "Storm clouds over the fields", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Exposure comp –0.7 for drama. Keep the horizon low so the sky fills the frame." },
+    { n: "Lightning at night", m: true, ap: "f/8", iso: "100–200", ss: "15–30 s", af: "Manual focus",
+      t: "Tripod, from inside the truck or under cover. Focus at infinity and take long frames back to back until a bolt lands in one." },
+    { n: "Rainbow", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Sun low behind you, rain ahead. Turn the polarizer slowly until the rainbow is strongest." },
+    { n: "Fog morning", ap: "f/5.6–8", iso: "100–800", ss: "1/125+", af: "AF-S · Single",
+      t: "Exposure comp +0.7 so the fog stays white. Fence lines and trees fading back make the shot." },
+    { n: "Kids in the rain", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Rain boots and puddle jumps. A dark background makes the drops show. Keep the camera under the hood or an umbrella." }
+  ];
+
+  var SHED_SETUPS = [
+    { n: "The find, where it lay", ap: "f/4", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Get low with the antler in front and the hills behind. Shoot it before anyone picks it up." },
+    { n: "Kid with their first shed", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Eye level, focus on their eyes, antler held a little toward the camera." },
+    { n: "Glassing the hillside", ap: "f/5.6", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "From behind, binoculars up, the hillside ahead." },
+    { n: "Hiking the ridges", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Walk ahead and turn back as they come up the slope." },
+    { n: "The day's pile", ap: "f/5.6–8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Line the finds up on the tailgate. Shoot straight on, then again from low." }
+  ];
+
+  var PARADE_SETUPS = [
+    { n: "Floats, bands and horses", ma: true, ap: "f/4", iso: "100–1600", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Shoot them coming toward you, not passing sideways." },
+    { n: "Kids catching candy", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Get low beside them and burst as the candy flies." },
+    { n: "Flags and faces", ap: "f/2.8", iso: "100–400", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Flags, face paint, red, white and blue. Fill the frame with one face." },
+    { n: "The crowd from behind", ap: "f/5.6", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Step back and shoot over the crowd with the parade coming down the street." }
+  ];
+
   var SKY_SETUPS = [
     { n: "Milky Way panorama with the 50", m: true, ap: "f/1.8–2.8", iso: "3200–6400", ss: "8 s", af: "Manual focus",
       t: "Tripod. Shoot 6 to 10 overlapping vertical frames left to right, then merge them in Lightroom (Photo Merge, Panorama) for a big, sharp print." },
@@ -813,6 +882,11 @@ footer a { color: inherit; }
     camp: ["Arrive with daylight left to shoot camp going up.", "Keep the camera where you can reach it, not under the gear.", "The best camp light is early morning and the last hour before sunset.", "Red headlamps at night keep everyone's night vision.", "Keep batteries warm in your sleeping bag on cold nights."],
     lake: ["Polarizer on. It cuts glare off the water and deepens the sky.", "Water bounces light up onto faces, which helps in the shade.", "Keep the camera in a dry bag near the water and on boats.", "Bright water and sand fool the meter. Exposure comp +0.3 to +0.7.", "Mornings are calm and glassy. Afternoon wind brings chop.", "Island Park and Henrys Lake make easy day trips."],
     town: ["Leave the camera on dial 1 or 2 so it's ready the second you lift it.", "Carry it on a strap, not in a bag. Spur-of-the-moment shots last seconds.", "Look for light first: a sunbeam, a lit window, long shadows.", "Shoot the in-between moments: waiting, walking, laughing between stops.", "Ask before photographing strangers up close."],
+    home: ["Window light is your best light at home. Turn off the overhead lights and move people toward the window.", "Dial 1 is set for indoors: f/2.8, 1/250, Auto ISO.", "Frame tight on one clean corner instead of the whole room.", "Shoot the routines: breakfast, homework, bedtime stories. They change the fastest."],
+    farm: ["Golden hour is the time. Low sun turns fields, barns and dust gold.", "Ask before stepping onto private land, and stay out of planted fields.", "Pull all the way off the road before you stop for a shot.", "Wheel lines and pivots spraying at sunset make great backlit shots."],
+    storm: ["Never stand in the open with lightning around. Shoot from inside the truck or a building.", "The best storm light comes when the sun breaks under the clouds, often late in the day.", "Rainbows need the sun low behind you and rain in front.", "The polarizer can strengthen a rainbow or erase it. Turn it slowly.", "Fog mornings are calm and soft. Exposure comp +0.7 keeps fog white."],
+    shed: ["Check winter range closure dates before you go. Some areas stay closed into spring.", "Overcast light shows antlers best. Bright sun bleaches them.", "Keep the camera on the chest clip. Finds happen fast.", "Shoot every find where it lay before anyone picks it up."],
+    parade: ["Get there early for a curb spot on the sunny side.", "Shoot the crowd too. Faces watching are half the story.", "Candy throws happen fast. Use dial 2.", "Stay back from the floats and horses."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
   };
@@ -1001,6 +1075,26 @@ footer a { color: inherit; }
     h += tips("Spur of the moment", "town");
     TOWN_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Around town", "town");
+    h += sec("At home", "g-home");
+    h += tips("Indoors at home", "home");
+    HOME_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("At home", "home");
+    h += sec("Farm country", "g-farm");
+    h += tips("Country roads", "farm");
+    FARM_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Country drive", "farm");
+    h += sec("Storms and weather", "g-storm");
+    h += tips("Weather", "storm");
+    STORM_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Storm day", "storm");
+    h += sec("Shed hunting", "g-shed");
+    h += tips("On the hunt for sheds", "shed");
+    SHED_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Shed hunt", "shed");
+    h += sec("Parades", "g-parade");
+    h += tips("Parade day", "parade");
+    PARADE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Parade day", "parade");
     h += sec("Dark sky trip", "g-sky");
     h += tips("Night sky", "sky");
     SKY_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1148,7 +1242,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
