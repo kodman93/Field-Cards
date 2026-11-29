@@ -113,7 +113,8 @@ h1 {
   background: var(--bg);
   padding-block: 8px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
 }
 .tab {
@@ -419,9 +420,8 @@ footer a { color: inherit; }
 (function () {
   var TABS = [
     ["setups", "Setups"],
-    ["iso", "ISO"],
-    ["aperture", "Aperture"],
-    ["shutter", "Shutter"],
+    ["drills", "Drills"],
+    ["settings", "Settings"],
     ["more", "More"]
   ];
 
@@ -644,7 +644,12 @@ footer a { color: inherit; }
     gather: ["Hugs at the door", "Food on the counter", "Around the table", "Grandparents with each grandkid", "Cousins together", "The generations photo", "Kids playing outside", "The big group photo", "Hands holding the baby", "Waves goodbye in the driveway"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"],
-    drill: ["One subject from five distances and heights", "The horizon on the top third, then the bottom third", "A fence, road or trail leading to someone", "Someone framed in a doorway or window", "A portrait through grass, leaves or lights", "A landscape with near, middle and far", "One small subject in a big empty space", "Hands or a detail filling the frame", "Good light first, then someone walking into it", "A reflection in a puddle, window or lake", "Your best shot again, the other way: vertical or horizontal", "Break a rule on purpose"]
+    drill: ["One subject from five distances and heights", "The horizon on the top third, then the bottom third", "A fence, road or trail leading to someone", "Someone framed in a doorway or window", "A portrait through grass, leaves or lights", "A landscape with near, middle and far", "One small subject in a big empty space", "Hands or a detail filling the frame", "Good light first, then someone walking into it", "A reflection in a puddle, window or lake", "Your best shot again, the other way: vertical or horizontal", "Break a rule on purpose"],
+    dlight: ["A face by the window, three ways", "Backlit hair at golden hour", "Someone in open shade with catchlights", "A silhouette against the sunset", "A shadow as the subject", "The same view morning, noon and evening", "Porch lights at blue hour", "Light through dust, steam or falling snow"],
+    ddepth: ["One subject at five apertures", "The same portrait against a wall and far from it", "10 frames on the nearer eye", "Two faces at different distances, both sharp", "Something focused by hand with peaking", "A shallow shot where only one thing is sharp", "A deep shot where everything is sharp"],
+    dmotion: ["A jump frozen at the peak", "The same motion at four shutter speeds", "A pan with a streaky background", "One peak caught without burst", "Your handheld limit, tested", "Water frozen, then silky", "Snow or water drops frozen in the air"],
+    dexpo: ["Snow that looks white, not gray", "A dark subject that stays dark", "A histogram pushed right without clipping", "A snowy scene checked with zebras", "A backlit face on Spot metering", "One scene at four ISOs, printed", "A three-shot HDR blend"],
+    dpeople: ["An evening at home with the camera always on", "Three reactions to three prompts", "Over someone's shoulder while they work or play", "Five photos of hands", "Someone mid-sentence", "One asked-for portrait", "A photo with you in it"]
   };
   function shots(title, key) {
     return '<div class="note"><b>' + title + ' shot list:</b><ul><li>' + SHOTS[key].join('</li><li>') + '</li></ul></div>';
@@ -909,6 +914,112 @@ footer a { color: inherit; }
       t: "Calm water, puddles, windows. The one time dead center works: put the waterline across the middle. Turn the polarizer until the reflection is brightest, or take it off." }
   ];
 
+  var LIGHT_DRILLS = [
+    { n: "Window light, three ways", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Room lights off, someone sitting by a window. Shoot them facing it, side-on to it, then with their back to it. Front is soft and even, side shows shape, and backlit needs exposure comp +1." },
+    { n: "Golden hour backlight", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Last hour before sunset. Put the sun behind their head and the lens hood on. Exposure comp +0.7 to +1 so faces aren't dark. If flare washes it out, hide the sun behind their head." },
+    { n: "Find the shade line", ap: "f/2.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Harsh midday sun? Move people just inside the shade of a tree, porch or building, facing out toward open sky. The edge of the shade gives soft, bright light and catchlights in the eyes." },
+    { n: "Silhouettes", ap: "f/8", iso: "100–400", ss: "1/500+", af: "AF-S · Single",
+      t: "Someone against a bright sky at sunrise or sunset. Exposure comp –1 to –2 until they go black. Clean outlines read best: a profile, a raised hand, space between people." },
+    { n: "Hard light and shadows", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Midday makes strong shapes: fence shadows, light through blinds, long shadows of people walking. Make the shadow the subject. Exposure comp –0.7 keeps the bright parts from blowing out." },
+    { n: "One spot, three times of day", ap: "f/8", iso: "100–800", ss: "1/125+", af: "AF-S · Single",
+      t: "Pick a view near home, like the backyard or a field toward the mountains. Shoot it from the same spot in the morning, at midday and at golden hour, then compare them side by side in Lightroom." },
+    { n: "Blue hour", ap: "f/2.8", iso: "100–6400", ss: "1/60+", af: "AF-S · Single",
+      t: "The 20 to 30 minutes after sunset, when the sky turns deep blue and porch lights come on. Brace on something solid. White balance on Daylight keeps the blue." }
+  ];
+
+  var DEPTH_DRILLS = [
+    { n: "Aperture ladder", ap: "f/1.8–8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "One subject a few feet away with a busy background 20 ft or more behind. Without moving, shoot at f/1.8, 2.8, 4, 5.6 and 8. Compare the backgrounds in Lightroom." },
+    { n: "Move the background back", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Same aperture, same distance to the person, three spots: against a wall, 10 ft from it, then 50 ft from anything behind. The farther the background, the softer it gets, without changing a setting." },
+    { n: "Nearest eye at f/1.8", ap: "f/1.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Close portrait at 4 to 6 ft. Put a small Flex Spot right on the nearer eye and shoot 10 frames. Count the sharp eyes at 100%. Keep at it until 8 of 10 are sharp." },
+    { n: "Two faces, both sharp", ap: "f/2.8–4", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Two people, one a step behind the other. Focus on the front face, then the back face, then a point between them. See which keeps both sharp, then try it again at f/4." },
+    { n: "Recompose or move the point", ap: "f/1.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Focus on an eye with the point in the center, hold the half-press and swing to put them on a third. Then do it again by moving Flex Spot instead. Up close at f/1.8, moving the point stays sharper." },
+    { n: "Manual focus with peaking", ap: "f/1.8–2.8", iso: "100–3200", ss: "1/250+", af: "Manual focus",
+      t: "Turn on Peaking (gear menu, Peaking Level, Mid) and switch focus to MF. Focus on still things at f/1.8 and watch the colored edges show what's sharp. Good practice before a star night." }
+  ];
+
+  var MOTION_DRILLS = [
+    { n: "Freeze the action", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Kids jumping off the step, the dog shaking off water, snow thrown in the air. Burst through the whole move and find the peak frame later." },
+    { n: "Shutter ladder", ma: true, ap: "f/4", iso: "100–6400", ss: "1/1000–1/15", af: "AF-C · Cont Hi",
+      t: "Something that keeps moving: a swing, a creek, a spinning kid. Shoot at 1/1000, 1/250, 1/60 and 1/15 and watch the blur grow while ISO keeps the brightness even. Shade or late day keeps the slow ones from going too bright." },
+    { n: "Panning", ma: true, ap: "f/8–16", iso: "100–400", ss: "1/30–1/60", af: "AF-C · Cont Hi",
+      t: "Someone biking or running past, side to side. Follow them with your whole upper body, press mid-swing and keep turning after. Expect 1 keeper in 10 at first. In bright sun, close down to f/16 so it isn't too bright." },
+    { n: "Time the peak", ma: true, ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Single shot",
+      t: "Burst off. Catch the top of a jump or a swing with one press, a hair before the peak. It trains timing that burst can't." },
+    { n: "Find your handheld limit", ma: true, ap: "f/5.6", iso: "100–6400", ss: "1/60–1/8", af: "AF-S · Single",
+      t: "A still subject with fine detail, like a sign or a bookshelf. Steady Shot on. Shoot five frames each at 1/60, 1/30, 1/15 and 1/8, braced well. The slowest speed where most are sharp at 100% is your limit." },
+    { n: "Water two ways", m: true, ap: "f/11–16", iso: "100", ss: "1/1000, then ¼ s+", af: "AF-S · 2 s timer",
+      t: "Tripod by a creek or a sprinkler. Shoot the water at 1/1000, then as slow as the light allows. With the polarizer at f/16, a slow shot usually needs shade, overcast or dusk." }
+  ];
+
+  var EXPO_DRILLS = [
+    { n: "Exposure comp ladder", ap: "f/5.6", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "Snow, a white house or a bright sky. Shoot at 0, +0.7, +1.3 and +2 with the comp dial and see where white looks white without losing detail. Then try something dark at –0.7 and –1.3." },
+    { n: "Read the histogram", ap: "f/5.6", iso: "100–1600", ss: "1/250+", af: "AF-S · Single",
+      t: "Turn it on (gear menu, DISP Button, Monitor, check Histogram), then press DISP until it shows. Push a bright scene and a dark one as far right as you can without the graph hitting the right wall." },
+    { n: "Zebras for blown highlights", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Turn on Zebra at 100+ (gear menu, Zebra). Stripes show on anything losing detail. On a sunny snow day, dial exposure comp down until the stripes only cover the sun and bright glints." },
+    { n: "Spot vs Multi, backlit face", ap: "f/2.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Sun behind someone. Shoot on Multi metering, then switch to Spot, put the center of the frame on their face, half-press and recompose. Spot exposes the face and lets the sky go bright." },
+    { n: "Your grain limit", m: true, ap: "f/5.6", iso: "800–12800", ss: "To match", af: "AF-S · Single",
+      t: "One dim indoor scene, camera on a table or tripod. Shoot at ISO 800, 3200, 6400 and 12800, slowing the shutter to keep the brightness the same. Denoise one, print all at 8.5×11 at work and see where grain starts to bother you." },
+    { n: "Bracket and blend", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Cont. Bracketing",
+      t: "Bright sky over a dark valley, or a window in a dark room. Set Drive to Cont. Bracketing, 1.0 EV, 3 images, and hold still or use a tripod. In Lightroom, select the three, Photo Merge, HDR." }
+  ];
+
+  var PEOPLE_DRILLS = [
+    { n: "Camera on all evening", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. Wear the camera at home for a whole evening and shoot a little at a time. After an hour nobody notices it, including you." },
+    { n: "Prompt, don't pose", ap: "f/2.8–4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Give an action instead of a pose: walk toward me, whisper a secret, look at the dog, squeeze in tight. Shoot the reaction, not the setup." },
+    { n: "Over the shoulder", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Shoot what someone is doing from behind them: a kid drawing, hands on a fishing rod, someone taking in the view. No eye contact, so it's easy, and it tells a story." },
+    { n: "Hands and details", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "A whole outing with no faces: hands around mugs, boots in the snow, a small hand in a big one. Low pressure, and these often end up favorites." },
+    { n: "Talk, then shoot", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-C · Wide + Face",
+      t: "Ask someone a question they like answering and shoot while they talk. People look natural mid-sentence. Lower the camera between bursts and keep the conversation going." },
+    { n: "Ask for one portrait", ap: "f/2–2.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "At a get-together, ask one relative for a quick portrait in good light. Two minutes, five frames, then show them the best one on the screen." }
+  ];
+
+  var HANDLING_ROWS = [
+    ["Blind", "Settings by feel", "Eye to the viewfinder, change aperture, exposure comp and ISO without looking. Say each setting out loud, then check it."],
+    ["1 ↔ 2", "Switch dial slots fast", "Go from dial 1 to dial 2 and back in under 5 seconds, until your fingers know the way."],
+    ["5 s", "Ready in five", "Camera off at your side. Turn it on, raise it, frame, focus and shoot in 5 seconds. Switch it on as you lift, since it takes a moment to wake."],
+    ["Point", "Move the focus point", "With Flex Spot, move the point to each third of the frame without taking your eye away."],
+    ["Grip", "Hold it steady", "Left hand under the lens, elbows tucked, breathe out and press gently. Brace on a tree, a doorframe or a fence post when you can."],
+    ["Habits", "Field habits", "Spare battery warm in a pocket, lens cap in the same spot every time, card formatted in the camera only after it's backed up."],
+    ["Reset", "Back to home base", "When you put the camera away: Dial A, f/2.8, exposure comp 0, AF-S. The next grab starts from a known spot."]
+  ];
+
+  var REVIEW_ROWS = [
+    ["3", "Pick your best three", "After every outing, flag only three. Choosing is the fastest way to see what works."],
+    ["Why", "One line each", "For each keeper, write one line in the Caption field of the Metadata panel saying why it works. Read them back after a month."],
+    ["R, O", "Check the crop", "Crop (R), then press O to cycle overlays: thirds, golden ratio, grid. Shift+O turns the golden spiral."],
+    ["Misses", "Learn from the misses", "Sort the rejects by what went wrong: blur, focus, exposure or composition. The biggest pile is your next drill."],
+    ["\\", "Before and after", "Press \\ in Develop to flip between before and after. If the edit is doing all the work, get more right in the camera."],
+    ["Sets", "A collection per drill", "Make a Lightroom collection for each drill. Months later it shows how far you've come."]
+  ];
+
+  var CHALLENGE_ROWS = [
+    ["20", "20-frame outing", "Stop at 20 shots. Every frame has to be on purpose."],
+    ["30 days", "One photo a day", "One keeper a day for a month, even on busy days. Indoors counts."],
+    ["1", "One subject, one month", "The same tree, view or room all month, in different light, weather and angles."],
+    ["B&W", "Black-and-white week", "Set Creative Style to B/W so the screen shows black and white. The RAW file keeps the color if you want it back."],
+    ["Color", "Color hunt", "One color per outing: red, yellow or blue. Find it everywhere."],
+    ["A–Z", "Alphabet hunt", "Find letters in shapes: a fence makes an A, a coiled hose an O. Fun with the kids."],
+    ["10 min", "Don't move", "Stand in one spot for 10 minutes and make 10 different photos without walking."]
+  ];
+
   var TIPS = {
     hunt: ["Keep the camera on a chest strap clip so it's out in seconds. The rifle always comes first.", "Shoot the hunt, not just the harvest: the dark start, the glassing, the miles.", "Dawn and dusk are dim. Use Manual with Auto ISO and let ISO climb before the shutter drops below 1/250 for people.", "Keep harvest photos respectful: clean the blood, tuck the tongue, no straddling, no gut pile in the frame.", "Keep landmarks that give away a spot out of photos you share."],
     park: ["The 50 is not a wildlife lens. Stay 25 yards from bison and elk and 100 yards from bears and wolves.", "Get to sunrise spots 30 minutes early. The best color often comes before the sun clears the horizon.", "Geyser steam shows best on cold mornings with the sun behind or beside it.", "Stay on the boardwalks in thermal areas."],
@@ -928,7 +1039,12 @@ footer a { color: inherit; }
     gather: ["Turn the dial to 1 when you walk in and leave it there indoors.", "Get the generations photo early, before anyone leaves.", "Put the camera down for stretches. People relax when it isn't always up, and the next shots get better.", "Hand the camera to a cousin for one with you in it."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."],
-    drill: ["Pick one drill per outing and stick with it. Repeating it is what makes it automatic.", "20-frame challenge: stop at 20 shots and make each one count.", "Turn on the grid: gear menu, Grid Line, Rule of 3rds Grid.", "Before you press the shutter, sweep the edges for poles, bright spots and cut-off hands or feet.", "Messy background? Take one step left or right, or get lower, before you shoot.", "Shoot your keepers both ways. Verticals suit cards and 8.5×11 prints.", "In Lightroom, crop (R) and press O to cycle the thirds overlays. For your best three, ask what you'd change if you reshot."]
+    drill: ["Pick one drill per outing and stick with it. Repeating it is what makes it automatic.", "20-frame challenge: stop at 20 shots and make each one count.", "Turn on the grid: gear menu, Grid Line, Rule of 3rds Grid.", "Before you press the shutter, sweep the edges for poles, bright spots and cut-off hands or feet.", "Messy background? Take one step left or right, or get lower, before you shoot.", "Shoot your keepers both ways. Verticals suit cards and 8.5×11 prints.", "In Lightroom, crop (R) and press O to cycle the thirds overlays. For your best three, ask what you'd change if you reshot."],
+    dlight: ["Look at the light before the subject: where it comes from and how hard it is.", "Turn people, not the camera, until the light falls on their face the way you want.", "Catchlights, the small bright spots in the eyes, make portraits look alive. Face people toward the brightest sky or window.", "Overcast is one giant soft light. Great for faces, flat for landscapes.", "More, Light shows today's golden hour and blue hour times."],
+    ddepth: ["Check focus at 100% in Lightroom or zoomed in on the camera screen. The small screen looks sharp even when it isn't.", "Background blur comes from aperture, how close you are and how far the background is. Change one at a time.", "Settings, Sharp zone shows how much is sharp at each aperture."],
+    dmotion: ["Freeze or blur is a choice. Decide before you raise the camera.", "Use Manual with Auto ISO for these: you set the shutter and ISO follows.", "Steady Shot on handheld, off on a tripod.", "Settings, Shutter lists the speed for each kind of motion."],
+    dexpo: ["The meter wants everything middle gray. Snow comes out gray and dark things come out muddy unless you dial comp.", "Exposure comp works in Aperture priority and in Manual with Auto ISO.", "Blown highlights can't be saved in Lightroom. Dark shadows usually can, with some grain.", "Shooting RAW means white balance and about a stop of exposure are fixable later."],
+    dpeople: ["Confidence comes from reps. Short, frequent sessions beat one big day.", "Shoot, then lower the camera and talk. People relax when it isn't always up.", "Show people a good shot on the screen. They warm up fast.", "Candid doesn't mean hidden. It means letting things happen instead of directing them."]
   };
   function tips(title, key) {
     return '<div class="note"><b>' + title + ':</b><ul><li>' + TIPS[key].join('</li><li>') + '</li></ul></div>';
@@ -1016,10 +1132,6 @@ footer a { color: inherit; }
     h += sec("Everyday", "g-day");
     SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Everyday", "everyday");
-    h += sec("50 mm composition drills", "g-drill");
-    h += tips("Practice", "drill");
-    DRILL_SETUPS.forEach(function (s) { h += setupCard(s); });
-    h += shots("Composition drills", "drill");
     h += sec("Dark and night", "g-night");
     h += '<p class="lede">On Dial M cards you set ISO and shutter yourself.</p>';
     NIGHT_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1154,8 +1266,47 @@ footer a { color: inherit; }
     return h;
   }
 
-  function isoHTML() {
-    var h = '<p class="lede">Auto ISO minimum stays at 100. Set the maximum from how big you will print.</p>';
+  function drillsHTML() {
+    var h = '<p class="lede">Practice with the 50. Pick one drill per outing, tap a card to open it, and use the shot list at the end of each section.</p>';
+    h += sec("Composition", "g-drill");
+    h += tips("Practice", "drill");
+    DRILL_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Composition drills", "drill");
+    h += sec("Light", "d-light");
+    h += tips("Seeing light", "dlight");
+    LIGHT_DRILLS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Light drills", "dlight");
+    h += sec("Focus and depth", "d-depth");
+    h += tips("Focus and depth", "ddepth");
+    DEPTH_DRILLS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Focus and depth drills", "ddepth");
+    h += sec("Motion", "d-motion");
+    h += tips("Motion", "dmotion");
+    MOTION_DRILLS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Motion drills", "dmotion");
+    h += sec("Exposure", "d-expo");
+    h += tips("Exposure", "dexpo");
+    EXPO_DRILLS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Exposure drills", "dexpo");
+    h += sec("People", "d-people");
+    h += tips("Shooting people", "dpeople");
+    PEOPLE_DRILLS.forEach(function (s) { h += setupCard(s); });
+    h += shots("People drills", "dpeople");
+    h += sec("Camera handling", "d-handle");
+    h += '<p class="lede">No subject needed. Do these at home until the camera stops getting in the way.</p>';
+    HANDLING_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Lightroom review", "d-review");
+    h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
+    REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Challenges", "d-challenge");
+    h += '<p class="lede">Longer games for when the drills feel easy.</p>';
+    CHALLENGE_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    return h;
+  }
+
+  function settingsHTML() {
+    var h = '<p class="lede">ISO, aperture, shutter and the rest of the dials, one section at a time.</p>';
+    h += '<p class="lede">Auto ISO minimum stays at 100. Set the maximum from how big you will print.</p>';
     ISO_ROWS.forEach(function (r) {
       var pct = Math.round(Math.log(r[1] / 100) / Math.log(256) * 1000) / 10;
       var color = r[1] <= 800 ? "var(--good)" : (r[1] <= 3200 ? "var(--warn)" : "var(--bad)");
@@ -1169,19 +1320,8 @@ footer a { color: inherit; }
       '<li>Expose bright, with the histogram leaning right, then pull it down later. Brightening a dark file adds grain.</li>' +
       '<li>Skip ISO 50. It costs highlight range.</li>' +
       '<li>These maximums are cautious. Noise reduction can buy back about a stop.</li></ul></div>';
-    h += sec("Night and low light");
-    h += '<p class="lede">In the dark, the print-size maximums above are often too low for moving subjects. Take the shot over the grain, then denoise.</p>';
-    ISO_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    h += sec("Your printers");
-    h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Print</th><th>Printer</th><th>Pixels/in</th><th>Max ISO</th><th>Crop room</th></tr></thead><tbody>';
-    PRINTS.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
-    h += '</tbody></table></div></div>';
-    h += '<p class="lede">Pixels per inch with no crop. 18×24 and 8.5×11 are squarer than the sensor, so the sides get trimmed. Leave room left and right for heads and hands. When an 18×24 candidate needs a crop, Lightroom Super Resolution doubles the pixels.</p>';
-    return h;
-  }
-
-  function apertureHTML() {
-    var h = '<p class="lede">Choose by what you want sharp, then check the background.</p>';
+    h += sec("Aperture");
+    h += '<p class="lede">Choose by what you want sharp, then check the background.</p>';
     h += '<div class="note"><b>Small number, big opening.</b> f/1.8 and f/2.8 let in the most light and blur the background. f/8 and f/11 keep more in focus but let in less light, so ISO goes up. Each full stop (2.8, 4, 5.6, 8) halves the light and Auto ISO doubles to make up for it. Indoors, going from f/2.8 to f/8 turns ISO 800 into ISO 6400.</div>';
     h += sec("How much is sharp with your 50 mm");
     h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Aperture</th><th>Subject 4 ft</th><th>8 ft</th><th>12 ft</th><th>20 ft</th></tr></thead><tbody>';
@@ -1213,29 +1353,35 @@ footer a { color: inherit; }
     HYPER.forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; });
     h += '</tbody></table></div></div>';
     h += '<p class="lede">Approximate for 24 MP full frame. Focus at the distance in the third column and everything from the fourth to infinity is sharp.</p>';
-    h += sec("Night and low light");
-    AP_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    return h;
-  }
-
-  function shutterHTML() {
-    var h = '<p class="lede">Minimum speeds to stop the subject. Slow to fast.</p>';
+    h += sec("Shutter");
+    h += '<p class="lede">Minimum speeds to stop the subject. Slow to fast.</p>';
     SS_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += '<div class="note"><b>Holding your shutter speed:</b> the A7 II has no minimum shutter setting for Auto ISO, so Aperture priority picks its own speed and it is often too slow for moving people.<ol>' +
       '<li>Shoot Manual with Auto ISO. You pick aperture and shutter, ISO floats between your min and max, and the exposure comp dial still works. This acts like Aperture priority with the shutter locked.</li>' +
       '<li>Or use Shutter priority when motion is all that matters.</li></ol>' +
       '<div style="margin-top:8px">If ISO reaches your max, the shutter slows (Aperture priority) or the shot underexposes (Manual). Open the aperture or raise the max.</div></div>';
     h += '<div class="note"><b>Handheld floor:</b> 1 ÷ focal length, doubled for 24 MP. A 50 mm lens wants 1/100 and a 200 mm lens wants 1/400. Steady Shot helps your shake, never subject motion.</div>';
+    h += sec("Camera settings");
+    h += '<p class="lede">The rest of the dials.</p>';
+    MORE_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<div class="note"><b>Back-button focus:</b> menu, Custom Settings, Custom Key Settings, AEL Button, AF On. Then turn off AF with the shutter button.</div>';
     h += sec("Night and low light");
+    h += '<p class="lede"><b>ISO.</b> In the dark, the print-size maximums are often too low for moving subjects. Take the shot over the grain, then denoise.</p>';
+    ISO_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<p class="lede"><b>Aperture</b></p>';
+    AP_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<p class="lede"><b>Shutter</b></p>';
     SS_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += '<div class="note"><b>Night in Aperture priority:</b> once ISO hits your max, the camera starts slowing the shutter below what people can hold still for. Switch to Manual with Auto ISO at 1/125 for people or 1/250 for moving kids, and raise your max ISO. Anything over a second belongs in Manual mode on a tripod.</div>';
+    h += '<p class="lede"><b>Focus and the rest</b></p>';
+    MORE_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     return h;
   }
 
   function moreHTML() {
-    var h = '<p class="lede">The rest of the dials.</p>';
-    MORE_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    h += '<div class="note"><b>Back-button focus:</b> menu, Custom Settings, Custom Key Settings, AEL Button, AF On. Then turn off AF with the shutter button.</div>';
+    var h = '<p class="lede">Today\'s light and your gear.</p>';
+    h += sec("Light today");
+    h += '<div class="card light-card"><p class="lt-note">Working out the light times.</p></div>';
     h += sec("Your dial slots");
     h += '<div class="note"><b>Save a setup to the mode dial:</b><ol>' +
       '<li>Set everything first. Turn the dial to M or A, then set aperture, shutter, Auto ISO min and max, focus mode, focus area and drive.</li>' +
@@ -1244,19 +1390,20 @@ footer a { color: inherit; }
       '<li>Changes you make while on a slot are not saved unless you register them again. To change a slot, set it up and save over it.</li>' +
       '<li>Set the exposure comp dial on top by hand. M1 to M4 only show up with a memory card in the camera.</li></ol></div>';
     SLOTS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    h += sec("Night and low light");
-    MORE_NIGHT.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    h += sec("Polarizer");
-    CPL_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Your lenses");
     h += '<div class="note"><b>Setup cards with the kit zoom:</b> the cards assume your 50 mm. When a card asks for f/1.8 to f/2.8, set the zoom to its smallest number (f/3.5 at 28 mm, f/5.6 at 70 mm) and let Auto ISO climb. Everything else on the card stays the same.</div>';
     LENS_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
-    h += sec("Light today");
-    h += '<div class="card light-card"><p class="lt-note">Working out the light times.</p></div>';
+    h += sec("Polarizer");
+    CPL_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Your printers");
+    h += '<div class="card"><div class="tablewrap"><table><thead><tr><th>Print</th><th>Printer</th><th>Pixels/in</th><th>Max ISO</th><th>Crop room</th></tr></thead><tbody>';
+    PRINTS.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+    h += '<p class="lede">Pixels per inch with no crop. 18×24 and 8.5×11 are squarer than the sensor, so the sides get trimmed. Leave room left and right for heads and hands. When an 18×24 candidate needs a crop, Lightroom Super Resolution doubles the pixels.</p>';
     return h;
   }
 
-  var BUILDERS = { setups: setupsHTML, iso: isoHTML, aperture: apertureHTML, shutter: shutterHTML, more: moreHTML };
+  var BUILDERS = { setups: setupsHTML, drills: drillsHTML, settings: settingsHTML, more: moreHTML };
 
   /* ---------- tabs ---------- */
   var tabsEl = document.getElementById("tabs");
@@ -1286,11 +1433,11 @@ footer a { color: inherit; }
   });
 
   /* ---------- one section at a time ---------- */
-  var FIRST = { setups: "Everyday", iso: "By print size", aperture: "Basics", shutter: "By activity", more: "Settings" };
+  var FIRST = { setups: "Everyday", drills: "Composition", settings: "ISO", more: "Light" };
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "50 mm composition drills": "Drills", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -1394,7 +1541,7 @@ footer a { color: inherit; }
     if (!count) {
       var p = document.createElement("p");
       p.className = "lede";
-      p.textContent = "No cards match. Try one word, like snow, pool or ISO.";
+      p.textContent = "No cards match. Try one word, like snow, panning or ISO.";
       results.appendChild(p);
     }
     results.hidden = false;
@@ -1405,6 +1552,7 @@ footer a { color: inherit; }
 
   function show(id) {
     if (!results.hidden) { q.value = ""; qclear.hidden = true; results.hidden = true; results.innerHTML = ""; }
+    id = { iso: "settings", aperture: "settings", shutter: "settings" }[id] || id;
     if (!BUILDERS[id]) id = "setups";
     TABS.forEach(function (t) {
       var on = t[0] === id;

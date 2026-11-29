@@ -3,8 +3,13 @@
 Kody's Sony A7 II quick-glance settings cards, installed on his Pixel as an app from GitHub Pages (main branch, root).
 Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwfhJzQJ6 (keep both in sync).
 
+## Tabs (Nov 2026)
+- Four tabs: Setups (activity cards), Drills (practice with the 50: Composition, Light, Depth, Motion, Exposure, People, Handling, Review, Challenges), Settings (ISO, Aperture, Sharp zone, What's sharp, Landscape focus, Shutter, Camera, Night — the old ISO, Aperture and Shutter tabs plus the camera settings rows) and More (Light today, Dial slots, Lenses, Polarizer, Printers). Old #iso, #aperture and #shutter links open Settings.
+- Builders: setupsHTML, drillsHTML, settingsHTML, moreHTML. Drill data: DRILL_SETUPS (composition), LIGHT_DRILLS, DEPTH_DRILLS, MOTION_DRILLS, EXPO_DRILLS, PEOPLE_DRILLS (setup cards, each with tips and a shot list under keys drill, dlight, ddepth, dmotion, dexpo, dpeople), HANDLING_ROWS, REVIEW_ROWS, CHALLENGE_ROWS (row cards).
+- Kody has pre-approved pushing field cards updates to this repo without asking.
+
 ## How to update
-- All content lives in `index.html` (data arrays near the top of the script: SETUPS, DRILL_SETUPS (50 mm composition drills, right after Everyday), NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, TREE_SETUPS, HUNT_SETUPS, PARK_SETUPS, FISH_SETUPS, DUNE_SETUPS, YARD_SETUPS, WINTER_SETUPS, FALL_SETUPS, CAMP_SETUPS, LAKE_SETUPS, TOWN_SETUPS, GATHER_SETUPS, HOME_SETUPS, FARM_SETUPS, STORM_SETUPS, SHED_SETUPS, PARADE_SETUPS, SKY_SETUPS, FAMILY_SETUPS, TIPS (rendered with tips(title, key)), ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, LENS_ROWS, SHOTS (shot lists, rendered with shots(title, key) after each setup group), DOF...). Lenses: 50 mm f/1.8 (main) and the 28–70 kit zoom (rarely used).
+- All content lives in `index.html` (data arrays near the top of the script: SETUPS, NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, TREE_SETUPS, HUNT_SETUPS, PARK_SETUPS, FISH_SETUPS, DUNE_SETUPS, YARD_SETUPS, WINTER_SETUPS, FALL_SETUPS, CAMP_SETUPS, LAKE_SETUPS, TOWN_SETUPS, GATHER_SETUPS, HOME_SETUPS, FARM_SETUPS, STORM_SETUPS, SHED_SETUPS, PARADE_SETUPS, SKY_SETUPS, FAMILY_SETUPS, TIPS (rendered with tips(title, key)), ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, LENS_ROWS, SHOTS (shot lists, rendered with shots(title, key) after each setup group), DOF...). Lenses: 50 mm f/1.8 (main) and the 28–70 kit zoom (rarely used).
 - `slot: "1"` on a setup card shows a "Saved on dial 1" pill; only mark slots Kody has actually saved (slot 1 = Holiday table, slot 2 = Kids and dogs on the move, as of Nov 2026).
 - Setup cards: `ma: true` = Manual + Auto ISO, `m: true` = full Manual, neither = Aperture priority.
 - Add to what exists; don't rewrite cards he likes.
