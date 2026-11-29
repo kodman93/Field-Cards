@@ -346,6 +346,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .unit-count { flex: none; font-size: 13px; color: var(--muted); }
 .unit-body { display: grid; gap: 10px; }
 .game.done .val::after { content: " ✓"; color: var(--good); }
+.game.skipped .val::after { content: " ↷"; color: var(--warn); }
+.backup { display: grid; gap: 12px; }
+.bk-line { margin: 0; font-weight: 600; }
+.bk-note { margin: 0; font-size: 14px; color: var(--muted); }
 .wherebar, .dbtns { display: flex; flex-wrap: wrap; gap: 6px; }
 .dbtns { gap: 8px; }
 .ghost { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: 600 15px var(--font-body); cursor: pointer; }
@@ -1820,7 +1824,7 @@ footer a { color: inherit; }
     h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
     REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Camera school", "d-school");
-    h += '<p class="lede">' + LEARN_GAMES.length + ' lessons in ' + (window.FC_UNITS || []).length + ' units, from your first dial to master projects. Learn my camera in Challenges deals the next one in order, or open any lesson here. A check marks the ones you have done.</p>';
+    h += '<p class="lede">' + LEARN_GAMES.length + ' lessons in ' + (window.FC_UNITS || []).length + ' units, from your first dial to master projects. Learn my camera in Challenges deals the next one in order, or open any lesson here. A check marks the ones you have done, and a curved arrow marks the ones you skipped. Back up your progress in More, Progress.</p>';
     h += '<p class="lede" id="schoolprog"></p>';
     var lastU = null;
     LEARN_GAMES.forEach(function (g) {
@@ -1837,7 +1841,7 @@ footer a { color: inherit; }
     h += '<div class="card dealer" id="dealer">' +
       '<div class="dbtns"><button type="button" class="pick" id="dealhome">Pick one for me</button><button type="button" class="ghost" id="dealany">Away from home</button><button type="button" class="ghost" id="deallearn">Learn my camera</button></div>' +
       '<div id="dealt" aria-live="polite"></div>' +
-      '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealtwist">Add a twist</button></div>' +
+      '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealtwist">Add a twist</button><button type="button" class="ghost" id="dealskip" hidden>Skip for now</button></div>' +
       '<div class="dmeta" id="dealmeta"></div></div>';
     h += sec("Challenge library", "d-library");
     h += '<p class="lede">Every challenge, by where you can do it. Tap one to open its rules, a shot list and settings.</p>';
@@ -1944,6 +1948,11 @@ footer a { color: inherit; }
     PRINTS.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
     h += '</tbody></table></div></div>';
     h += '<p class="lede">Pixels per inch with no crop. 18×24 and 8.5×11 are squarer than the sensor, so the sides get trimmed. Leave room left and right for heads and hands. When an 18×24 candidate needs a crop, Lightroom Super Resolution doubles the pixels.</p>';
+    h += sec("Your progress");
+    h += '<div class="card backup"><p class="bk-line" id="bkstat">Checking your progress.</p>' +
+      '<div class="dbtns"><button type="button" class="pick" id="bksave">Save backup file</button><button type="button" class="ghost" id="bkload">Restore from file</button></div>' +
+      '<input type="file" id="bkfile" accept=".json,application/json" hidden>' +
+      '<p class="bk-note">Your lessons, challenges, skips and saved location live on this phone. Clearing Chrome\'s browsing history and cached images and files is safe. Clearing cookies and site data erases them, so save a backup first or leave that box unchecked. If they ever get erased, open the app once with service, then restore the file from your Downloads.</p></div>';
     return h;
   }
 
@@ -1981,7 +1990,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Challenge library": "Library", "Camera school": "School", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Challenge library": "Library", "Camera school": "School", "Your progress": "Progress", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -2050,9 +2059,20 @@ footer a { color: inherit; }
   (function () {
     var box = document.getElementById("dealer");
     if (!box) return;
-    var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta"), twistBtn = document.getElementById("dealtwist");
+    var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta"), twistBtn = document.getElementById("dealtwist"), skipBtn = document.getElementById("dealskip");
     var saved = store("fc-mode"), mode = saved === "any" || saved === "learn" ? saved : "home", done = {}, cur = null;
     try { (JSON.parse(store("fc-done") || "[]") || []).forEach(function (k) { done[k] = 1; }); } catch (e) {}
+    var skip = [];
+    try { skip = JSON.parse(store("fc-skip") || "[]") || []; } catch (e) {}
+    function saveSkip() { store("fc-skip", JSON.stringify(skip)); }
+    function learnNext() {
+      var undone = LEARN_GAMES.filter(function (g) { return !done[g.id]; });
+      if (!undone.length) return null;
+      var fresh1 = undone.filter(function (g) { return skip.indexOf(g.id) < 0; });
+      if (fresh1.length) return fresh1[0];
+      for (var i = 0; i < skip.length; i++) { var sg = find(LEARN_GAMES, skip[i]); if (sg && !done[sg.id]) return sg; }
+      return undone[0];
+    }
     function month() { return new Date().getMonth() + 1; }
     function homeOK(g) { return !!g.at && (g.at.indexOf("home") >= 0 || g.at.indexOf("yard") >= 0); }
     function awayOK(g) { return !g.at || g.at.indexOf("town") >= 0 || g.at.indexOf("out") >= 0; }
@@ -2093,7 +2113,8 @@ footer a { color: inherit; }
       var f = fresh().length, d = Object.keys(done).length;
       if (mode === "learn") {
         var ld = LEARN_GAMES.filter(function (g) { return done[g.id]; }).length;
-        meta.textContent = ld + " of " + LEARN_GAMES.length + " lessons done" + (f ? "" : ". Every lesson is done. Open any of them again in Drills, School");
+        var sk2 = skip.filter(function (id) { return !done[id]; }).length;
+        meta.textContent = ld + " of " + LEARN_GAMES.length + " lessons done" + (sk2 ? " · " + sk2 + " skipped for later" : "") + (f ? "" : ". Every lesson is done. Open any of them again in Drills, School");
         return;
       }
       meta.textContent = (f ? f + " new challenges left " : "Every new challenge here is done, so remixes keep coming ") +
@@ -2107,7 +2128,11 @@ footer a { color: inherit; }
       });
     }
     function school() {
-      Array.prototype.forEach.call(document.querySelectorAll(".game[data-id]"), function (c) { c.classList.toggle("done", !!done[c.getAttribute("data-id")]); });
+      Array.prototype.forEach.call(document.querySelectorAll(".game[data-id]"), function (c) {
+        var id = c.getAttribute("data-id");
+        c.classList.toggle("done", !!done[id]);
+        c.classList.toggle("skipped", !done[id] && skip.indexOf(id) >= 0);
+      });
       Array.prototype.forEach.call(document.querySelectorAll(".unit[data-unit]"), function (u) {
         var cards = u.querySelectorAll(".unit-body > .game"), n = 0;
         Array.prototype.forEach.call(cards, function (c) { if (done[c.getAttribute("data-id")]) n++; });
@@ -2117,7 +2142,10 @@ footer a { color: inherit; }
       if (prog) {
         var nx = LEARN_GAMES.filter(function (g) { return !done[g.id]; })[0];
         var ld = LEARN_GAMES.filter(function (g) { return done[g.id]; }).length;
-        prog.textContent = ld + " of " + LEARN_GAMES.length + " done" + (nx ? ". Next up: Lesson " + nx.num + ", " + nx.n + "." : ". You finished the school.");
+        var sk = skip.filter(function (id) { return !done[id]; }).length;
+        nx = learnNext();
+        prog.textContent = ld + " of " + LEARN_GAMES.length + " done" + (sk ? ", " + sk + " skipped for later" : "") +
+          (nx ? ". Next up: Lesson " + nx.num + ", " + nx.n + "." : ". You finished the school.");
       }
     }
     function show() {
@@ -2125,20 +2153,22 @@ footer a { color: inherit; }
       store("fc-deal", keyOf(cur));
       twistBtn.textContent = cur.t ? "Different twist" : "Add a twist";
       twistBtn.hidden = cur.g.g === "learn";
+      skipBtn.hidden = cur.g.g !== "learn";
       paintModes();
       school();
       count();
     }
     function deal() {
       if (mode === "learn") {
-        var ls = fresh();
-        if (!ls.length) {
+        var nx = learnNext();
+        if (!nx) {
           dealt.innerHTML = '<p class="dsub">You have done every lesson in the school. Open any of them again in Drills, School.</p>';
           twistBtn.hidden = true;
+          skipBtn.hidden = true;
           count();
           return;
         }
-        cur = { g: ls[0], t: null, p: null, remix: false };
+        cur = { g: nx, t: null, p: null, remix: false };
         show();
         return;
       }
@@ -2173,7 +2203,19 @@ footer a { color: inherit; }
       hd.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.getElementById("dealdone").addEventListener("click", function () {
-      if (cur) { done[cur.remix ? keyOf(cur) : cur.g.id] = 1; store("fc-done", JSON.stringify(Object.keys(done))); }
+      if (cur) {
+        done[cur.remix ? keyOf(cur) : cur.g.id] = 1;
+        store("fc-done", JSON.stringify(Object.keys(done)));
+        if (skip.indexOf(cur.g.id) >= 0) { skip.splice(skip.indexOf(cur.g.id), 1); saveSkip(); }
+      }
+      next();
+    });
+    skipBtn.addEventListener("click", function () {
+      if (!cur || cur.g.g !== "learn") return;
+      var i = skip.indexOf(cur.g.id);
+      if (i >= 0) skip.splice(i, 1);
+      skip.push(cur.g.id);
+      saveSkip();
       next();
     });
     twistBtn.addEventListener("click", function () {
@@ -2193,6 +2235,66 @@ footer a { color: inherit; }
     cur = fromKey(store("fc-deal"));
     if (cur && inMode(cur.g) && !done[cur.remix ? keyOf(cur) : cur.g.id]) show();
     else { cur = null; deal(); }
+  })();
+
+  /* ---------- progress backup: a file in Downloads survives clearing Chrome's site data ---------- */
+  (function () {
+    var save = document.getElementById("bksave");
+    if (!save) return;
+    var stat = document.getElementById("bkstat"), file = document.getElementById("bkfile");
+    function keys() {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("fc-") === 0 && k !== "fc-wx") out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+    function status(msg) {
+      var n = 0, at = store("fc-backup-at");
+      try { n = (JSON.parse(store("fc-done") || "[]") || []).length; } catch (e) {}
+      stat.textContent = (msg ? msg + " " : "") + (n === 1 ? "1 lesson or challenge done. " : n + " lessons and challenges done. ") +
+        (at ? "Last backup " + new Date(+at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) + "." : "No backup saved yet.");
+    }
+    save.addEventListener("click", function () {
+      store("fc-backup-at", String(Date.now()));
+      var data = { app: "field-cards", saved: new Date().toISOString(), keys: {} };
+      keys().forEach(function (k) { data.keys[k] = store(k); });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+      a.download = "field-cards-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      status("Backup saved to your Downloads.");
+    });
+    document.getElementById("bkload").addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var data = JSON.parse(r.result);
+          if (!data || data.app !== "field-cards" || !data.keys) throw new Error("not a backup");
+          Object.keys(data.keys).forEach(function (k) { if (k.indexOf("fc-") === 0 && data.keys[k] != null) store(k, data.keys[k]); });
+          status("Progress restored. Reloading.");
+          setTimeout(function () { location.reload(); }, 800);
+        } catch (e) {
+          status("That file isn't a Field Cards backup. Pick the .json file you saved.");
+        }
+        file.value = "";
+      };
+      r.readAsText(f);
+    });
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    window.addEventListener("hashchange", function () { status(); });
+    document.getElementById("panels").addEventListener("click", function (e) { if (e.target.closest("#p-more .jump .chip")) status(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) status(); });
+    status();
   })();
 
   /* ---------- search every card ---------- */
