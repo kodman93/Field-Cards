@@ -305,7 +305,29 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .views { display: grid; gap: 10px; }
 .pick { justify-self: start; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 15px var(--font-body); cursor: pointer; }
 .pick:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-.card.picked { outline: 3px solid var(--accent); outline-offset: 2px; }
+.game .row { padding-right: 26px; }
+.game .what span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.game.open .what span { display: block; }
+.gmore { display: none; gap: 14px; margin-top: 12px; cursor: auto; }
+.game.open .gmore { display: grid; }
+.gsec > small, .dealer .lbl { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.gsec ol, .gsec ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+.gset .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gset .stat { padding: 6px 8px; }
+.gset .stat strong { font-size: 19px; overflow-wrap: anywhere; }
+.gset .focus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font-size: 14px; font-weight: 600; }
+.gset .focus small { margin-right: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.gset .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.gset ul.gx { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.dealer { display: grid; gap: 12px; border: 2px solid var(--accent); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+.dealer .lbl { margin: 0; }
+#dealt { display: grid; gap: 14px; }
+.dsub { margin: 0; color: var(--muted); }
+.dmeta { font-size: 13px; color: var(--muted); }
+.wherebar, .dbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+.dbtns { gap: 8px; }
+.ghost { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: 600 15px var(--font-body); cursor: pointer; }
+.ghost:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .setup { position: relative; padding: 12px; cursor: pointer; }
 .setup .sethead h3 { padding-right: 26px; }
 .setup::after, .note.fold::after {
@@ -1013,69 +1035,423 @@ footer a { color: inherit; }
     ["Sets", "A collection per drill", "Make a Lightroom collection for each drill. Months later it shows how far you've come."]
   ];
 
-  var CHALLENGE_GROUPS = [
-    ["Quick games, one outing", [
-      ["10 min", "Don't move", "Stand in one spot for 10 minutes and make 10 different photos without walking."],
-      ["Color", "Color hunt", "One color per outing: red, yellow or blue. Find it everywhere."],
-      ["Low", "Ankle level", "Every shot from below your knees. Kids, dogs and snow look completely different down there."],
-      ["High", "Looking down", "Every shot from above: a chair, a stair, a hillside. Tables, kids playing, boots in the snow."],
-      ["Shapes", "Shape hunt", "One circle, one triangle and one square, then a single frame with all three."],
-      ["Texture", "Texture walk", "Ten textures you could almost feel: bark, frost, rust, wool, sand. Low side light makes them pop."],
-      ["2 & 3", "Pairs and threes", "Things in twos and threes: boots by the door, birds on a wire, three trees on a ridge."],
-      ["Shadow", "Shadows only", "Photograph shadows and never the thing casting them."],
-      ["Mirror", "Reflection hunt", "Puddles, windows, sunglasses, a spoon, calm water. Every frame needs a reflection in it."],
-      ["Frame", "Frames only", "Every photo framed by something: a doorway, branches, a window, a gap in a fence."],
-      ["Blur", "Blur on purpose", "Every frame has deliberate blur: a pan, a slow shutter, shooting through leaves. Nothing tack sharp allowed."],
-      ["Sound", "Photograph a sound", "Photos that make you hear something: wind, a creek, laughter, a barking dog, crunching snow."],
-      ["Behind", "Turn around", "After every shot, turn around and take one the other way. The better photo is often behind you."],
-      ["3×3", "Nine-photo grid", "Nine photos of one outing that work as a 3×3 grid: three wide, three medium, three close."],
-      ["Vs.", "Opposites", "Pairs of photos: big and small, old and new, hot and cold, fast and slow."]
-    ]],
-    ["Rules and limits", [
-      ["20", "20-frame outing", "Stop at 20 shots. Every frame has to be on purpose."],
-      ["1 shot", "One frame only", "One shot allowed for the whole outing. Look for at least 30 minutes before you press the shutter."],
-      ["36", "One roll of film", "36 frames, no deleting, no burst. Treat the card like a single roll of film."],
-      ["No peek", "No peeking", "Turn off Auto Review (gear menu, Auto Review, Off) and don't look at the screen until you're home."],
-      ["f/1.8", "Wide-open day", "Everything at f/1.8 all day. You'll learn exactly where focus lands."],
-      ["f/8", "f/8 and be there", "Lock f/8 all day and think only about where you stand and when you press."],
-      ["M", "Full Manual day", "Dial M with ISO set by hand. No Auto ISO for a whole outing."],
-      ["Center", "Dead center", "Every subject dead center. Find out when it works: faces, symmetry, reflections."],
-      ["Tall", "Vertical only", "A whole outing in vertical. Good practice for cards and 8.5×11 prints."],
-      ["10 steps", "Ten steps apart", "Take a photo, walk ten steps, take another. Keep going until you have 20."],
-      ["Square", "Square crop", "Compose everything to be cropped square in Lightroom, with the subject well inside the middle of the frame."]
-    ]],
-    ["With the kids", [
-      ["A–Z", "Alphabet hunt", "Find letters in shapes: a fence makes an A, a coiled hose an O. Fun with the kids."],
-      ["Swap", "Camera swap", "Hand a kid the camera, strap around their neck, for 20 frames. Then shoot what they shot and see the world from their height."],
-      ["Hunt", "Photo scavenger hunt", "Write a list together: something red, something tiny, something old, something that makes you laugh. First to find them all wins."],
-      ["5", "Five-frame story", "Tell a story in five photos: the start, a problem, the middle, the best moment, the end. Let the kids pick the story."],
-      ["Names", "Spell their names", "Spell each kid's name in found letters, then print the letters as a strip for their room."],
-      ["Tiny", "Tiny world", "Put a small toy in a big scene: a figure on a rock, a dinosaur in the snow. Get down low, as close as 1.5 ft."],
-      ["Guess", "Guess what it is", "Super close-ups of everyday things for the family to guess: a zipper, a fork, the dog's nose."],
-      ["Trade", "Trade portraits", "Take each other's portrait in the same spot, then compare them side by side."]
-    ]],
-    ["Seasons and outings", [
-      ["First", "Firsts of the year", "First snow, first buds, first warm day, first fall color. Keep a folder for them every year."],
-      ["4", "One spot, four seasons", "Pick a view near home and shoot it from the exact same spot in winter, spring, summer and fall."],
-      ["Gold", "Golden hour streak", "Shoot golden hour five days in a row. More, Light has the times."],
-      ["Frost", "Frost morning", "Get out before the sun hits: frost on leaves, fences and windows, as close as 1.5 ft."],
-      ["Lights", "Christmas lights, ten ways", "Blurry bokeh, faces lit by the tree, the house at blue hour, lights through branches, reflections in ornaments. Ten different photos."],
-      ["Snow", "One color in the snow", "Snow scenes at exposure comp +1 to +1.7 with only one color in the frame: a red coat, a green tree."],
-      ["Miles", "A photo every mile", "On a hike, one photo at every mile or every 20 minutes, whatever is there."],
-      ["Stops", "Every stop", "On a road trip, one frame at every stop: gas, food, pullouts. The boring ones become the story."]
-    ]],
-    ["Long games and prints", [
-      ["30 days", "One photo a day", "One keeper a day for a month, even on busy days. Indoors counts."],
-      ["1", "One subject, one month", "The same tree, view or room all month, in different light, weather and angles."],
-      ["B&W", "Black-and-white week", "Set Creative Style to B/W so the screen shows black and white. The RAW file keeps the color if you want it back."],
-      ["52", "52-week project", "A new theme every week for a year. Print the best one each week at 8.5×11 at work."],
-      ["Door", "Same doorway, every month", "Each kid in the same doorway on the first of every month. Hang the year of prints side by side."],
-      ["Book", "Year-end photo book", "Flag one keeper a week, then make a book or a box of prints at the end of the year."],
-      ["Pair", "Side-by-side prints", "Two photos that belong together, printed side by side on one 11×17."],
-      ["Card", "Card candidate", "Every outing, try for one shot that could be a holiday or birthday card: vertical, with room for words."],
-      ["Print", "Print it or it didn't count", "Each month, print your best three. Pin them up for a week and see which still hold up."]
-    ]]
+  /* ---------- challenges: games, twists and places; the dealer mixes them ---------- */
+  /* Game fields: v short label, n name, g library group, p settings profile, r rules, s example shot list.
+     Optional: at allowed place groups, mo months it can be played, c sets its own frame count, k same-idea key shared with a twist,
+     t tags a twist can clash with, x extra setting lines, long multi-day (library only), lib library only. */
+  var PROFILES = {
+    general: [{ ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" }, { ap: "f/2.8", iso: "100–6400", ss: "1/125+", af: "AF-S · Flex Spot" }],
+    people: [{ ma: true, ap: "f/2.8", iso: "100–1600", ss: "1/250", af: "AF-C · Wide + Face" }, { ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face" }],
+    action: [{ ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi" }, { ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi" }],
+    detail: [{ ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" }, { ap: "f/2.8–4", iso: "100–6400", ss: "1/125+", af: "AF-S · Flex Spot" }],
+    scene: [{ ap: "f/8", iso: "100–800", ss: "1/125+", af: "AF-S · Single" }, { ap: "f/4–5.6", iso: "100–6400", ss: "1/60+", af: "AF-S · Single" }],
+    blur: [{ ma: true, ap: "f/8–16", iso: "100–400", ss: "1/15–1/60", af: "AF-C · Cont Hi" }, { ma: true, ap: "f/4–8", iso: "100–3200", ss: "1/8–1/30", af: "AF-C · Cont Hi" }],
+    bokeh: [{ ap: "f/1.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" }, { ap: "f/1.8", iso: "100–6400", ss: "1/125+", af: "AF-S · Flex Spot" }],
+    low: [{ ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125", af: "AF-S · Single" }, { ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125", af: "AF-S · Single" }],
+    sil: [{ ap: "f/8", iso: "100–400", ss: "1/500+", af: "AF-S · Single", x: ["Exposure comp –1 to –2"] }, { ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Single", x: ["Exposure comp –1 to –2"] }],
+    pet: [{ ma: true, ap: "f/2.8", iso: "100–1600", ss: "1/500", af: "AF-C · Flex Spot" }, { ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Flex Spot" }]
+  };
+
+  var CH_GROUPS = [["quick", "Quick games, one outing"], ["kids", "With the kids"], ["season", "Seasons and outings"], ["long", "Long games and prints"]];
+
+  var GAMES = [
+    { g: "quick", v: "10 min", n: "Don't move", p: "general", k: "still", t: ["still"],
+      r: ["Pick one spot and stay in it for 10 minutes.", "Make 10 different photos without walking: turn, crouch, look up, look down, get close.", "No two frames of the same thing from the same distance."],
+      s: ["The widest view from your spot", "Something at your feet", "Straight up", "A detail within arm's reach", "Something far off, tight with the 50", "Whatever moves past while you wait"] },
+    { g: "quick", v: "Color", n: "Color hunt", p: "general", t: ["color"],
+      r: ["Pick one color before you start: red, yellow or blue.", "Every frame has that color in it, and it's the first thing you notice.", "At least 10 frames, from big areas of the color to tiny touches."],
+      s: ["A big wall or field of the color", "A tiny touch of it in a plain scene", "Someone wearing it", "It in nature", "It on a sign or a door", "Two shades of it side by side"] },
+    { g: "quick", v: "Low", n: "Ankle level", p: "general", k: "low",
+      r: ["Every shot from below your knees.", "Kneel, sit or lie down. Never shoot from standing height.", "At least 10 frames."],
+      s: ["Kids or the dog at their eye level", "Boots coming toward you", "A path stretching away", "Grass or snow in front with the subject behind", "Looking up at someone", "Something small that looks big from down there"] },
+    { g: "quick", v: "High", n: "Looking down", p: "general", k: "high",
+      r: ["Every shot looking down: from a chair, a stair, a hill or a raised arm.", "Hold the camera level with the ground for clean shapes, or tilt it for drama.", "At least 10 frames."],
+      s: ["The dinner table from above", "Kids playing on the floor", "Boots in the snow", "Leaves, rocks or toys on the ground", "Someone looking up at you", "A pattern on the ground"] },
+    { g: "quick", v: "Shapes", n: "Shape hunt", p: "general", c: true,
+      r: ["Find a circle, a triangle and a square.", "Then make one frame with all three.", "Shapes can come from shadows, gaps and arrangements, not just objects."],
+      s: ["A circle: a wheel, a plate, a ring of light", "A triangle: a roofline, a tent, bent knees", "A square: a window, a box, a tile", "A shape made of empty space", "All three in one frame"] },
+    { g: "quick", v: "Texture", n: "Texture walk", p: "detail", c: true,
+      r: ["Find ten textures you could almost feel.", "Put the light to one side so the texture throws shadows.", "Fill the frame. No background."],
+      s: ["Tree bark", "Frost or snow crystals", "Rust or peeling paint", "A wool sweater or blanket", "Sand or gravel", "Weathered wood", "Water ripples", "Fur", "A stone wall", "Leaves"] },
+    { g: "quick", v: "2 & 3", n: "Pairs and threes", p: "general",
+      r: ["Every frame shows things in twos or threes.", "Try both and see which reads better. Odd numbers often look more natural.", "At least 10 frames."],
+      s: ["Two pairs of boots by the door", "Birds on a wire", "Three trees on a ridge", "Two kids side by side", "Three mugs on a table", "A pair of anything on a plain background"] },
+    { g: "quick", v: "Shadow", n: "Shadows only", p: "scene", x: ["Exposure comp –0.7"],
+      r: ["Photograph shadows, never the thing casting them.", "Low sun, early or late, makes the longest shadows.", "Exposure comp –0.7 keeps them deep."],
+      s: ["Your own shadow", "Kids' shadows playing", "A fence shadow across snow or grass", "Leaf shadows on a wall", "Window light shapes on the floor", "A shadow that looks like something else"] },
+    { g: "quick", v: "Mirror", n: "Reflection hunt", p: "general", x: ["Polarizer: turn it until the reflection is strongest, or take it off"],
+      r: ["Every frame needs a reflection in it.", "Puddles, windows, sunglasses, spoons, calm water.", "Focus on the reflection, not the surface."],
+      s: ["A puddle with the sky in it", "A face in a window", "Mountains in calm water", "The room in a spoon", "Yourself in sunglasses", "Lights reflected at night"] },
+    { g: "quick", v: "Frame", n: "Frames only", p: "general",
+      r: ["Every photo is framed by something: a doorway, branches, a window, a gap in a fence.", "Focus on the subject, not the frame.", "At least 8 frames."],
+      s: ["Someone in a doorway", "Mountains through branches", "Kids through a fence gap", "The yard through a window", "A face between two hands", "A frame inside a frame"] },
+    { g: "quick", v: "Blur", n: "Blur on purpose", p: "blur", k: "blur",
+      r: ["Every frame has deliberate blur: a pan, a slow shutter or shooting through something.", "Nothing tack sharp allowed.", "At least 10 frames. Expect lots of misses."],
+      s: ["A pan of someone running", "Moving water", "Kids spinning", "Lights moving at dusk", "A slow shutter in a busy place", "Leaves in the wind"] },
+    { g: "quick", v: "Sound", n: "Photograph a sound", p: "general",
+      r: ["Every photo should make you hear something.", "Show what makes the sound and what reacts to it.", "At least 8 frames."],
+      s: ["Wind in trees or grass", "A creek", "Laughter", "A barking dog", "Crunching snow", "A bell, a whistle or a slammed door"] },
+    { g: "quick", v: "Behind", n: "Turn around", p: "general", k: "turn", c: true,
+      r: ["After every shot, turn around and take one the other way.", "Keep the pairs together when you review.", "At least 10 pairs."],
+      s: ["The view, then the people looking at it", "The sunset, then the light on faces", "The trail ahead, then the trail behind", "The kids, then what they're looking at", "The front door, then the street"] },
+    { g: "quick", v: "3×3", n: "Nine-photo grid", p: "general", c: true,
+      r: ["Nine photos of one outing that work together as a 3×3 grid.", "Three wide, three medium, three close.", "Keep the colors and light consistent."],
+      s: ["Wide: the whole place", "Wide: people in it", "Wide: the way out", "Medium: someone doing something", "Medium: a group", "Medium: a landmark", "Close: hands", "Close: a texture", "Close: one telling detail"] },
+    { g: "quick", v: "Vs.", n: "Opposites", p: "general", c: true,
+      r: ["Make pairs of photos that are opposites.", "Shoot both halves of each pair on the same outing.", "At least 5 pairs."],
+      s: ["Big and small", "Old and new", "Hot and cold", "Fast and slow", "Light and dark", "Loud and quiet"] },
+    { g: "quick", v: "Light", n: "Light chaser", p: "general", c: true,
+      r: ["Find ten different kinds of light.", "The light is the subject. Something just has to be standing in it.", "Say where the light comes from before each shot."],
+      s: ["Window light", "A lamp at night", "Backlight through hair or leaves", "Dappled light under a tree", "Light bouncing off snow or a wall", "Golden hour", "Open shade", "Light through a gap", "A candle or screen glow", "Soft overcast light"] },
+    { g: "quick", v: "Lines", n: "Line hunt", p: "scene", t: ["far"],
+      r: ["Every frame has a line leading the eye to something.", "Get low so the line starts in a bottom corner.", "At least 8 frames."],
+      s: ["A road to the mountains", "A fence to a person", "A trail into the trees", "A river bend", "Sidewalk cracks", "Shadows as lines"] },
+    { g: "quick", v: "Pattern", n: "Pattern and break", p: "general", c: true,
+      r: ["Find a pattern, then find one where something breaks it.", "Fill the frame with the pattern.", "At least 4 pairs."],
+      s: ["Fence posts, then one leaning", "Bricks, then one missing", "Rows of crops, then a person in them", "Stacked wood, then one odd piece", "Tiles, then a toy on them"] },
+    { g: "quick", v: "1–10", n: "Number hunt", p: "general", c: true,
+      r: ["Find the numbers 1 to 10, in order, in the world around you.", "Numbers can be written or counted: three trees counts as 3.", "One frame per number."],
+      s: ["1: one of something alone", "2: a pair", "3 on an address", "4 legs", "5 fingers", "A speed limit or a price", "A count of birds", "10 of anything"] },
+    { g: "quick", v: "Hands", n: "Hands at work", p: "detail", c: true,
+      r: ["Photograph hands doing eight different things.", "Get close and focus on the hands.", "No posing. Wait for real work."],
+      s: ["Cooking", "Tying boots", "Holding a mug", "Drawing or writing", "Fixing something", "Holding hands", "Petting the dog", "Building a snowman"] },
+    { g: "quick", v: "Day", n: "Day in the life", p: "people", t: ["faces"], c: true,
+      r: ["Follow one family member for an afternoon.", "Twelve frames that show what their day is like.", "Shoot wide, medium and close, and stay out of the way."],
+      s: ["Where they start", "What they're working on", "Hands at work", "A break or a snack", "Who they talk to", "A quiet moment", "The end of the day"] },
+    { g: "quick", v: "B / A", n: "Before and after", p: "general", c: true,
+      r: ["Make pairs: before something happens, and after.", "Shoot both from the same spot.", "At least 4 pairs."],
+      s: ["The cake, then the crumbs", "Fresh snow, then the tracks", "The tidy room, then playtime", "The empty table, then dinner", "Clean kid, then muddy kid"] },
+    { g: "quick", v: "Layers", n: "Layers", p: "scene", t: ["far"],
+      r: ["Every frame has a foreground, a middle and a background.", "Keep the front thing about 6 to 15 ft away.", "At least 8 frames."],
+      s: ["Grass, a person, the mountains", "A fence post, a field, the sky", "A branch, the trail, the ridge", "A mug, a window, the yard", "Kids close, parents in the middle, the house behind"] },
+    { g: "quick", v: "Less", n: "Minimalist", p: "general",
+      r: ["One subject and lots of empty space.", "Fill most of the frame with sky, snow, a wall or water.", "At least 8 frames."],
+      s: ["A lone tree", "One bird in the sky", "A kid on a snowy hill", "A chair against a wall", "Someone at the edge of calm water", "One leaf on the ground"] },
+    { g: "quick", v: "Close", n: "Fill the frame", p: "detail", k: "close",
+      r: ["Get close until the subject fills the frame edge to edge.", "The 50 focuses to about 1.5 ft.", "At least 10 frames, all of different things."],
+      s: ["An eye", "A flower", "Frost", "A coffee mug", "A dog's nose", "Bark", "A toy"] },
+    { g: "quick", v: "/", n: "Diagonals", p: "general",
+      r: ["Build every frame on a strong diagonal line.", "Don't tilt the camera. Find the diagonal or move until you see one.", "At least 8 frames."],
+      s: ["A staircase", "A hillside", "A shadow across the floor", "A fallen tree", "Someone leaning", "A roofline"] },
+    { g: "quick", v: "S", n: "Curves", p: "general",
+      r: ["Every frame has a curve: an S, an arc or a circle.", "Let the curve lead to the subject.", "At least 8 frames."],
+      s: ["A winding road or river", "A garden hose", "An arch", "A swing's path", "A curled-up dog", "Snowdrifts"] },
+    { g: "quick", v: "Black", n: "Silhouettes", p: "sil", t: ["sil"], c: true,
+      r: ["Five silhouettes against a bright background.", "Exposure comp –1 to –2 until the subject goes black.", "Clean outlines: profiles, raised hands, space between people."],
+      s: ["A profile against the sky", "Kids jumping at sunset", "A tree against the dawn", "Someone in a doorway", "A hand reaching up"] },
+    { g: "quick", v: "Bokeh", n: "Bokeh hunt", p: "bokeh", k: "f18",
+      r: ["Find small lights or sparkles behind a subject and blur them into soft balls.", "f/1.8, subject close, lights far behind it.", "At least 6 frames."],
+      s: ["Christmas lights behind a face", "Sun through leaves", "Sparkles on water", "Streetlights behind someone", "Candles", "Snow falling in porch light"] },
+    { g: "quick", v: "Doors", n: "Doors and windows", p: "general", c: true,
+      r: ["Ten doors or windows, each hinting at who's behind it.", "Include something human in each: a wreath, a light, a face.", "Shoot straight on, then try one from an angle."],
+      s: ["Your front door", "A kid at a window", "A barn door", "A shop door", "A frosty window", "A door left open"] },
+    { g: "quick", v: "Words", n: "Signs and words", p: "general", at: ["town", "out"],
+      r: ["Find signs or written words that tell a story with what's around them.", "Include the setting, not just the sign.", "At least 8 frames."],
+      s: ["A funny sign", "A road sign with mountains behind", "A shop window", "A handwritten note", "A name on a mailbox", "A word that matches what's happening"] },
+    { g: "quick", v: "Steam", n: "Steam and breath", p: "general", mo: [10, 11, 12, 1, 2, 3, 4], x: ["Exposure comp –0.7"],
+      r: ["Photograph steam, smoke or breath.", "Put the light behind it. Steam disappears in front light.", "Find a dark background and use exposure comp –0.7."],
+      s: ["Breath on a cold morning", "Steam off a mug", "Steam from cooking", "Campfire smoke", "The dog's breath"] },
+    { g: "quick", v: "Drops", n: "Water drops", p: "detail",
+      r: ["Find drops of water and fill the frame with them.", "After rain, sprinklers or melting snow, or bring a spray bottle.", "Look for the world reflected in a single drop."],
+      s: ["Drops on a window", "Dew on grass", "A drip off an icicle", "Drops on a leaf", "Rain on a car roof"] },
+    { g: "quick", v: "Paws", n: "Animal portraits", p: "pet",
+      r: ["Portraits of the dog, a cat, horses or any animal.", "Get down to their eye level and focus on the nearer eye.", "Hold a treat or squeak a toy above the lens for eye contact."],
+      s: ["Eye contact, close", "Mid-yawn or mid-shake", "Asleep", "With their person", "Running toward you", "A paw or nose up close"] },
+    { g: "quick", v: "×3", n: "Motion three ways", p: "action", c: true, x: ["Change only the shutter. Auto ISO follows."],
+      r: ["One moving subject, shot three ways: frozen, blurred and panned.", "1/1000 to freeze, 1/15 to blur, 1/30 to pan.", "Repeat with three different subjects."],
+      s: ["A runner frozen, blurred and panned", "A swing", "A bike", "Water"] },
+    { g: "quick", v: "Peak", n: "Peak moments", p: "action", c: true,
+      r: ["Catch ten peak moments: the top of a jump, the throw, the biggest laugh.", "Burst through it and pick the peak later.", "One frame per peak in the final set."],
+      s: ["The top of a jump", "A snowball leaving the hand", "The splash", "The biggest laugh", "A high five", "A sled tipping over"] },
+    { g: "quick", v: "Glass", n: "Through the glass", p: "general",
+      r: ["Every frame is shot through glass.", "Put the lens against the glass to cut reflections, or step back to use them.", "At least 8 frames."],
+      s: ["Rain on a window", "Frost patterns with the yard behind", "A face behind a car window", "A shop window", "A fish tank", "A reflection and what's behind it at once"] },
+    { g: "quick", v: "Old", n: "Old and worn", p: "detail",
+      r: ["Find things with age on them: rust, peeling paint, worn wood, old tools.", "Side light shows the wear.", "At least 10 frames."],
+      s: ["A rusty hinge", "Peeling paint", "A worn step", "Grandpa's tools", "An old barn", "A faded sign"] },
+    { g: "quick", v: "Tiny", n: "Small things", p: "detail", c: true,
+      r: ["Ten things smaller than your thumb.", "Get as close as the 50 allows, about 1.5 ft, then crop in Lightroom.", "Plain backgrounds help small things stand out."],
+      s: ["A ladybug", "A button", "A snowflake on a mitten", "A seed", "A bead", "A pebble"] },
+    { g: "quick", v: "5", n: "A place in five", p: "general", c: true,
+      r: ["Tell one place in exactly five frames.", "A wide shot, a medium, a detail, people, and a way out.", "Shoot them in that order."],
+      s: ["The wide view", "A medium of the main thing", "A detail only you would notice", "People in the place", "Leaving"] },
+    { g: "quick", v: "Near/far", n: "Near and far", p: "general", c: true,
+      r: ["Every subject twice: as close as 1.5 ft and from 30 ft away.", "Same subject, same outing.", "At least 5 pairs."],
+      s: ["A tree", "A kid", "The house", "A fence", "The dog"] },
+    { g: "quick", v: "Mood", n: "Mood hunt", p: "general",
+      r: ["Pick a mood before you go: cozy, calm, lonely, joyful or wild.", "Every frame has to feel like it.", "Light, color and distance all count."],
+      s: ["Cozy: blankets and warm lamps", "Calm: still water, soft light", "Lonely: one figure, lots of space", "Joyful: laughing faces", "Wild: wind, snow, motion"] },
+    { g: "quick", v: "Peek", n: "Hide and seek", p: "general",
+      r: ["Every subject is partly hidden.", "Behind a tree, a curtain, a hand or a hat brim.", "Show just enough to tell who or what it is."],
+      s: ["A kid peeking around a tree", "Eyes over a blanket", "A face behind a hand", "The dog behind the couch", "Someone behind a curtain"] },
+    { g: "quick", v: "Spot", n: "Spotlight", p: "general", x: ["Exposure comp –0.7 to –1 so the dark stays dark"],
+      r: ["Find pools of light and put a subject in them.", "Expose for the light and let everything else go dark.", "At least 6 frames."],
+      s: ["A sunbeam on the floor", "A streetlight", "A gap in the clouds", "A patch of window light on a face", "Light between buildings"] },
+    { g: "quick", v: "Plain", n: "Ordinary beautiful", p: "general", at: ["home", "yard", "town"],
+      r: ["Make boring things beautiful.", "Pick things you walk past every day.", "Good light and a clean frame are allowed. Moving things around isn't."],
+      s: ["The dish rack", "Laundry on the line", "A doorknob", "Shoes in a row", "A light switch", "The mailbox"] },
+    { g: "quick", v: "Weather", n: "Weather report", p: "general", at: ["yard", "town", "out"], c: true, t: ["far"],
+      r: ["Tell today's weather in six frames.", "Show what it does to people and things, not just the sky.", "No captions needed."],
+      s: ["The sky", "What people are wearing", "The ground", "A window", "Something the wind or sun is doing", "How everyone feels about it"] },
+    { g: "quick", v: "1-2-3", n: "Three-frame sequence", p: "action", c: true,
+      r: ["Tell one action in three frames: the start, the middle and the end.", "Same spot, same framing.", "Five sequences."],
+      s: ["A jump", "A throw", "A pour", "A hug", "A door opening"] },
+    { g: "quick", v: "Pairs", n: "Color pairs", p: "general", t: ["color"],
+      r: ["Find opposite colors together: blue and orange, red and green, yellow and purple.", "Both colors in every frame.", "At least 6 frames."],
+      s: ["An orange jacket against blue sky", "Red berries on green", "Yellow flowers with purple", "A blue door in orange light", "A red barn in a green field"] },
+    { g: "quick", v: "Echo", n: "Echoes", p: "general",
+      r: ["Two things in one frame that look alike.", "Shape, color or pose can echo.", "At least 6 frames."],
+      s: ["A kid and their shadow", "A cloud shaped like the mountain", "Two people in the same pose", "Matching hats", "A dog that looks like its owner"] },
+    { g: "quick", v: "Scale", n: "Show the scale", p: "scene", t: ["far"],
+      r: ["Show how big something is with something small next to it.", "A person small in a big place, or a hand next to something huge.", "At least 6 frames."],
+      s: ["A person tiny under the mountains", "A kid next to a giant tree", "A hand next to a hay bale", "The dog in a huge field", "A small house under a big sky"] },
+    { g: "quick", v: "Tourist", n: "Hometown tourist", p: "general", at: ["town"],
+      r: ["Shoot your town like a visitor seeing it for the first time.", "Find what's special, odd or beautiful.", "At least 12 frames."],
+      s: ["The welcome sign", "Main street", "A landmark", "Where locals eat", "The view people come for", "Something only locals know"] },
+    { g: "quick", v: "5 min", n: "Five-minute circle", p: "general", t: ["move"],
+      r: ["Walk five minutes in any direction, then stop.", "Make 10 different photos without going past that point.", "No repeats."],
+      s: ["Something at the turnaround", "Something you've never noticed", "The view back toward home", "A detail on the ground", "Someone you pass"] },
+    { g: "quick", v: "Card", n: "Postcard", p: "general",
+      r: ["Make one photo that could be a postcard of today.", "It has to show where you are and how it felt.", "Shoot at least 20 frames to find it, then keep only one."],
+      s: ["The landmark", "The light", "The people", "The weather", "One detail"] },
+    { g: "quick", v: "Candid", n: "Candid only", p: "people", t: ["faces"], c: true,
+      r: ["Ten frames where nobody knows you're shooting.", "No looking at the camera, no posing, no asking.", "Stay back, be patient, shoot from where you are."],
+      s: ["Someone laughing", "A conversation", "A kid concentrating", "A quiet moment", "Someone working", "A hug"] },
+
+    { g: "kids", v: "A–Z", n: "Alphabet hunt", p: "general",
+      r: ["Find letters in shapes, not on signs: a fence makes an A, a coiled hose an O.", "Take turns finding letters with the kids.", "Go for the whole alphabet over a few outings."],
+      s: ["A from a ladder or a fence", "O from a tire or a hose", "T from a post", "V from branches", "X from crossed sticks", "Y from a tree fork"] },
+    { g: "kids", v: "Swap", n: "Camera swap", p: "general", c: true, k: "swap",
+      r: ["Hand a kid the camera, strap around their neck, for 20 frames.", "Then you shoot what they shot, from your height.", "Compare them side by side at home."],
+      s: ["Their favorite toy", "A brother or sister", "The dog", "Their view out the window", "Mom or Dad"] },
+    { g: "kids", v: "Hunt", n: "Photo scavenger hunt", p: "general",
+      r: ["Write a list together before you start.", "Everyone hunts with a camera or a phone.", "First to find everything wins."],
+      s: ["Something red", "Something tiny", "Something old", "Something that makes you laugh", "A shadow", "A letter of your name", "Something soft"] },
+    { g: "kids", v: "5", n: "Five-frame story", p: "general", c: true,
+      r: ["Tell a story in five photos.", "The start, a problem, the middle, the best moment, the end.", "Let the kids pick the story and act it out."],
+      s: ["The start: the hero sets out", "A problem: something goes wrong", "The middle: the search", "The best moment: the fix", "The end: home"] },
+    { g: "kids", v: "Names", n: "Spell their names", p: "detail", c: true,
+      r: ["Spell each kid's name in found letters: signs, shapes or objects.", "One frame per letter, all the same orientation.", "Print the letters as a strip for their room."],
+      s: ["The first letter on a sign", "A letter made of sticks", "A letter in a shadow", "A letter on a mailbox", "The last letter"] },
+    { g: "kids", v: "Tiny", n: "Tiny world", p: "detail",
+      r: ["Put a small toy in a big scene.", "Get down low, as close as 1.5 ft, so the toy looks life-size.", "Let the kids direct the scenes."],
+      s: ["A figure on a rock summit", "A dinosaur in the snow", "A toy car on a dirt road", "A tiny campsite in the grass", "A figure looking up at a big flower"] },
+    { g: "kids", v: "Guess", n: "Guess what it is", p: "detail",
+      r: ["Super close-ups of everyday things.", "So close they're hard to recognize.", "Show them to the family and keep score."],
+      s: ["A zipper", "A fork", "The dog's nose", "A sponge", "A pinecone", "A sweater", "A keyboard"] },
+    { g: "kids", v: "Trade", n: "Trade portraits", p: "people", t: ["faces"],
+      r: ["Take each other's portrait in the same spot.", "Same light and background, and the person behind the camera directs.", "Compare them side by side."],
+      s: ["You, by the kids", "Each kid, by you", "Each kid, by a sibling", "The silly version", "The serious version"] },
+    { g: "kids", v: "Lead", n: "Follow the leader", p: "action", t: ["move"],
+      r: ["A kid leads the walk and you only photograph what they point at.", "One shot per pointed thing.", "Switch leaders every 10 minutes."],
+      s: ["The first thing they point at", "Something you'd have missed", "Their pointing hand", "The leader from behind", "Their face when they find something"] },
+    { g: "kids", v: "Match", n: "Crayon match", p: "general", t: ["color"],
+      r: ["Each kid picks a crayon, and you find that exact color out in the world.", "One frame per color, with the crayon held in it.", "Swap crayons when you find one."],
+      s: ["Red crayon against a red door", "Green against grass", "Blue against the sky", "Yellow against a sign", "Brown against bark"] },
+    { g: "kids", v: "3 words", n: "Three words", p: "general",
+      r: ["A kid picks three words: a place, a thing and a feeling.", "Make one photo that shows all three.", "Then switch who picks."],
+      s: ["Yard, ball, happy", "Kitchen, flour, silly", "Snow, boots, cold", "Window, dog, sleepy"] },
+    { g: "kids", v: "Puppet", n: "Shadow puppets", p: "general",
+      r: ["Make shadow shapes with hands and bodies on a wall or the ground.", "Photograph the shadow, then the shadow and the kids making it.", "Low sun, or a flashlight in a dark room."],
+      s: ["A hand rabbit", "A giant kid shadow", "Two shadows holding hands", "A monster made of three kids", "The shadow and the shadow makers"] },
+    { g: "kids", v: "Jump", n: "Jump shots", p: "action",
+      r: ["Everyone jumps and you catch them at the top.", "Get low so they look like they're flying.", "Count down out loud: 3, 2, 1, jump."],
+      s: ["One kid mid-air", "Everyone at once", "A jump off a step", "A jump into leaves or snow", "The landing"] },
+    { g: "kids", v: "Clues", n: "Mini detectives", p: "detail",
+      r: ["Photograph clues that someone was here: tracks, crumbs, a toy left behind.", "The kids guess what happened from your photos.", "At least 8 clues."],
+      s: ["Footprints in snow or mud", "Crumbs on the counter", "A shoe by the door", "A half-built fort", "Paw prints"] },
+
+    { g: "season", v: "Frost", n: "Frost morning", p: "detail", at: ["yard", "town", "out"], mo: [10, 11, 12, 1, 2, 3, 4],
+      r: ["Get out before the sun hits.", "Frost on leaves, fences and windows, as close as 1.5 ft.", "Side light from the low sun makes the crystals sparkle."],
+      s: ["Frost on a leaf edge", "A frosty fence wire", "Window frost patterns", "Frozen grass", "A frosted spider web", "The first sun hitting it"] },
+    { g: "season", v: "Lights", n: "Christmas lights, ten ways", p: "low", at: ["home", "yard", "town"], mo: [11, 12, 1], c: true,
+      r: ["Ten different photos of Christmas lights.", "Mix close-ups, bokeh, faces lit by lights and the house at blue hour.", "Brace or use a tripod for the slow ones."],
+      s: ["Blurry bokeh balls", "Faces lit by the tree", "The house at blue hour", "Lights through branches", "Reflections in an ornament", "Lights in the snow", "A kid hanging lights", "A light string up close", "The neighborhood from a hill", "Lit windows from outside"] },
+    { g: "season", v: "Snow", n: "One color in the snow", p: "scene", at: ["yard", "town", "out"], mo: [11, 12, 1, 2, 3], t: ["color"], x: ["Exposure comp +1 to +1.7"],
+      r: ["Snow scenes with only one color in the frame.", "Exposure comp +1 to +1.7 so snow stays white.", "At least 8 frames."],
+      s: ["A red coat", "A green tree", "A yellow sled", "A blue hat", "An orange sign"] },
+    { g: "season", v: "Snow day", n: "Snow day story", p: "action", at: ["yard", "town", "out"], mo: [11, 12, 1, 2, 3], x: ["Exposure comp +1"],
+      r: ["Tell a snow day from start to finish.", "Exposure comp +1 so the snow stays white.", "At least 12 frames."],
+      s: ["Snow falling past the window", "Bundling up", "First steps in it", "Sledding", "A snowball mid-air", "Red cheeks", "Wet gloves drying", "Cocoa"] },
+    { g: "season", v: "Fall", n: "Fall color", p: "scene", at: ["yard", "town", "out"], mo: [9, 10, 11], t: ["color"],
+      r: ["Find fall color three ways: wide, close and backlit.", "Overcast days make color glow. Use the polarizer on leaves.", "At least 10 frames."],
+      s: ["A hillside of aspens", "One leaf up close", "Backlit leaves glowing", "Leaves on water", "A kid in a leaf pile", "Color through a window"] },
+    { g: "season", v: "Spring", n: "New growth", p: "detail", at: ["yard", "town", "out"], mo: [3, 4, 5, 6],
+      r: ["Find signs of new growth.", "Get close: buds, sprouts, new leaves.", "At least 10 frames."],
+      s: ["The first bud", "Grass through snow", "A new leaf", "Mud and boots", "Baby animals on a farm", "Planting the garden"] },
+    { g: "season", v: "Summer", n: "Summer evening", p: "people", at: ["yard", "town", "out"], mo: [6, 7, 8], x: ["Exposure comp +0.7 to +1 with the sun behind them"],
+      r: ["The last two hours of light on a summer evening.", "People outside doing summer things.", "Sun behind them and exposure comp +0.7 to +1."],
+      s: ["Bare feet in grass", "The sprinkler running", "Popsicles", "Bikes in the street", "The first star", "Sunset faces"] },
+    { g: "season", v: "Blue", n: "Blue hour walk", p: "low", at: ["yard", "town", "out"], x: ["White balance: Daylight"],
+      r: ["Walk during the 30 minutes after sunset.", "Shoot while the sky still has color and lights come on.", "White balance on Daylight keeps the blue."],
+      s: ["Lit windows", "Streetlights coming on", "A silhouette against the blue", "Car lights", "The last glow on the mountains"] },
+    { g: "season", v: "Miles", n: "A photo every mile", p: "scene", at: ["out"], t: ["move", "far"],
+      r: ["On a hike, one photo at every mile or every 20 minutes.", "Whatever is there, you shoot it.", "Keep them in order for a trail story."],
+      s: ["The trailhead", "Mile 1, whatever's there", "The hardest part", "The top or the turnaround", "The way back", "Boots at the end"] },
+    { g: "season", v: "Stops", n: "Every stop", p: "general", lib: true,
+      r: ["On a road trip, one frame at every stop.", "Gas, food, pullouts. No skipping the boring ones.", "Print them in order as a strip."],
+      s: ["The first gas stop", "Snacks", "A pullout view", "A diner table", "A state line sign", "Arriving"] },
+    { g: "season", v: "First", n: "Firsts of the year", p: "general", long: true,
+      r: ["Photograph firsts as they happen all year.", "Keep a folder for them every year.", "Compare the years side by side."],
+      s: ["First snow", "First buds", "First warm day", "First swim at the lake", "First fall color", "First day of school"] },
+    { g: "season", v: "4", n: "One spot, four seasons", p: "scene", long: true, x: ["Mark where you stand so every season matches"],
+      r: ["Pick a view near home and mark exactly where you stand.", "Shoot it in winter, spring, summer and fall.", "Same framing every time. Print all four together."],
+      s: ["Winter", "Spring", "Summer", "Fall", "Bonus: a stormy day"] },
+    { g: "season", v: "Gold", n: "Golden hour streak", p: "general", long: true,
+      r: ["Shoot golden hour five days in a row.", "More, Light has the times.", "A different subject each day."],
+      s: ["Day 1: backlit people", "Day 2: long shadows", "Day 3: a landscape", "Day 4: a glowing detail", "Day 5: a silhouette"] },
+
+    { g: "long", v: "30 days", n: "One photo a day", p: "general", long: true,
+      r: ["One keeper a day for 30 days, even on busy days.", "Indoors counts. Five minutes counts.", "Use the prompts in order, or pick any one each day."],
+      s: ["Morning light", "Your shoes", "Something red", "A shadow", "Breakfast", "A window", "Hands", "Something old", "The sky", "A kid's toy", "A reflection", "Steam", "A door", "A texture", "Someone laughing", "Lines", "The dog", "Your street", "Something tiny", "A circle", "Backlight", "Night", "Dinner", "A sign", "Something new", "Feet", "Your view", "Something blue", "A self-portrait", "Your favorite place"] },
+    { g: "long", v: "1", n: "One subject, one month", p: "general", long: true,
+      r: ["Pick one subject: a tree, a view or a room.", "Shoot it every few days for a month, in different light, weather and angles.", "Line them up at the end."],
+      s: ["Morning", "Evening", "In bad weather", "Very close", "From far away", "At night", "With a person in it", "From a new angle"] },
+    { g: "long", v: "B&W", n: "Black-and-white week", p: "general", long: true, x: ["Creative Style: B/W"],
+      r: ["Set Creative Style to B/W so the screen shows black and white.", "Shoot only in black and white for seven days.", "The RAW file keeps the color if you want it back."],
+      s: ["Strong shadows", "Texture", "A face in window light", "Snow and dark trees", "Patterns", "Hard midday contrast", "Fog"] },
+    { g: "long", v: "52", n: "52-week project", p: "general", long: true,
+      r: ["A new theme every week for a year.", "Pick your best one each week.", "Print it at 8.5×11 at work and keep the prints in a binder."],
+      s: ["Light", "Shadow", "Red", "Hands", "Morning", "Night", "Texture", "Reflections", "Lines", "Circles", "Old", "New", "Family", "Food", "Home", "Weather", "Animals", "Motion", "Stillness", "Close-up", "Far away", "Symmetry", "Frames", "Doors", "Windows", "Feet", "Green", "Blue", "Yellow", "Black and white", "Silhouette", "Water", "Sky", "Trees", "Snow or rain", "Hobbies", "Work", "Play", "Tools", "Kitchen", "Neighborhood", "Roads", "Signs", "Small things", "Big things", "Self-portrait", "Joy", "Quiet", "Celebration", "Seasons", "Favorite place", "Best of the year"] },
+    { g: "long", v: "Door", n: "Same doorway, every month", p: "people", long: true, x: ["Mark where you stand with tape"],
+      r: ["Each kid in the same doorway on the first of every month.", "Same spot, same distance, same light if you can.", "Hang the year of prints side by side."],
+      s: ["Each kid alone, same pose", "All the kids together", "One silly frame", "Their shoes that month"] },
+    { g: "long", v: "Me", n: "Self-portrait month", p: "general", long: true, x: ["Drive: Self-timer 10 s"],
+      r: ["One photo of yourself a week for a month, with the 10 s timer.", "No arm's-length selfies.", "Show what you're doing, not just your face."],
+      s: ["At work", "Outdoors", "With the family", "A shadow self-portrait", "A reflection"] },
+    { g: "long", v: "Book", n: "Year-end photo book", p: "general", long: true,
+      r: ["Flag one keeper a week in Lightroom.", "In December, pick the best 40 to 60.", "Make a book or a box of prints."],
+      s: ["The best of each season", "Every family member", "A few landscapes", "Small details", "The funniest frame of the year"] },
+    { g: "long", v: "Pair", n: "Side-by-side prints", p: "general", long: true,
+      r: ["Find two photos that belong together.", "Print them side by side on one 11×17.", "Match the color, shape or story."],
+      s: ["Before and after", "Parent and kid in the same pose", "Summer and winter of one view", "A wide and a close of one moment"] },
+    { g: "long", v: "Card", n: "Card candidate", p: "general", long: true,
+      r: ["Every outing, try for one shot that could be a holiday or birthday card.", "Vertical, with clean space for words.", "Keep them in a Lightroom collection called Cards."],
+      s: ["The family together", "A kid with candles or cake", "A snowy scene with sky for text", "The tree with lights", "A detail: mittens, a bow"] },
+    { g: "long", v: "Print", n: "Print it or it didn't count", p: "general", long: true,
+      r: ["Each month, print your best three.", "Pin them up for a week.", "Keep the one that still holds up."],
+      s: ["The best people photo", "The best place photo", "The one you love for no reason"] }
   ];
+
+  /* Twist fields: n name, r rule. Optional: set settings changes, noc clashes with games that set their own frame count,
+     k same idea as a game, no game tags it clashes with, at allowed place groups, inOnly indoor places only. */
+  var TWISTS = [
+    { n: "Straight up", r: "No twist this time. Just play the game." },
+    { n: "20 frames max", noc: true, r: "Stop at 20 frames. Every one has to be on purpose." },
+    { n: "One frame only", noc: true, r: "One shot for the whole game. Look for at least 30 minutes before you press the shutter." },
+    { n: "One roll of film", noc: true, r: "36 frames, no deleting, no burst. Treat the card like one roll of film.", set: { x: ["Drive: Single shot"] } },
+    { n: "No peeking", r: "Turn off Auto Review and don't look at the screen until you're home.", set: { x: ["Auto Review: Off (gear menu)"] } },
+    { n: "Wide open", k: "f18", r: "Everything at f/1.8. Learn exactly where focus lands.", set: { ap: "f/1.8" } },
+    { n: "f/8 and be there", k: "f18", r: "Lock f/8 and think only about where you stand and when you press.", set: { ap: "f/8" } },
+    { n: "Full Manual", r: "Dial M with ISO set by hand. No Auto ISO.", set: { m: true, ma: false, iso: "Your pick", x: ["Watch the meter in the viewfinder and set ISO yourself"] } },
+    { n: "Dead center", r: "Every subject dead center. Find out when it works." },
+    { n: "Vertical only", r: "Every frame vertical. Good practice for cards and 8.5×11 prints." },
+    { n: "Square crop", r: "Compose everything to be cropped square in Lightroom, subject well inside the middle." },
+    { n: "From your knees", k: "low", r: "Every frame from below your knees." },
+    { n: "Looking down", k: "high", r: "Every frame from above, looking down." },
+    { n: "Ten steps apart", no: ["still"], r: "Take a photo, walk ten steps, take the next. No standing around." },
+    { n: "Don't move", k: "still", no: ["move"], r: "Pick one spot and play the whole game from there." },
+    { n: "Black and white", no: ["color"], r: "Creative Style on B/W so you see in black and white. The RAW file keeps the color.", set: { x: ["Creative Style: B/W"] } },
+    { n: "Burst off", r: "Single shot only. Time every press.", set: { x: ["Drive: Single shot"] } },
+    { n: "Backlight only", no: ["sil"], r: "The light has to come from behind every subject.", set: { x: ["Exposure comp +0.7 to +1 so faces aren't dark", "Lens hood on"] } },
+    { n: "Window light only", inOnly: true, r: "Room lights off. Window light only.", set: { x: ["Room lights off"] } },
+    { n: "As close as it goes", k: "close", no: ["faces", "far"], r: "Every frame at the 50's closest focus, about 1.5 ft.", set: { ap: "f/4–5.6", x: ["Closest focus is about 1.5 ft"] } },
+    { n: "No faces", no: ["faces"], r: "No faces allowed. Tell it with hands, feet, backs and shadows." },
+    { n: "Thirds only", r: "Every subject on a third line.", set: { x: ["Grid Line: Rule of 3rds Grid (gear menu)"] } },
+    { n: "Dark and moody", no: ["sil"], r: "Exposure comp –1 on everything. Let the shadows go deep.", set: { x: ["Exposure comp –1"] } },
+    { n: "Bright and airy", no: ["sil"], r: "Exposure comp +1 on everything. Soft, light and clean.", set: { x: ["Exposure comp +1"] } },
+    { n: "15-minute timer", r: "Set a 15-minute timer on your phone. When it rings, you're done." },
+    { n: "Turn around", k: "turn", noc: true, r: "After every frame, turn around and take one the other way too." },
+    { n: "Foreground in every frame", r: "Something within about 6 ft in front of the subject, in every frame." },
+    { n: "Shoot through something", r: "Shoot through leaves, glass, a fence or your fingers in every frame.", set: { ap: "f/1.8–2.8" } },
+    { n: "Leading line", r: "Every frame has a line leading to the subject." },
+    { n: "Odd numbers", r: "Ones, threes and fives only. Never two of anything." },
+    { n: "Wait for it", r: "Set the frame first, then wait for something to walk into it." },
+    { n: "Low light only", no: ["sil"], r: "Only shoot where it's dim: deep shade, indoors or dusk.", set: { ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125" } },
+    { n: "Hand it off", k: "swap", r: "Halfway through, hand the camera to someone else and let them finish the game." },
+    { n: "One word", r: "Before each frame, say one word for what it's about. Then make the frame match the word." }
+  ];
+
+  /* Place fields: n name, w group (home, yard, town, out), in indoors. Optional mo months. */
+  var PLACES = [
+    { n: "the kitchen", w: "home", in: true }, { n: "the living room", w: "home", in: true }, { n: "by a window", w: "home", in: true },
+    { n: "a bedroom or playroom", w: "home", in: true }, { n: "the dinner table", w: "home", in: true }, { n: "the front porch", w: "home" },
+    { n: "the backyard", w: "yard" }, { n: "the front yard", w: "yard" }, { n: "the driveway and sidewalk", w: "yard" },
+    { n: "around town", w: "town" }, { n: "a park", w: "town" }, { n: "a playground", w: "town" }, { n: "a store or diner", w: "town", in: true }, { n: "a walk downtown", w: "town" },
+    { n: "a trail", w: "out" }, { n: "the river or a lake", w: "out" }, { n: "a farm road or field", w: "out" }, { n: "the mountains", w: "out" },
+    { n: "a campsite", w: "out" }, { n: "a scenic pullout", w: "out" }, { n: "a snowy hill", w: "out", mo: [11, 12, 1, 2, 3] }
+  ];
+  var WHERE = [["any", "Anywhere"], ["home", "Home"], ["yard", "Yard"], ["town", "Town"], ["out", "Outdoors"]];
+
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  [GAMES, TWISTS, PLACES].forEach(function (list) { list.forEach(function (o) { o.id = slug(o.n); }); });
+  var PLAY = GAMES.filter(function (g) { return !g.long && !g.lib; });
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function twistOK(g, t) {
+    if (t.noc && (g.c || g.long)) return false;
+    if (t.k && t.k === g.k) return false;
+    if (t.no && g.t && t.no.some(function (x) { return g.t.indexOf(x) >= 0; })) return false;
+    return true;
+  }
+  function placeOK(g, p, m) {
+    if (g.mo && g.mo.indexOf(m) < 0) return false;
+    if (p.mo && p.mo.indexOf(m) < 0) return false;
+    return !g.at || g.at.indexOf(p.w) >= 0;
+  }
+  function fits(g, t, p) {
+    if (t.at && t.at.indexOf(p.w) < 0) return false;
+    if (t.inOnly && !p.in) return false;
+    return twistOK(g, t);
+  }
+  function resolveSet(g, t, indoor) {
+    var base = PROFILES[g.p][indoor ? 1 : 0], st = {}, k;
+    for (k in base) st[k] = base[k];
+    st.x = (base.x || []).concat(g.x || []);
+    if (t && t.set) {
+      for (k in t.set) { if (k === "x") st.x = st.x.concat(t.set.x); else { st[k] = t.set[k]; st.slot = null; } }
+    }
+    return st;
+  }
+  function setHTML(st) {
+    var mode = st.m ? 'Dial M' : (st.ma ? 'Dial M · Auto ISO' : 'Dial A');
+    return '<div class="stats"><div class="stat"><small>Aperture</small><strong>' + st.ap + '</strong></div>' +
+      '<div class="stat"><small>' + (st.m ? 'ISO' : 'Auto ISO') + '</small><strong>' + st.iso + '</strong></div>' +
+      '<div class="stat"><small>Shutter</small><strong>' + st.ss + '</strong></div></div>' +
+      '<div class="focus"><span><small>Focus</small>' + st.af + '</span><span class="pills">' + (st.slot ? '<span class="mode saved">Saved on dial ' + st.slot + '</span>' : '') + '<span class="mode">' + mode + '</span></span></div>' +
+      (st.x.length ? '<ul class="gx"><li>' + st.x.join('</li><li>') + '</li></ul>' : '');
+  }
+  function listHTML(title, items, tag) {
+    return '<div class="gsec"><small>' + title + '</small><' + tag + '><li>' + items.join('</li><li>') + '</li></' + tag + '></div>';
+  }
+  function twistIdeas(g) {
+    var out = [], start = 0, i;
+    for (i = 0; i < g.n.length; i++) start += g.n.charCodeAt(i);
+    for (i = 0; i < TWISTS.length && out.length < 3; i++) {
+      var t = TWISTS[(start + i * 7) % TWISTS.length];
+      if (t.id !== "straight-up" && !t.inOnly && twistOK(g, t) && out.indexOf(t) < 0) out.push(t);
+    }
+    return out;
+  }
+  function gameCard(g) {
+    var indoorOnly = g.at && g.at.length === 1 && g.at[0] === "home";
+    var st = resolveSet(g, null, indoorOnly);
+    var inv = PROFILES[g.p][1], outv = PROFILES[g.p][0];
+    if (!indoorOnly && (!g.at || g.at.indexOf("home") >= 0 || g.at.indexOf("town") >= 0) && (inv.ap !== outv.ap || inv.iso !== outv.iso || inv.ss !== outv.ss)) {
+      st.x = st.x.concat(["Indoors: " + inv.ap + ", Auto ISO " + inv.iso + ", " + inv.ss + (inv.slot ? " (dial " + inv.slot + ")" : "")]);
+    }
+    var tw = twistIdeas(g);
+    return '<div class="card setup game" tabindex="0" aria-expanded="false"><div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + g.r[0] + '</span></div></div>' +
+      '<div class="gmore">' + listHTML("Rules", g.r, "ol") + listHTML(g.s.length > 12 ? "Prompts" : "Example shot list", g.s, "ul") +
+      '<div class="gsec gset"><small>Settings</small>' + setHTML(st) + '</div>' +
+      (tw.length ? listHTML("Twists to try", tw.map(function (t) { return '<b>' + t.n + '.</b> ' + t.r; }), "ul") : '') + '</div></div>';
+  }
+  function dealtHTML(g, t, p) {
+    var st = resolveSet(g, t, !!p.in);
+    var rules = g.r.concat(['<b>Twist:</b> ' + t.r, '<b>Where:</b> ' + cap(p.n) + '.']);
+    return '<div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + t.n + ' · ' + cap(p.n) + '</span></div></div>' +
+      listHTML("Rules", rules, "ol") + listHTML("Example shot list", g.s, "ul") +
+      '<div class="gsec gset"><small>Settings</small>' + setHTML(st) + '</div>';
+  }
 
   var TIPS = {
     hunt: ["Keep the camera on a chest strap clip so it's out in seconds. The rifle always comes first.", "Shoot the hunt, not just the harvest: the dark start, the glassing, the miles.", "Dawn and dusk are dim. Use Manual with Auto ISO and let ISO climb before the shutter drops below 1/250 for people.", "Keep harvest photos respectful: clean the blood, tuck the tongue, no straddling, no gut pile in the frame.", "Keep landmarks that give away a spot out of photos you share."],
@@ -1356,11 +1732,15 @@ footer a { color: inherit; }
     h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
     REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Challenges", "d-challenge");
-    h += '<p class="lede">Games for when the drills feel easy. Tap the button for a random one, or scroll to one that fits the day.</p>';
-    h += '<button type="button" class="pick" id="pickone">Pick one for me</button>';
-    CHALLENGE_GROUPS.forEach(function (g) {
-      h += '<p class="lede"><b>' + g[0] + '</b></p>';
-      g[1].forEach(function (r) { h += row(r[0], r[1], r[2]).replace('<div class="card"', '<div class="card" data-ch'); });
+    h += '<p class="lede">Deal a challenge, play it, then tap Done for the next one. It mixes a game, a twist and a place, so there are tens of thousands. Every game below opens to its rules, a shot list and settings.</p>';
+    h += '<div class="card dealer" id="dealer"><div class="dealhead"><span class="lbl">Where are you?</span></div>' +
+      '<div class="wherebar">' + WHERE.map(function (w) { return '<button type="button" class="chip" data-where="' + w[0] + '">' + w[1] + '</button>'; }).join('') + '</div>' +
+      '<div id="dealt" aria-live="polite"></div>' +
+      '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealskip">Skip</button></div>' +
+      '<div class="dmeta" id="dealmeta"></div></div>';
+    CH_GROUPS.forEach(function (grp) {
+      h += '<p class="lede"><b>' + grp[1] + '</b></p>';
+      GAMES.forEach(function (g) { if (g.g === grp[0]) h += gameCard(g); });
     });
     return h;
   }
@@ -1549,7 +1929,7 @@ footer a { color: inherit; }
     if (n.querySelector("ul, ol")) { n.classList.add("fold"); n.tabIndex = 0; n.setAttribute("aria-expanded", "false"); }
   });
   panelsEl.addEventListener("click", function (e) {
-    if (e.target.closest("a, button, input")) return;
+    if (e.target.closest("a, button, input, .gmore")) return;
     var c = e.target.closest(".card.setup, .note.fold");
     if (!c) return;
     var open = c.classList.toggle("open");
@@ -1563,19 +1943,70 @@ footer a { color: inherit; }
     c.click();
   });
 
-  /* ---------- challenges: pick one at random ---------- */
-  var pickBtn = document.getElementById("pickone");
-  if (pickBtn) pickBtn.addEventListener("click", function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll("#p-drills [data-ch]"));
-    if (!cards.length) return;
-    var last = document.querySelector("#p-drills .picked");
-    var pool = cards.filter(function (c) { return c !== last; });
-    var c = pool[Math.floor(Math.random() * pool.length)];
-    if (last) last.classList.remove("picked");
-    c.classList.add("picked");
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    c.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
-  });
+  /* ---------- challenge dealer: game + twist + place, no repeats once done ---------- */
+  (function () {
+    var box = document.getElementById("dealer");
+    if (!box) return;
+    var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta");
+    var where = store("fc-where") || "any", cur = store("fc-deal"), done = {};
+    try { (JSON.parse(store("fc-done") || "[]") || []).forEach(function (k) { done[k] = 1; }); } catch (e) {}
+    function keyOf(c) { return c[0].id + "|" + c[1].id + "|" + c[2].id; }
+    function pool(skipDone) {
+      var m = new Date().getMonth() + 1, out = [];
+      PLAY.forEach(function (g) {
+        PLACES.forEach(function (p) {
+          if (where !== "any" && p.w !== where) return;
+          if (!placeOK(g, p, m)) return;
+          TWISTS.forEach(function (t) {
+            if (!fits(g, t, p)) return;
+            var c = [g, t, p];
+            if (!skipDone || !done[keyOf(c)]) out.push(c);
+          });
+        });
+      });
+      return out;
+    }
+    function byKey(k) {
+      var parts = (k || "").split("|"), c = [null, null, null];
+      [PLAY, TWISTS, PLACES].forEach(function (list, i) { list.forEach(function (o) { if (o.id === parts[i]) c[i] = o; }); });
+      return c[0] && c[1] && c[2] ? c : null;
+    }
+    function label() { return WHERE.filter(function (w) { return w[0] === where; })[0][1].toLowerCase(); }
+    function count() {
+      var n = pool(false).length, d = Object.keys(done).length;
+      meta.textContent = n.toLocaleString("en-US") + " challenges " + (where === "any" ? "anywhere" : "for " + label()) + " this month · " + d + " done";
+    }
+    function deal() {
+      var list = pool(true).filter(function (c) { return keyOf(c) !== cur; });
+      if (!list.length) { dealt.innerHTML = '<p class="dsub">You have played every challenge here this month. Pick another place.</p>'; count(); return; }
+      var c = list[Math.floor(Math.random() * list.length)];
+      cur = keyOf(c); store("fc-deal", cur);
+      dealt.innerHTML = dealtHTML(c[0], c[1], c[2]);
+      count();
+    }
+    function pressWhere() {
+      Array.prototype.forEach.call(box.querySelectorAll("[data-where]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-where") === where ? "true" : "false"); });
+    }
+    box.querySelector(".wherebar").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-where]");
+      if (!b || b.getAttribute("data-where") === where) return;
+      where = b.getAttribute("data-where"); store("fc-where", where); pressWhere(); deal();
+    });
+    function next() {
+      deal();
+      var top = box.getBoundingClientRect().top;
+      if (top < 0) box.scrollIntoView({ block: "start" });
+    }
+    document.getElementById("dealdone").addEventListener("click", function () {
+      if (cur) { done[cur] = 1; store("fc-done", JSON.stringify(Object.keys(done))); }
+      next();
+    });
+    document.getElementById("dealskip").addEventListener("click", next);
+    pressWhere();
+    var c = byKey(cur), m = new Date().getMonth() + 1;
+    if (c && !done[cur] && (where === "any" || c[2].w === where) && placeOK(c[0], c[2], m) && fits(c[0], c[1], c[2])) { dealt.innerHTML = dealtHTML(c[0], c[1], c[2]); count(); }
+    else deal();
+  })();
 
   /* ---------- search every card ---------- */
   var results = document.createElement("section");
@@ -1595,7 +2026,7 @@ footer a { color: inherit; }
       document.getElementById("p-" + t[0]).hidden = true;
       document.getElementById("t-" + t[0]).setAttribute("aria-selected", "false");
       Array.prototype.forEach.call(document.querySelectorAll("#p-" + t[0] + " .views"), function (v) {
-        var hits = Array.prototype.filter.call(v.querySelectorAll(".card, .note"), function (c) {
+        var hits = Array.prototype.filter.call(v.querySelectorAll(".card:not(.dealer), .note"), function (c) {
           var s = c.textContent.toLowerCase();
           return words.every(function (w) { return s.indexOf(w) !== -1; });
         });
