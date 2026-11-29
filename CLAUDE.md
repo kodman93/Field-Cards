@@ -5,7 +5,7 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 
 ## Tabs (Nov 2026)
 - Four tabs: Setups (activity cards), Drills (practice with the 50: Composition, Light, Depth, Motion, Exposure, People, Handling, Review, Challenges), Settings (ISO, Aperture, Sharp zone, What's sharp, Landscape focus, Shutter, Camera, Night — the old ISO, Aperture and Shutter tabs plus the camera settings rows) and More (Light today, Dial slots, Lenses, Polarizer, Printers). Old #iso, #aperture and #shutter links open Settings.
-- Builders: setupsHTML, drillsHTML, settingsHTML, moreHTML. Drill data: DRILL_SETUPS (composition), LIGHT_DRILLS, DEPTH_DRILLS, MOTION_DRILLS, EXPO_DRILLS, PEOPLE_DRILLS (setup cards, each with tips and a shot list under keys drill, dlight, ddepth, dmotion, dexpo, dpeople), HANDLING_ROWS, REVIEW_ROWS, CHALLENGE_ROWS (row cards).
+- Builders: setupsHTML, drillsHTML, settingsHTML, moreHTML. Drill data: DRILL_SETUPS (composition), LIGHT_DRILLS, DEPTH_DRILLS, MOTION_DRILLS, EXPO_DRILLS, PEOPLE_DRILLS (setup cards, each with tips and a shot list under keys drill, dlight, ddepth, dmotion, dexpo, dpeople), HANDLING_ROWS, REVIEW_ROWS (row cards), CHALLENGE_GROUPS (challenge row cards in titled groups; the "Pick one for me" button highlights a random one).
 - Kody has pre-approved pushing field cards updates to this repo without asking.
 
 ## How to update

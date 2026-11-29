@@ -303,6 +303,9 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .views { display: grid; gap: 10px; }
+.pick { justify-self: start; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 15px var(--font-body); cursor: pointer; }
+.pick:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.card.picked { outline: 3px solid var(--accent); outline-offset: 2px; }
 .setup { position: relative; padding: 12px; cursor: pointer; }
 .setup .sethead h3 { padding-right: 26px; }
 .setup::after, .note.fold::after {
@@ -1010,14 +1013,68 @@ footer a { color: inherit; }
     ["Sets", "A collection per drill", "Make a Lightroom collection for each drill. Months later it shows how far you've come."]
   ];
 
-  var CHALLENGE_ROWS = [
-    ["20", "20-frame outing", "Stop at 20 shots. Every frame has to be on purpose."],
-    ["30 days", "One photo a day", "One keeper a day for a month, even on busy days. Indoors counts."],
-    ["1", "One subject, one month", "The same tree, view or room all month, in different light, weather and angles."],
-    ["B&W", "Black-and-white week", "Set Creative Style to B/W so the screen shows black and white. The RAW file keeps the color if you want it back."],
-    ["Color", "Color hunt", "One color per outing: red, yellow or blue. Find it everywhere."],
-    ["A–Z", "Alphabet hunt", "Find letters in shapes: a fence makes an A, a coiled hose an O. Fun with the kids."],
-    ["10 min", "Don't move", "Stand in one spot for 10 minutes and make 10 different photos without walking."]
+  var CHALLENGE_GROUPS = [
+    ["Quick games, one outing", [
+      ["10 min", "Don't move", "Stand in one spot for 10 minutes and make 10 different photos without walking."],
+      ["Color", "Color hunt", "One color per outing: red, yellow or blue. Find it everywhere."],
+      ["Low", "Ankle level", "Every shot from below your knees. Kids, dogs and snow look completely different down there."],
+      ["High", "Looking down", "Every shot from above: a chair, a stair, a hillside. Tables, kids playing, boots in the snow."],
+      ["Shapes", "Shape hunt", "One circle, one triangle and one square, then a single frame with all three."],
+      ["Texture", "Texture walk", "Ten textures you could almost feel: bark, frost, rust, wool, sand. Low side light makes them pop."],
+      ["2 & 3", "Pairs and threes", "Things in twos and threes: boots by the door, birds on a wire, three trees on a ridge."],
+      ["Shadow", "Shadows only", "Photograph shadows and never the thing casting them."],
+      ["Mirror", "Reflection hunt", "Puddles, windows, sunglasses, a spoon, calm water. Every frame needs a reflection in it."],
+      ["Frame", "Frames only", "Every photo framed by something: a doorway, branches, a window, a gap in a fence."],
+      ["Blur", "Blur on purpose", "Every frame has deliberate blur: a pan, a slow shutter, shooting through leaves. Nothing tack sharp allowed."],
+      ["Sound", "Photograph a sound", "Photos that make you hear something: wind, a creek, laughter, a barking dog, crunching snow."],
+      ["Behind", "Turn around", "After every shot, turn around and take one the other way. The better photo is often behind you."],
+      ["3×3", "Nine-photo grid", "Nine photos of one outing that work as a 3×3 grid: three wide, three medium, three close."],
+      ["Vs.", "Opposites", "Pairs of photos: big and small, old and new, hot and cold, fast and slow."]
+    ]],
+    ["Rules and limits", [
+      ["20", "20-frame outing", "Stop at 20 shots. Every frame has to be on purpose."],
+      ["1 shot", "One frame only", "One shot allowed for the whole outing. Look for at least 30 minutes before you press the shutter."],
+      ["36", "One roll of film", "36 frames, no deleting, no burst. Treat the card like a single roll of film."],
+      ["No peek", "No peeking", "Turn off Auto Review (gear menu, Auto Review, Off) and don't look at the screen until you're home."],
+      ["f/1.8", "Wide-open day", "Everything at f/1.8 all day. You'll learn exactly where focus lands."],
+      ["f/8", "f/8 and be there", "Lock f/8 all day and think only about where you stand and when you press."],
+      ["M", "Full Manual day", "Dial M with ISO set by hand. No Auto ISO for a whole outing."],
+      ["Center", "Dead center", "Every subject dead center. Find out when it works: faces, symmetry, reflections."],
+      ["Tall", "Vertical only", "A whole outing in vertical. Good practice for cards and 8.5×11 prints."],
+      ["10 steps", "Ten steps apart", "Take a photo, walk ten steps, take another. Keep going until you have 20."],
+      ["Square", "Square crop", "Compose everything to be cropped square in Lightroom, with the subject well inside the middle of the frame."]
+    ]],
+    ["With the kids", [
+      ["A–Z", "Alphabet hunt", "Find letters in shapes: a fence makes an A, a coiled hose an O. Fun with the kids."],
+      ["Swap", "Camera swap", "Hand a kid the camera, strap around their neck, for 20 frames. Then shoot what they shot and see the world from their height."],
+      ["Hunt", "Photo scavenger hunt", "Write a list together: something red, something tiny, something old, something that makes you laugh. First to find them all wins."],
+      ["5", "Five-frame story", "Tell a story in five photos: the start, a problem, the middle, the best moment, the end. Let the kids pick the story."],
+      ["Names", "Spell their names", "Spell each kid's name in found letters, then print the letters as a strip for their room."],
+      ["Tiny", "Tiny world", "Put a small toy in a big scene: a figure on a rock, a dinosaur in the snow. Get down low, as close as 1.5 ft."],
+      ["Guess", "Guess what it is", "Super close-ups of everyday things for the family to guess: a zipper, a fork, the dog's nose."],
+      ["Trade", "Trade portraits", "Take each other's portrait in the same spot, then compare them side by side."]
+    ]],
+    ["Seasons and outings", [
+      ["First", "Firsts of the year", "First snow, first buds, first warm day, first fall color. Keep a folder for them every year."],
+      ["4", "One spot, four seasons", "Pick a view near home and shoot it from the exact same spot in winter, spring, summer and fall."],
+      ["Gold", "Golden hour streak", "Shoot golden hour five days in a row. More, Light has the times."],
+      ["Frost", "Frost morning", "Get out before the sun hits: frost on leaves, fences and windows, as close as 1.5 ft."],
+      ["Lights", "Christmas lights, ten ways", "Blurry bokeh, faces lit by the tree, the house at blue hour, lights through branches, reflections in ornaments. Ten different photos."],
+      ["Snow", "One color in the snow", "Snow scenes at exposure comp +1 to +1.7 with only one color in the frame: a red coat, a green tree."],
+      ["Miles", "A photo every mile", "On a hike, one photo at every mile or every 20 minutes, whatever is there."],
+      ["Stops", "Every stop", "On a road trip, one frame at every stop: gas, food, pullouts. The boring ones become the story."]
+    ]],
+    ["Long games and prints", [
+      ["30 days", "One photo a day", "One keeper a day for a month, even on busy days. Indoors counts."],
+      ["1", "One subject, one month", "The same tree, view or room all month, in different light, weather and angles."],
+      ["B&W", "Black-and-white week", "Set Creative Style to B/W so the screen shows black and white. The RAW file keeps the color if you want it back."],
+      ["52", "52-week project", "A new theme every week for a year. Print the best one each week at 8.5×11 at work."],
+      ["Door", "Same doorway, every month", "Each kid in the same doorway on the first of every month. Hang the year of prints side by side."],
+      ["Book", "Year-end photo book", "Flag one keeper a week, then make a book or a box of prints at the end of the year."],
+      ["Pair", "Side-by-side prints", "Two photos that belong together, printed side by side on one 11×17."],
+      ["Card", "Card candidate", "Every outing, try for one shot that could be a holiday or birthday card: vertical, with room for words."],
+      ["Print", "Print it or it didn't count", "Each month, print your best three. Pin them up for a week and see which still hold up."]
+    ]]
   ];
 
   var TIPS = {
@@ -1299,8 +1356,12 @@ footer a { color: inherit; }
     h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
     REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Challenges", "d-challenge");
-    h += '<p class="lede">Longer games for when the drills feel easy.</p>';
-    CHALLENGE_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += '<p class="lede">Games for when the drills feel easy. Tap the button for a random one, or scroll to one that fits the day.</p>';
+    h += '<button type="button" class="pick" id="pickone">Pick one for me</button>';
+    CHALLENGE_GROUPS.forEach(function (g) {
+      h += '<p class="lede"><b>' + g[0] + '</b></p>';
+      g[1].forEach(function (r) { h += row(r[0], r[1], r[2]).replace('<div class="card"', '<div class="card" data-ch'); });
+    });
     return h;
   }
 
@@ -1500,6 +1561,20 @@ footer a { color: inherit; }
     if (!c || c !== e.target) return;
     e.preventDefault();
     c.click();
+  });
+
+  /* ---------- challenges: pick one at random ---------- */
+  var pickBtn = document.getElementById("pickone");
+  if (pickBtn) pickBtn.addEventListener("click", function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#p-drills [data-ch]"));
+    if (!cards.length) return;
+    var last = document.querySelector("#p-drills .picked");
+    var pool = cards.filter(function (c) { return c !== last; });
+    var c = pool[Math.floor(Math.random() * pool.length)];
+    if (last) last.classList.remove("picked");
+    c.classList.add("picked");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    c.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   });
 
   /* ---------- search every card ---------- */
