@@ -641,6 +641,7 @@ footer a { color: inherit; }
     storm: ["Clouds building over the mountains", "First drops on the window", "Puddle jumping", "Rain boots by the door", "The rainbow", "Storm light breaking through", "Fog the next morning", "Lightning, from cover"],
     shed: ["Boots and packs at the truck", "First glassing of the day", "Spread out across the hill", "The first find, where it lay", "The kid who found it", "Matching sets side by side", "Lunch on a ridge", "Packs loaded with antlers", "The pile on the tailgate"],
     parade: ["Saving the curb spot", "Flags and face paint", "The first float", "Bands and horses", "Candy flying", "Kids running for candy", "Grandparents watching", "The crowd from behind", "Sticky hands after"],
+    gather: ["Hugs at the door", "Food on the counter", "Around the table", "Grandparents with each grandkid", "Cousins together", "The generations photo", "Kids playing outside", "The big group photo", "Hands holding the baby", "Waves goodbye in the driveway"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
   };
@@ -849,6 +850,19 @@ footer a { color: inherit; }
       t: "Step back and shoot over the crowd with the parade coming down the street." }
   ];
 
+  var GATHER_SETUPS = [
+    { n: "Around the table", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. Shoot down the table from one end while people talk. Step to f/4 when faces are at different distances." },
+    { n: "Grandparents with grandkids", ap: "f/2.8", iso: "100–1600", ss: "1/200+", af: "AF-S · Flex Spot",
+      t: "Get close and let them do something together: reading, holding the baby, a card game." },
+    { n: "Generations photo", ap: "f/4–5.6", iso: "100–1600", ss: "1/200+", af: "AF-S · 10 s timer",
+      t: "Grandparent, parent and kid in one row, the same distance from the camera. Window light or open shade." },
+    { n: "Cousins running around outside", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Let them play and shoot from their level." },
+    { n: "The big group photo", ap: "f/5.6–8", iso: "100–800", ss: "1/250+", af: "AF-S · 10 s timer",
+      t: "Tripod or the truck hood, two rows, tallest in back. Use Self-timer (Cont.) so everyone has their eyes open in at least one frame." }
+  ];
+
   var SKY_SETUPS = [
     { n: "Milky Way panorama with the 50", m: true, ap: "f/1.8–2.8", iso: "3200–6400", ss: "8 s", af: "Manual focus",
       t: "Tripod. Shoot 6 to 10 overlapping vertical frames left to right, then merge them in Lightroom (Photo Merge, Panorama) for a big, sharp print." },
@@ -887,6 +901,7 @@ footer a { color: inherit; }
     storm: ["Never stand in the open with lightning around. Shoot from inside the truck or a building.", "The best storm light comes when the sun breaks under the clouds, often late in the day.", "Rainbows need the sun low behind you and rain in front.", "The polarizer can strengthen a rainbow or erase it. Turn it slowly.", "Fog mornings are calm and soft. Exposure comp +0.7 keeps fog white."],
     shed: ["Check winter range closure dates before you go. Some areas stay closed into spring.", "Overcast light shows antlers best. Bright sun bleaches them.", "Keep the camera on the chest clip. Finds happen fast.", "Shoot every find where it lay before anyone picks it up."],
     parade: ["Get there early for a curb spot on the sunny side.", "Shoot the crowd too. Faces watching are half the story.", "Candy throws happen fast. Use dial 2.", "Stay back from the floats and horses."],
+    gather: ["Turn the dial to 1 when you walk in and leave it there indoors.", "Get the generations photo early, before anyone leaves.", "Put the camera down for stretches. People relax when it isn't always up, and the next shots get better.", "Hand the camera to a cousin for one with you in it."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
   };
@@ -1075,6 +1090,10 @@ footer a { color: inherit; }
     h += tips("Spur of the moment", "town");
     TOWN_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Around town", "town");
+    h += sec("Family get-togethers", "g-gather");
+    h += tips("Get-togethers", "gather");
+    GATHER_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Family get-together", "gather");
     h += sec("At home", "g-home");
     h += tips("Indoors at home", "home");
     HOME_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1242,7 +1261,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
