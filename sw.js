@@ -1,4 +1,4 @@
-const CACHE = "field-cards-v25";
+const CACHE = "field-cards-v26";
 const FILES = [
   "./", "index.html", "challenges.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/barlow-latin-400-normal.woff2", "fonts/barlow-latin-500-normal.woff2", "fonts/barlow-latin-600-normal.woff2",

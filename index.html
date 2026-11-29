@@ -1054,7 +1054,7 @@ footer a { color: inherit; }
     tripod: [{ m: true, ap: "f/8", iso: "100–800", ss: "2–30 s", af: "Manual focus · 2 s timer", x: ["Tripod, Steady Shot off"] }, { m: true, ap: "f/8", iso: "100–800", ss: "2–30 s", af: "Manual focus · 2 s timer", x: ["Tripod, Steady Shot off"] }]
   };
 
-  var CH_GROUPS = [["w-h", "At home"], ["w-y", "In the yard"], ["w-hy", "At home or in the yard"], ["w-a", "Anywhere"], ["w-o", "Out and about"], ["quick", "Quick games, one outing"], ["kids", "With the kids"], ["season", "Seasons and outings"], ["long", "Long games and prints"]];
+  var CH_GROUPS = [["learn", "Learn my camera"], ["w-h", "At home"], ["w-y", "In the yard"], ["w-hy", "At home or in the yard"], ["w-a", "Anywhere"], ["w-o", "Out and about"], ["quick", "Quick games, one outing"], ["kids", "With the kids"], ["season", "Seasons and outings"], ["long", "Long games and prints"]];
 
   var GAMES = [
     { g: "quick", v: "10 min", n: "Don't move", p: "general", k: "still", t: ["still"],
@@ -1351,6 +1351,68 @@ footer a { color: inherit; }
     });
   })();
 
+  /* Learn my camera: hands-on lessons on the A7 II's own controls. Dealt only by the Learn my camera button.
+     Fields as GAMES, plus gs: the settings shown for the lesson (replaces the profile). */
+  var LEARN_GAMES = [
+    { v: "AF area", n: "Focus area tour", gs: { ma: true, ap: "f/4", iso: "100–6400", ss: "1/500", af: "AF-C · each area" },
+      r: ["Have someone walk slowly toward you, then across the frame.", "Shoot 5 frames each with Focus Area on Wide, Zone, Center and Flexible Spot.", "Back home, magnify each frame in playback and note which area kept them sharp most often."],
+      s: ["Wide: the camera picks", "Zone: you pick a region", "Center: only the middle", "Flexible Spot: the point you put on the face", "Your winner, used for 10 more frames"] },
+    { v: "AF-S/C", n: "AF-S or AF-C", gs: { ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-S, then AF-C · Cont Hi" },
+      r: ["Have someone walk toward you from about 30 ft.", "Burst 10 frames in AF-S, then 10 in AF-C.", "Count the sharp ones. That's why moving people get AF-C."],
+      s: ["10 frames in AF-S", "10 frames in AF-C", "The sharpest of each, side by side"] },
+    { v: "Track", n: "Lock-on tracking", gs: { ma: true, ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Lock-on AF" },
+      r: ["Set Focus Mode to AF-C and Focus Area to Lock-on AF.", "Put the box on a kid or the dog, half-press, and follow them around the yard.", "Watch the box stick to them as they move."],
+      s: ["The lock on a face", "Running across the frame", "Coming at you", "Weaving around something", "A frame where it lost them, and why"] },
+    { v: "AEL", n: "Back-button focus day", gs: { ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-C with your thumb" },
+      r: ["Set the AEL button to AF On: gear menu, Custom Key Settings, AEL Button, AF On.", "Turn AF w/ shutter to Off.", "Spend a whole afternoon focusing with your thumb. Focus once, recompose and shoot as many as you like."],
+      s: ["A portrait focused, then recomposed off center", "Someone walking, thumb held down", "A still subject, thumb off, several frames", "A shot you'd have missed with half-press focus"] },
+    { v: "Meter", n: "Metering face-off", gs: { ap: "f/2.8", iso: "100–3200", ss: "1/125+", af: "AF-S · Flex Spot" },
+      r: ["Put someone in front of a bright window.", "Shoot them on Multi, Center and Spot metering (camera menu, Metering Mode) with exposure comp at 0.", "See which one gets the face right, and how bright the window goes."],
+      s: ["Multi", "Center", "Spot on the face", "Spot on the window", "Your favorite, and why"] },
+    { v: "WB", n: "White balance tour", gs: { ap: "f/2.8", iso: "100–3200", ss: "1/125+", af: "AF-S · Single" },
+      r: ["Pick one scene under kitchen lights, and one at golden hour.", "Shoot each on Auto, Daylight, Shade, Cloudy and Incandescent.", "Then set a custom white balance off a white sheet of paper (White Balance, Custom Setup).", "RAW lets you change it later, but this trains your eye for what each light looks like."],
+      s: ["Kitchen on Auto", "Kitchen on Daylight", "Kitchen on Incandescent", "Golden hour on Auto", "Golden hour on Shade", "Your custom setting"] },
+    { v: "Burst", n: "Find your buffer", gs: { ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi" },
+      r: ["Drive mode on Cont. Hi, shooting RAW.", "Hold the shutter on something moving until the camera slows down, and count the frames.", "Time how long until it shoots full speed again. Now you know how long a burst you get."],
+      s: ["Your frame count before it slows", "Your wait time to recover", "A short, well-timed burst on the same action"] },
+    { v: "Fn", n: "Set up your Fn menu", gs: { ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" },
+      r: ["Gear menu, Function Menu Set. Put the settings you change most on it: ISO, Focus Mode, Focus Area, Metering, White Balance, Drive Mode, Face Detection.", "Press Fn and change each one without looking anything up.", "Shoot 10 frames, changing one Fn setting between each."],
+      s: ["Something near, then far, changing Focus Area", "Indoors, then out, changing White Balance", "Still, then moving, changing Focus Mode", "A burst after switching Drive Mode"] },
+    { v: "C1 C2", n: "Custom buttons", gs: { ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" },
+      r: ["Gear menu, Custom Key Settings: put Focus Area on C1, ISO on C2 and Focus Magnifier on another button.", "Walk the yard and use each one 10 times.", "Keep what you reach for, change what you don't."],
+      s: ["Focus Area changed with C1", "ISO changed with C2", "A detail focused by hand with Focus Magnifier"] },
+    { v: "Menu", n: "Menu scavenger hunt", gs: { ap: "–", iso: "–", ss: "–", af: "Menus only" },
+      r: ["Time yourself finding each of these: Grid Line, Peaking, Smile/Face Detect., Auto Review, Long Exposure NR, Steady Shot, Memory and Format.", "Find Format, but only run it after the card is backed up.", "Do it again tomorrow and beat your time. Put everything back the way you like it."],
+      s: ["Your time today", "Your time tomorrow", "The one you couldn't find"] },
+    { v: "M1 M2", n: "Fill M1 and M2", gs: { ap: "f/8, then f/2", iso: "100–800, then 100–6400", ss: "Camera, then 1/125", af: "AF-S · Single" },
+      r: ["Dial in the Landscapes and hikes settings from More, Dial slots, and save them to M1 (camera menu, Memory). Then save Low light, handheld to M2.", "Test both: turn the dial to 1, pick M1 or M2, and take a frame.", "M1 to M4 live on the memory card, so keep the same card in the camera.", "Ask Claude to mark them as saved on your cards."],
+      s: ["A landscape on M1", "A dim room on M2"] },
+    { v: "M", n: "Full Manual exposure", gs: { m: true, ap: "Your pick", iso: "Your pick", ss: "Your pick", af: "AF-S · Single", x: ["Get the meter in the viewfinder to 0 yourself"] },
+      r: ["Dial M with ISO set by hand. No Auto ISO.", "Bring the meter to 0 using aperture, shutter and ISO.", "Shoot 10 frames in different light, indoors and out, and change only one setting at a time."],
+      s: ["Bright sun", "Open shade", "A room by a window", "A dim room", "Dusk outside"] },
+    { v: "ISO", n: "ISO noise test", gs: { m: true, ap: "f/2.8", iso: "100 → 25600", ss: "Match the meter", af: "AF-S · Single", x: ["Brace the camera or use a tripod"] },
+      r: ["Brace the camera on a dim scene with dark shadows.", "Dial M at f/2.8. Shoot at ISO 100, 400, 1600, 6400, 12800 and 25600, changing the shutter each time to keep the meter at 0.", "Zoom to 100% in Lightroom and find your own clean limit for 8.5×11, 11×17 and 18×24 prints."],
+      s: ["ISO 100", "ISO 1600", "ISO 6400", "ISO 25600", "Your clean limit, noted"] },
+    { v: "Shake", n: "Steady hands test", gs: { ma: true, ap: "f/8", iso: "100–6400", ss: "1/60 → 1/4", af: "AF-S · Single" },
+      r: ["Handheld, Steady Shot on, aimed at something still with fine detail like text or bark.", "Shoot 3 frames each at 1/60, 1/30, 1/15, 1/8 and 1/4.", "Do it again with Steady Shot off. Your slowest sharp speed is your handheld limit."],
+      s: ["1/60, on and off", "1/15, on and off", "1/4, on and off", "Your limit, noted"] },
+    { v: "Timer", n: "Self-timer group shot", gs: { ap: "f/5.6", iso: "100–1600", ss: "1/250+", af: "AF-S · Self-timer (Cont.)" },
+      r: ["Set Drive Mode to Self-timer (Cont.), 10 seconds, 3 frames.", "Prop the camera on books or a fence post, focus where you'll stand, and get in the shot.", "Do it three times so everyone's eyes are open in at least one frame."],
+      s: ["The whole family", "A silly one", "The keeper"] },
+    { v: "Zoom", n: "Check focus in playback", gs: { ap: "f/2", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot" },
+      r: ["Shoot 10 portraits at f/2.", "After each one, open playback and enlarge to the eyes.", "Keep at it until checking focus takes two seconds. Only delete in camera when you're sure."],
+      s: ["Eyes sharp", "Ears sharp but eyes soft", "Your fastest check"] },
+    { v: "Face", n: "Face Detection on and off", gs: { ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face" },
+      r: ["Shoot a group in Wide focus area with Face Detection off, then on (camera menu, Smile/Face Detect.).", "See which faces the camera picks each way.", "If you've put Eye AF on a button, try it on a close portrait."],
+      s: ["Face Detection off", "Face Detection on", "A close portrait with Eye AF"] },
+    { v: "DISP", n: "Screens and the level", gs: { ap: "f/8", iso: "100–800", ss: "1/125+", af: "AF-S · Single" },
+      r: ["Press DISP through every view on the screen and in the viewfinder.", "Set them up to show the histogram and the level.", "Shoot 10 frames using only the level to keep horizons straight."],
+      s: ["A straight horizon", "A straight doorway", "The same scene tilted on purpose"] }
+  ];
+  LEARN_GAMES.forEach(function (g) { g.g = "learn"; g.p = "learn"; g.at = ["home", "yard"]; g.c = true; });
+  PROFILES.learn = [{ ap: "–", iso: "–", ss: "–", af: "–" }, { ap: "–", iso: "–", ss: "–", af: "–" }];
+  GAMES.push.apply(GAMES, LEARN_GAMES);
+
   /* Twist fields: n name, r rule. Optional: set settings changes, noc clashes with games that set their own frame count,
      k same idea as a game, no game tags it clashes with, at allowed place groups, inOnly indoor places only. */
   var TWISTS = [
@@ -1425,6 +1487,7 @@ footer a { color: inherit; }
     var base = PROFILES[g.p][indoor ? 1 : 0], st = {}, k;
     for (k in base) st[k] = base[k];
     st.x = (base.x || []).concat(g.x || []);
+    if (g.gs) for (k in g.gs) { if (k === "x") st.x = st.x.concat(g.gs.x); else st[k] = g.gs[k]; }
     if (t && t.set) {
       for (k in t.set) { if (k === "x") st.x = st.x.concat(t.set.x); else { st[k] = t.set[k]; st.slot = null; } }
     }
@@ -1480,7 +1543,7 @@ footer a { color: inherit; }
     return r;
   }
   function gameCard(g) {
-    var tw = twistIdeas(g);
+    var tw = g.g === "learn" ? [] : twistIdeas(g);
     return '<div class="card setup game" tabindex="0" aria-expanded="false"><div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + g.r[0] + '</span></div></div>' +
       '<div class="gmore">' + listHTML("Rules", rulesFor(g, null, null), "ol") + listHTML(g.s.length > 12 ? "Prompts" : "Example shot list", g.s, "ul") +
       '<div class="gsec gset"><small>Settings</small>' + setHTML(cardSet(g, null, null)) + '</div>' +
@@ -1772,9 +1835,9 @@ footer a { color: inherit; }
     h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
     REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Challenges", "d-challenge");
-    h += '<p class="lede">Tap Pick one for me for a challenge you can do without leaving home or the yard. Play it, then tap Done for the next one. New challenges come first and never repeat.</p>';
+    h += '<p class="lede">Tap Pick one for me for a challenge you can do without leaving home or the yard, or Learn my camera for a hands-on lesson on the A7 II\'s buttons and settings. Play it, then tap Done for the next one. New challenges come first and never repeat.</p>';
     h += '<div class="card dealer" id="dealer">' +
-      '<div class="dbtns"><button type="button" class="pick" id="dealhome">Pick one for me</button><button type="button" class="ghost" id="dealany">Anywhere instead</button></div>' +
+      '<div class="dbtns"><button type="button" class="pick" id="dealhome">Pick one for me</button><button type="button" class="ghost" id="dealany">Anywhere instead</button><button type="button" class="ghost" id="deallearn">Learn my camera</button></div>' +
       '<div id="dealt" aria-live="polite"></div>' +
       '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealtwist">Add a twist</button></div>' +
       '<div class="dmeta" id="dealmeta"></div></div>';
@@ -1990,15 +2053,21 @@ footer a { color: inherit; }
     var box = document.getElementById("dealer");
     if (!box) return;
     var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta"), twistBtn = document.getElementById("dealtwist");
-    var mode = store("fc-mode") === "any" ? "any" : "home", done = {}, cur = null;
+    var saved = store("fc-mode"), mode = saved === "any" || saved === "learn" ? saved : "home", done = {}, cur = null;
     try { (JSON.parse(store("fc-done") || "[]") || []).forEach(function (k) { done[k] = 1; }); } catch (e) {}
     function month() { return new Date().getMonth() + 1; }
     function homeOK(g) { return !g.at || g.at.indexOf("home") >= 0 || g.at.indexOf("yard") >= 0; }
-    function inMode(g) { return (!g.mo || g.mo.indexOf(month()) >= 0) && (mode === "any" || homeOK(g)); }
+    function inMode(g) {
+      if (g.mo && g.mo.indexOf(month()) < 0) return false;
+      if (mode === "learn") return g.g === "learn";
+      if (g.g === "learn") return false;
+      return mode === "any" || homeOK(g);
+    }
     function fresh() { return PLAY.filter(function (g) { return inMode(g) && !done[g.id]; }); }
     function keyOf(c) { return c.g.id + "|" + (c.t ? c.t.id : "") + "|" + (c.p ? c.p.id : ""); }
     function remixes() {
       var m = month(), out = [];
+      if (mode === "learn") return out;
       PLAY.forEach(function (g) {
         if (!inMode(g)) return;
         PLACES.forEach(function (p) {
@@ -2022,6 +2091,10 @@ footer a { color: inherit; }
     }
     function count() {
       var f = fresh().length, d = Object.keys(done).length;
+      if (mode === "learn") {
+        meta.textContent = (f ? f + " camera lessons left" : "Every camera lesson is done. They're all in the Library under Learn my camera") + " · " + d + " done";
+        return;
+      }
       meta.textContent = (f ? f + " new challenges left " : "Every new challenge here is done, so remixes keep coming ") +
         (mode === "any" ? "anywhere" : "at home or in the yard") + " this month · " + d + " done";
     }
@@ -2029,6 +2102,7 @@ footer a { color: inherit; }
       dealt.innerHTML = dealtHTML(cur.g, cur.t, cur.p, cur.remix);
       store("fc-deal", keyOf(cur));
       twistBtn.textContent = cur.t ? "Different twist" : "Add a twist";
+      twistBtn.hidden = cur.g.g === "learn";
       count();
     }
     function deal() {
@@ -2036,7 +2110,14 @@ footer a { color: inherit; }
       if (list.length) cur = { g: list[Math.floor(Math.random() * list.length)], t: null, p: null, remix: false };
       else {
         var r = remixes().filter(function (c) { return !cur || keyOf(c) !== keyOf(cur); });
-        if (!r.length) { dealt.innerHTML = '<p class="dsub">Nothing left to deal here this month. Try Anywhere instead.</p>'; count(); return; }
+        if (!r.length) {
+          dealt.innerHTML = mode === "learn"
+            ? '<p class="dsub">You have done every camera lesson. Open any of them again from the Library under Learn my camera.</p>'
+            : '<p class="dsub">Nothing left to deal here this month. Try Anywhere instead.</p>';
+          twistBtn.hidden = true;
+          count();
+          return;
+        }
         cur = r[Math.floor(Math.random() * r.length)];
       }
       show();
@@ -2047,6 +2128,7 @@ footer a { color: inherit; }
     }
     document.getElementById("dealhome").addEventListener("click", function () { mode = "home"; store("fc-mode", mode); next(); });
     document.getElementById("dealany").addEventListener("click", function () { mode = "any"; store("fc-mode", mode); next(); });
+    document.getElementById("deallearn").addEventListener("click", function () { mode = "learn"; store("fc-mode", mode); next(); });
     document.getElementById("dealdone").addEventListener("click", function () {
       if (cur) { done[cur.remix ? keyOf(cur) : cur.g.id] = 1; store("fc-done", JSON.stringify(Object.keys(done))); }
       next();
