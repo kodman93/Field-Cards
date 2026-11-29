@@ -353,15 +353,54 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .note.fold:not(.open) > b::after { content: " Tap to open"; font-weight: 400; color: var(--muted); }
 .setup:focus-visible, .note.fold:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.lightnow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 14px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.lightnow:empty { display: none; }
+.lightnow .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6); }
+.lightnow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sky-on .eyebrow, .sky-on h1, .sky-on .lede, .sky-on footer, .sky-on .lightnow, .sky-on #p-results > .sec {
+  color: var(--onsky);
+  text-shadow: var(--onsky-shadow);
+}
+.sky-on .tabs {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.sky-on body::before { background: transparent; }
+footer a { color: inherit; }
+.light-card .lt-day {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+.light-card .tablewrap + .lt-day { margin-top: 14px; }
+.light-card .lt-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
 @media (prefers-reduced-motion: no-preference) {
   .tab { transition: background-color 0.12s, color 0.12s; }
 }
 </style>
 
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <div class="eyebrow">Sony A7 II · 24 MP full frame</div>
     <h1>Field Cards</h1>
+    <button type="button" class="lightnow" id="lightnow" aria-label="Light right now. Open today's light times"></button>
     <div class="search">
       <input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="Find a card: snow, fishing, birds, ISO" aria-label="Find a card">
       <button type="button" class="clear" id="qclear" aria-label="Clear search" hidden>×</button>
@@ -372,7 +411,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
   <main id="panels"></main>
 
-  <footer>Starting points for 24 MP full frame. Adjust to your light and your lens.<div id="offline-status" style="margin-top:6px"></div></footer>
+  <footer>Starting points for 24 MP full frame. Adjust to your light and your lens. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.<div id="offline-status" style="margin-top:6px"></div></footer>
 </div>
 
 <script>
@@ -592,6 +631,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     dunes: ["Untouched dunes before anyone walks on them", "Footprints leading up the ridge", "Kids racing to the top", "Jumping and rolling down", "Sandboarding runs", "Sand pouring out of shoes", "The family small on the crest", "Silhouettes at sunset"],
     yard: ["First warm day, shoes off in the grass", "Tag and chasing across the yard", "Water fight", "Popsicles dripping", "Burgers on the grill", "Dinner outside at golden hour", "Bubbles and chalk drawings", "Wet towels on the fence", "Sunset in the yard", "Kids asleep after a long day"],
     winter: ["First snowfall, from the window", "Bundling up at the door", "Tracks in fresh snow", "Shoveling the driveway", "The snowman from start to finish", "Snowball fight", "Sledding runs", "Red cheeks up close", "Icicles and frost", "Hot cocoa back inside", "Snow gear drying by the door", "Christmas lights at blue hour"],
+    fall: ["The drive out through fall colors", "Picking the biggest pumpkin", "The wagon or wheelbarrow full", "Hayride faces", "Lost in the corn maze", "Caramel apples or cider, close up", "The leaf pile jump", "Pumpkins lined up on the porch"],
+    camping: ["Loading the truck", "The road in and the first view", "Picking the spot", "Tent or camper going up", "Kids exploring the creek or trees", "Camp chairs and the view", "Dinner on the stove", "Campfire faces and marshmallows", "Headlamps and stars", "Frost and coffee in the morning", "Packing up and one last look"],
+    lake: ["Loading the cooler and life jackets", "The first look at the water", "Toes in the water", "Jumping off the dock", "Paddling out", "Skipping rocks", "Sandcastles or rock stacks", "Lunch on the shore", "Wet hair and towels", "Sunset on the water"],
+    town: ["Getting out of the truck", "Holding hands crossing the street", "Reflections in shop windows", "Treats: ice cream, donuts, hot chocolate", "The playground", "Murals and signs", "Feeding ducks or watching the river", "Long shadows on the walk back", "The unplanned moment you almost missed"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
   };
@@ -683,6 +726,60 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
       t: "Manual mode, tripod, 15 to 30 minutes after sunset so the sky is still deep blue." }
   ];
 
+  var FALL_SETUPS = [
+    { n: "Picking pumpkins", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Get low so pumpkins fill the front of the frame. Focus on the kid's face and let the rest blur." },
+    { n: "Hayride", ma: true, ap: "f/4", iso: "100–3200", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Sit at the end of the wagon facing the family. The bumps call for 1/500." },
+    { n: "Corn maze", ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Walk ahead and turn back at the corners as they come around. It's shadier between the rows than it looks, so let ISO climb." },
+    { n: "Leaf pile jump", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Burst from the run-up to the landing, then toss leaves overhead for round two." },
+    { n: "Fall color walk", ap: "f/5.6–8", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Polarizer on. Put the family small on a tree-lined path for scale." }
+  ];
+
+  var CAMP_SETUPS = [
+    { n: "Setting up camp", ma: true, ap: "f/4", iso: "100–3200", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Hands on stakes and poles, kids helping. Shoot wide enough to show where you are." },
+    { n: "Camp in the landscape", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Walk 100 ft away or uphill and show camp small in the trees or meadow." },
+    { n: "Camp cooking", ap: "f/2.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Get close on the pan, the steam and the hands. Morning light from behind makes the steam glow." },
+    { n: "Morning at camp", ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Single",
+      t: "Coffee, frost on the tent, mist on the water. Get out before anyone else is up." },
+    { n: "Campfire faces", ma: true, ap: "f/2", iso: "100–6400", ss: "1/125", af: "AF-S · Single",
+      t: "Let the fire light the faces. Exposure comp –0.3 to –0.7 keeps the glow from blowing out." }
+  ];
+
+  var LAKE_SETUPS = [
+    { n: "Jumping off the dock", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Pre-focus on the end of the dock and burst from takeoff to splash." },
+    { n: "Kayak or paddleboard", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Shoot from shore or another boat with the paddle mid-stroke. Polarizer on." },
+    { n: "Skipping rocks", ma: true, ap: "f/4", iso: "100–1600", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Get low beside them and burst through the throw. The rings on the water make a second shot." },
+    { n: "Kids at the water's edge", ap: "f/2.8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Get low near the waterline. Focus on faces and let the sparkles on the water blur into soft circles behind." },
+    { n: "Glassy morning water", ap: "f/8", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Get there early while it's calm. Turn the polarizer carefully, since it can erase the reflection." }
+  ];
+
+  var TOWN_SETUPS = [
+    { n: "Walking downtown", ma: true, ap: "f/4", iso: "100–3200", ss: "1/500", af: "AF-C · Cont Hi",
+      t: "Walk beside or behind the family. Shop windows and signs make the background." },
+    { n: "Coffee shop or restaurant", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. A window seat gives the best light on faces." },
+    { n: "Park and playground", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Slides, swings and running. Get low." },
+    { n: "Signs, murals and details", ap: "f/5.6", iso: "100–800", ss: "1/250+", af: "AF-S · Single",
+      t: "Old signs, murals, doors, bikes. Fill the frame and shoot straight on." },
+    { n: "Long shadows and sunbeams", ap: "f/5.6", iso: "100–400", ss: "1/250+", af: "AF-S · Single",
+      t: "Late-day sun throws long shadows on sidewalks and walls. Put a person in the beam. Exposure comp –0.3 to –0.7." },
+    { n: "Town lights at night", ma: true, ap: "f/1.8–2.8", iso: "100–6400", ss: "1/125", af: "AF-S · Single",
+      t: "Storefronts, neon and holiday lights. Let them light the faces." }
+  ];
+
   var SKY_SETUPS = [
     { n: "Milky Way panorama with the 50", m: true, ap: "f/1.8–2.8", iso: "3200–6400", ss: "8 s", af: "Manual focus",
       t: "Tripod. Shoot 6 to 10 overlapping vertical frames left to right, then merge them in Lightroom (Photo Merge, Panorama) for a big, sharp print." },
@@ -712,6 +809,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     dune: ["Side light at sunrise or sunset shows the ripples and ridges. Midday flattens everything.", "Sand is bright like snow. Exposure comp +0.7 to +1.", "Keep the camera in a bag between shots and never change lenses on the sand. Wind blows grit everywhere.", "Footprints ruin clean dunes. Shoot the untouched side first.", "Stay well clear of dune buggies and UTVs."],
     yard: ["Golden hour, the last hour before sunset, is the best light in the yard.", "Midday sun means squinting and harsh shadows. Move people into open shade.", "Get down to the kids' level instead of shooting down at them.", "Keep the camera out of splash range, or in a towel between shots."],
     winter: ["Exposure comp +1 to +1.7 so snow stays white.", "Cold drains batteries fast. Keep spares in an inside pocket.", "Zip the camera in a bag before going back inside and let it warm up, so it doesn't fog.", "Overcast days give soft, even light on faces in the snow.", "The lens hood keeps falling snow off the glass."],
+    fall: ["Overcast days make fall color glow. Bright sun washes it out.", "Polarizer on for leaves. It cuts the shine so the color comes through.", "Backlit leaves glow. Shoot toward the low sun with the lens hood on.", "Get down low in the pumpkin patch so pumpkins fill the foreground."],
+    camp: ["Arrive with daylight left to shoot camp going up.", "Keep the camera where you can reach it, not under the gear.", "The best camp light is early morning and the last hour before sunset.", "Red headlamps at night keep everyone's night vision.", "Keep batteries warm in your sleeping bag on cold nights."],
+    lake: ["Polarizer on. It cuts glare off the water and deepens the sky.", "Water bounces light up onto faces, which helps in the shade.", "Keep the camera in a dry bag near the water and on boats.", "Bright water and sand fool the meter. Exposure comp +0.3 to +0.7.", "Mornings are calm and glassy. Afternoon wind brings chop.", "Island Park and Henrys Lake make easy day trips."],
+    town: ["Leave the camera on dial 1 or 2 so it's ready the second you lift it.", "Carry it on a strap, not in a bag. Spur-of-the-moment shots last seconds.", "Look for light first: a sunbeam, a lit window, long shadows.", "Shoot the in-between moments: waiting, walking, laughing between stops.", "Ask before photographing strangers up close."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
   };
@@ -884,6 +985,22 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     h += tips("In the snow", "winter");
     WINTER_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Winter at home", "winter");
+    h += sec("Fall outings", "g-fall");
+    h += tips("Fall color", "fall");
+    FALL_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Fall outing", "fall");
+    h += sec("Camping weekends", "g-camp");
+    h += tips("At camp", "camp");
+    CAMP_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Camping weekend", "camping");
+    h += sec("Lake and river days", "g-lake");
+    h += tips("By the water", "lake");
+    LAKE_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Lake day", "lake");
+    h += sec("Around town", "g-town");
+    h += tips("Spur of the moment", "town");
+    TOWN_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Around town", "town");
     h += sec("Dark sky trip", "g-sky");
     h += tips("Night sky", "sky");
     SKY_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -992,6 +1109,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
     h += sec("Your lenses");
     h += '<div class="note"><b>Setup cards with the kit zoom:</b> the cards assume your 50 mm. When a card asks for f/1.8 to f/2.8, set the zoom to its smallest number (f/3.5 at 28 mm, f/5.6 at 70 mm) and let Auto ISO climb. Everything else on the card stays the same.</div>';
     LENS_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
+    h += sec("Light today");
+    h += '<div class="card light-card"><p class="lt-note">Working out the light times.</p></div>';
     return h;
   }
 
@@ -1029,7 +1148,7 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -1155,6 +1274,325 @@ footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
   show(location.hash.slice(1));
+})();
+</script>
+<script>
+/* ---------- live sky: the sun comes from the clock (works offline), clouds and weather from a saved 16-day forecast ---------- */
+(function () {
+  var cv = document.getElementById("sky");
+  if (!cv || !cv.getContext) return;
+  var cx = cv.getContext("2d");
+  var HOME = { lat: 43.83, lon: -111.79 };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var state = { loc: load("fc-loc") || HOME, wx: load("fc-wx") };
+
+  /* sun position and rise/set times: standard low-precision solar formulas */
+  var rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, OBL = rad * 23.4397, J0 = 0.0009;
+  function toDays(d) { return d.valueOf() / dayMs - 0.5 + J1970 - J2000; }
+  function fromJulian(j) { return new Date((j + 0.5 - J1970) * dayMs); }
+  function decl(l) { return Math.asin(Math.sin(OBL) * Math.sin(l)); }
+  function rasc(l) { return Math.atan2(Math.sin(l) * Math.cos(OBL), Math.cos(l)); }
+  function meanAnom(d) { return rad * (357.5291 + 0.98560028 * d); }
+  function eclLon(M) {
+    var C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+    return M + C + rad * 102.9372 + Math.PI;
+  }
+  function sunPos(date, lat, lon) {
+    var lw = rad * -lon, phi = rad * lat, d = toDays(date), L = eclLon(meanAnom(d)), dec = decl(L);
+    var H = rad * (280.16 + 360.9856235 * d) - lw - rasc(L);
+    var alt = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
+    var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(dec) * Math.cos(phi));
+    return { alt: alt / rad, az: (az / rad + 540) % 360 };
+  }
+  function sunTimes(date, lat, lon) {
+    var lw = rad * -lon, phi = rad * lat, d = toDays(date), n = Math.round(d - J0 - lw / (2 * Math.PI));
+    var ds = J0 + lw / (2 * Math.PI) + n, M = meanAnom(ds), L = eclLon(M), dec = decl(L);
+    var Jnoon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    function at(h) {
+      var w = Math.acos((Math.sin(h * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+      var Jset = J2000 + J0 + (w + lw) / (2 * Math.PI) + n + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+      return { rise: fromJulian(Jnoon - (Jset - Jnoon)), set: fromJulian(Jset) };
+    }
+    return { noon: fromJulian(Jnoon), dark: at(-18), blue: at(-6), gold: at(-4), sun: at(-0.833), high: at(6) };
+  }
+  function noonOf(d, add) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (add || 0), 12); }
+  function phase(alt) {
+    if (alt >= 6) return "Daylight";
+    if (alt >= -4) return "Golden hour";
+    if (alt >= -6) return "Blue hour";
+    if (alt >= -18) return "Twilight";
+    return "Dark";
+  }
+
+  /* saved forecast: hourly cloud cover and weather code */
+  function wxAt(date) {
+    var w = state.wx;
+    if (!w || !w.t || !w.t.length) return null;
+    var s = date.valueOf() / 1000, i = Math.floor((s - w.t[0]) / 3600);
+    if (i < 0 || i >= w.t.length || w.c[i] == null) return null;
+    var c1 = i + 1 < w.c.length && w.c[i + 1] != null ? w.c[i + 1] : w.c[i];
+    var f = Math.max(0, Math.min(1, (s - w.t[i]) / 3600));
+    return { c: (w.c[i] + (c1 - w.c[i]) * f) / 100, code: w.w[i] || 0 };
+  }
+  function fetchWx(loc) {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + loc.lat + "&longitude=" + loc.lon +
+      "&hourly=cloud_cover,weather_code&forecast_days=16&past_days=1&timeformat=unixtime&timezone=auto";
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("weather " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var wx = { at: Date.now(), lat: loc.lat, lon: loc.lon, t: j.hourly.time, c: j.hourly.cloud_cover, w: j.hourly.weather_code };
+      save("fc-wx", wx);
+      state.wx = wx;
+    });
+  }
+  function locate() {
+    return new Promise(function (res) {
+      if (!navigator.geolocation) { res(state.loc); return; }
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var loc = { lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 };
+        save("fc-loc", loc);
+        state.loc = loc;
+        res(loc);
+      }, function () { res(state.loc); }, { maximumAge: 3 * 3600e3, timeout: 10000 });
+    });
+  }
+  function refresh() {
+    locate().then(function (loc) {
+      render();
+      var w = state.wx;
+      var stale = !w || Date.now() - w.at > 3 * 3600e3 || Math.abs(w.lat - loc.lat) > 0.25 || Math.abs(w.lon - loc.lon) > 0.25;
+      if (stale && navigator.onLine !== false) fetchWx(loc).then(render).catch(function () {});
+    });
+  }
+
+  /* colors */
+  var KEYS = [[-90, "#03050b", "#060912"], [-18, "#050817", "#0a1129"], [-12, "#0a1233", "#1b285a"], [-6, "#132760", "#3e5898"],
+    [-4, "#1f3a7a", "#8c6c9e"], [-0.8, "#34558f", "#f0925c"], [2, "#4b78b4", "#f4b46a"], [6, "#5a91cb", "#f1d3a0"],
+    [12, "#4d8ed4", "#bcd9f1"], [30, "#3b84da", "#a8d0f1"], [90, "#2f78d6", "#9fcaf0"]];
+  function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function css(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (a == null ? 1 : a) + ")"; }
+  function lum(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
+  function isFog(code) { return code === 45 || code === 48; }
+  function precipKind(code) {
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return "rain";
+    return null;
+  }
+  function skyColors(alt, morning, cloud, code) {
+    var i = 0;
+    while (i < KEYS.length - 2 && alt >= KEYS[i + 1][0]) i++;
+    var k0 = KEYS[i], k1 = KEYS[i + 1], t = Math.max(0, Math.min(1, (alt - k0[0]) / (k1[0] - k0[0])));
+    var top = mix(rgb(k0[1]), rgb(k1[1]), t), hor = mix(rgb(k0[2]), rgb(k1[2]), t);
+    if (morning && alt > -7 && alt < 8) hor = mix(hor, [236, 150, 160], 0.22);
+    var g = cloud * 0.8, gt = lum(top) * 235, gh = lum(hor) * 242;
+    top = mix(top, [gt, gt, gt + 4], g);
+    hor = mix(hor, [gh, gh, gh + 2], g);
+    if (isFog(code)) { hor = mix(hor, [200, 202, 206], alt > 0 ? 0.6 : 0.25); top = mix(top, hor, 0.5); }
+    var storm = code >= 95 ? 0.45 : (precipKind(code) ? 0.2 : 0);
+    if (storm) { top = mix(top, [20, 22, 28], storm); hor = mix(hor, [40, 42, 48], storm * 0.8); }
+    return { top: top, hor: hor };
+  }
+  function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+
+  /* drawing: the still sky goes to an offscreen canvas once a minute; rain or snow animate on top */
+  var bg = document.createElement("canvas"), bx = bg.getContext("2d");
+  var W = 0, H = 0, now = new Date(), snap = null, parts = [], partsKind = null, raf = 0, last = 0;
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    [cv, bg].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function paintSky() {
+    now = new Date();
+    var loc = state.loc, p = sunPos(now, loc.lat, loc.lon), noon = sunTimes(noonOf(now), loc.lat, loc.lon).noon;
+    var wx = wxAt(now), cloud = wx ? wx.c : 0, code = wx ? wx.code : 0;
+    var col = skyColors(p.alt, now < noon, cloud, code);
+    snap = { alt: p.alt, az: p.az, cloud: cloud, code: code, wx: wx, col: col };
+
+    var g = bx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, css(col.top));
+    g.addColorStop(0.72, css(col.hor));
+    g.addColorStop(1, css(mix(col.hor, col.top, 0.35)));
+    bx.fillStyle = g;
+    bx.fillRect(0, 0, W, H);
+
+    var day = Math.floor((now.valueOf() - now.getTimezoneOffset() * 60000) / dayMs);
+    var rStar = rng(day * 7919 + 17), rCloud = rng(day * 104729 + 3);
+    var starA = Math.max(0, Math.min(1, (-p.alt - 8) / 8)) * (1 - cloud);
+    if (starA > 0.02) {
+      bx.fillStyle = "#ffffff";
+      for (var s = 0; s < 140; s++) {
+        var stx = rStar() * W, sty = rStar() * H * 0.7, sz = rStar() * 1.3 + 0.3;
+        bx.globalAlpha = starA * (0.35 + rStar() * 0.65);
+        bx.beginPath(); bx.arc(stx, sty, sz, 0, 6.283); bx.fill();
+      }
+      bx.globalAlpha = 1;
+    }
+
+    var hz = H * 0.72;
+    var sx = W * (0.08 + 0.84 * Math.max(0, Math.min(1, (p.az - 60) / 240)));
+    var sy = hz - Math.max(-0.05, p.alt / 70) * hz * 0.92;
+    var vis = Math.max(0, Math.min(1, (p.alt + 4) / 6)) * (1 - Math.min(1, cloud * 1.05) * 0.85);
+    if (vis > 0.01) {
+      var low = Math.max(0, Math.min(1, 1 - p.alt / 15));
+      var warm = mix([255, 244, 214], [255, 170, 90], low);
+      var R = Math.min(W, H) * (0.35 + 0.25 * low);
+      var sg = bx.createRadialGradient(sx, sy, 0, sx, sy, R);
+      sg.addColorStop(0, css(warm, 0.9 * vis));
+      sg.addColorStop(0.08, css(warm, 0.55 * vis));
+      sg.addColorStop(1, css(warm, 0));
+      bx.fillStyle = sg;
+      bx.fillRect(0, 0, W, H);
+      if (p.alt > -0.8 && cloud < 0.8) {
+        bx.fillStyle = css(mix(warm, [255, 255, 255], 0.6), vis);
+        bx.beginPath(); bx.arc(sx, sy, 9 + 6 * low, 0, 6.283); bx.fill();
+      }
+    }
+
+    var n = Math.round(cloud * 16), drift = (now.getHours() * 60 + now.getMinutes()) / 1440;
+    var cc = p.alt > 6 ? [255, 255, 255] : (p.alt > -6 ? mix([255, 190, 160], [190, 170, 200], Math.max(0, -p.alt) / 6) : [70, 78, 96]);
+    if (cloud > 0.75) cc = mix(cc, [150, 155, 165], Math.min(1, (cloud - 0.75) * 2.4) * (p.alt > 0 ? 1 : 0.3));
+    var ca = p.alt > -6 ? 0.55 : 0.35;
+    for (var k = 0; k < 16; k++) {
+      var x0 = rCloud(), y0 = rCloud(), sc = 0.6 + rCloud() * 0.9, sp = 0.6 + rCloud() * 0.8, puffs = [];
+      for (var q = 0; q < 6; q++) puffs.push([rCloud() - 0.5, rCloud() - 0.5, 0.5 + rCloud() * 0.6]);
+      if (k >= n) continue;
+      var cxp = (((x0 + drift * sp) % 1.3) - 0.15) * W, cyp = (0.06 + y0 * 0.5) * H, base = Math.min(W, H) * 0.16 * sc;
+      puffs.forEach(function (pf) {
+        var px = cxp + pf[0] * base * 2.2, py = cyp + pf[1] * base * 0.7, pr = base * pf[2];
+        var cg = bx.createRadialGradient(px, py, 0, px, py, pr);
+        cg.addColorStop(0, css(cc, ca));
+        cg.addColorStop(1, css(cc, 0));
+        bx.fillStyle = cg;
+        bx.beginPath(); bx.arc(px, py, pr, 0, 6.283); bx.fill();
+      });
+    }
+    if (isFog(code)) { bx.fillStyle = "rgba(220,222,226,0.25)"; bx.fillRect(0, 0, W, H); }
+
+    var behindText = mix(mix(col.top, col.hor, 0.4), cc, p.alt > -4 ? cloud * 0.5 : 0);
+    var light = lum(behindText) > 0.5, root = document.documentElement;
+    root.classList.add("sky-on");
+    root.style.setProperty("--onsky", light ? "#0d1a22" : "#f3f7fa");
+    root.style.setProperty("--onsky-shadow", light ? "0 0 6px rgba(255,255,255,0.75), 0 0 2px rgba(255,255,255,0.6)" : "0 1px 3px rgba(0,0,0,0.6), 0 0 8px rgba(0,0,0,0.35)");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", "rgb(" + col.top.map(Math.round).join(",") + ")");
+  }
+  function step(dt) {
+    var kind = precipKind(snap.code);
+    if (kind !== partsKind) {
+      partsKind = kind;
+      parts = [];
+      var count = kind === "snow" ? 90 : 70;
+      for (var i = 0; i < count; i++) {
+        parts.push({ x: Math.random() * W, y: Math.random() * H,
+          v: kind === "snow" ? 25 + Math.random() * 35 : 420 + Math.random() * 260, s: 1 + Math.random() * 2.2 });
+      }
+    }
+    parts.forEach(function (p) {
+      p.y += p.v * dt;
+      p.x += (partsKind === "snow" ? Math.sin((p.y + p.v) / 40) * 12 : -60) * dt;
+      if (p.y > H) { p.y = -10; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 10;
+    });
+  }
+  function frame() {
+    cx.clearRect(0, 0, W, H);
+    cx.drawImage(bg, 0, 0, W, H);
+    if (partsKind === "snow") {
+      cx.fillStyle = "rgba(255,255,255,0.8)";
+      parts.forEach(function (p) { cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.283); cx.fill(); });
+    } else if (partsKind === "rain") {
+      cx.strokeStyle = "rgba(210,225,255,0.35)";
+      cx.lineWidth = 1;
+      cx.beginPath();
+      parts.forEach(function (p) { cx.moveTo(p.x, p.y); cx.lineTo(p.x - 3, p.y + 14); });
+      cx.stroke();
+    }
+  }
+  function loop(ts) {
+    raf = 0;
+    if (document.hidden || !snap || !precipKind(snap.code)) return;
+    if (ts - last >= 33) { step(Math.min(0.05, (ts - last) / 1000)); frame(); last = ts; }
+    raf = requestAnimationFrame(loop);
+  }
+  function kick() {
+    if (!snap || !precipKind(snap.code)) { partsKind = null; parts = []; frame(); return; }
+    if (reduce) { step(0); frame(); return; }
+    if (!raf) { last = performance.now(); step(0); frame(); raf = requestAnimationFrame(loop); }
+  }
+
+  /* the light line under the title and the Light today tables */
+  function fmt(d) { return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  function renderStatus() {
+    var el = document.getElementById("lightnow");
+    if (!el || !snap) return;
+    var loc = state.loc, t0 = sunTimes(noonOf(now), loc.lat, loc.lon), t1 = sunTimes(noonOf(now, 1), loc.lat, loc.lon);
+    var marks = [];
+    [t0, t1].forEach(function (t) { marks.push(t.dark.rise, t.blue.rise, t.gold.rise, t.high.rise, t.high.set, t.gold.set, t.blue.set, t.dark.set); });
+    var next = marks.filter(function (d) { return d > now; }).sort(function (a, b) { return a - b; })[0];
+    var bits = [phase(snap.alt) + (next ? " until " + fmt(next) : "")];
+    var sr = [t0.sun.rise, t0.sun.set, t1.sun.rise].filter(function (d) { return d > now && d - now < 3 * 3600e3; })[0];
+    if (sr) bits.push((sr.getHours() < 12 ? "sunrise " : "sunset ") + fmt(sr));
+    if (snap.wx) bits.push(Math.round(snap.cloud * 100) + "% clouds");
+    el.innerHTML = '<span class="dot" style="background:' + css(snap.col.hor) + '"></span><span>' + bits.join(" · ") + "</span>";
+  }
+  function span(a, b) { return fmt(a) + "–" + fmt(b); }
+  function clouds(d) { var w = wxAt(d); return w ? Math.round(w.c * 100) + "%" : "–"; }
+  function mid(a, b) { return new Date((a.valueOf() + b.valueOf()) / 2); }
+  function renderLight() {
+    var cards = document.querySelectorAll(".light-card");
+    if (!cards.length) return;
+    var loc = state.loc, html = "";
+    [["Today", 0], ["Tomorrow", 1]].forEach(function (d) {
+      var t = sunTimes(noonOf(now, d[1]), loc.lat, loc.lon);
+      var rows = [
+        ["Twilight begins", fmt(t.dark.rise), t.dark.rise],
+        ["Blue hour", span(t.blue.rise, t.gold.rise), mid(t.blue.rise, t.gold.rise)],
+        ["Golden hour", span(t.gold.rise, t.high.rise), mid(t.gold.rise, t.high.rise)],
+        ["Sunrise", fmt(t.sun.rise), t.sun.rise],
+        ["Golden hour", span(t.high.set, t.gold.set), mid(t.high.set, t.gold.set)],
+        ["Sunset", fmt(t.sun.set), t.sun.set],
+        ["Blue hour", span(t.gold.set, t.blue.set), mid(t.gold.set, t.blue.set)],
+        ["Dark", fmt(t.dark.set), t.dark.set]
+      ];
+      html += '<div class="lt-day">' + d[0] + '</div><div class="tablewrap"><table><thead><tr><th>Light</th><th>Time</th><th>Clouds</th></tr></thead><tbody>';
+      rows.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + clouds(r[2]) + "</td></tr>"; });
+      html += "</tbody></table></div>";
+    });
+    var w = state.wx, day = { month: "short", day: "numeric" };
+    html += '<p class="lt-note">' + (w && w.t && w.t.length
+      ? "Clouds come from the forecast saved " + new Date(w.at).toLocaleDateString([], day) + " for where you last had service. It runs through " + new Date(w.t[w.t.length - 1] * 1000).toLocaleDateString([], day) + "."
+      : "No forecast saved yet. Open the app with service and it saves 16 days of cloud cover.") +
+      " Sun times are worked out on the phone, so they work anywhere, any day.</p>";
+    cards.forEach(function (c) { c.innerHTML = html; });
+  }
+
+  function render() {
+    if (W !== window.innerWidth || H !== window.innerHeight) resize();
+    paintSky();
+    renderStatus();
+    renderLight();
+    kick();
+  }
+  var ln = document.getElementById("lightnow");
+  if (ln) ln.addEventListener("click", function () {
+    if (location.hash !== "#more") location.hash = "more";
+    Array.prototype.forEach.call(document.querySelectorAll("#p-more .jump .chip"), function (b) { if (b.textContent === "Light") b.click(); });
+  });
+  window.addEventListener("resize", render);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
+  window.addEventListener("online", refresh);
+  setInterval(render, 60000);
+  setInterval(refresh, 3600e3);
+  resize();
+  render();
+  refresh();
 })();
 </script>
 

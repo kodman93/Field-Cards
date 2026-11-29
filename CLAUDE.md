@@ -4,7 +4,7 @@ Kody's Sony A7 II quick-glance settings cards, installed on his Pixel as an app 
 Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwfhJzQJ6 (keep both in sync).
 
 ## How to update
-- All content lives in `index.html` (data arrays near the top of the script: SETUPS, NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, TREE_SETUPS, HUNT_SETUPS, PARK_SETUPS, FISH_SETUPS, DUNE_SETUPS, YARD_SETUPS, WINTER_SETUPS, SKY_SETUPS, FAMILY_SETUPS, TIPS (rendered with tips(title, key)), ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, LENS_ROWS, SHOTS (shot lists, rendered with shots(title, key) after each setup group), DOF...). Lenses: 50 mm f/1.8 (main) and the 28–70 kit zoom (rarely used).
+- All content lives in `index.html` (data arrays near the top of the script: SETUPS, NIGHT_SETUPS, INDOOR_SETUPS, OUTDOOR_SETUPS, ROAD_SETUPS, HIKE_SETUPS, TREE_SETUPS, HUNT_SETUPS, PARK_SETUPS, FISH_SETUPS, DUNE_SETUPS, YARD_SETUPS, WINTER_SETUPS, FALL_SETUPS, CAMP_SETUPS, LAKE_SETUPS, TOWN_SETUPS, SKY_SETUPS, FAMILY_SETUPS, TIPS (rendered with tips(title, key)), ISO_ROWS, AP_ROWS, SS_ROWS, MORE_ROWS, SLOTS, PRINTS, CPL_ROWS, LENS_ROWS, SHOTS (shot lists, rendered with shots(title, key) after each setup group), DOF...). Lenses: 50 mm f/1.8 (main) and the 28–70 kit zoom (rarely used).
 - `slot: "1"` on a setup card shows a "Saved on dial 1" pill; only mark slots Kody has actually saved (slot 1 = Holiday table, slot 2 = Kids and dogs on the move, as of Nov 2026).
 - Setup cards: `ma: true` = Manual + Auto ISO, `m: true` = full Manual, neither = Aperture priority.
 - Add to what exists; don't rewrite cards he likes.
@@ -13,3 +13,9 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 - Fonts are bundled in `fonts/` (no Google Fonts in the app) so nothing external is needed offline. The footer shows "Saved on this phone" when the offline copy exists.
 - Each tab is split into views at its `.sec` headings (chips built in JS; SHORT maps long headings to chip labels). Setup tips show one line and notes with lists fold; a chevron shows they open on tap (he likes this compact look). Search box filters every card. Keep new content inside a `sec(...)` section.
 - Run `node --check` on the extracted script before pushing.
+
+## Live sky background
+- Second `<script>` block (after the main one) draws a canvas sky behind the page. Sun position and all light times (twilight, blue hour, golden hour, sunrise/sunset, dark) are computed on the phone from the clock and location, so they work offline forever.
+- Clouds and weather come from Open-Meteo (free, no key; credit is in the footer): 16 days of hourly `cloud_cover` and `weather_code`, saved in localStorage `fc-wx` and refreshed when older than 3 hours and online. Location is saved in `fc-loc` (rounded to 0.01°); falls back to Rexburg.
+- Header status line (`#lightnow`) shows the current light and when it ends; tapping it opens More → Light (`.light-card`, today and tomorrow with cloud %).
+- In the Claude artifact the CSP blocks geolocation and the weather fetch, so it shows a clear sky at the default location. That's expected.
