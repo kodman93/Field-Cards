@@ -19,3 +19,6 @@ Also published as a Claude artifact: https://claude.ai/artifact/SXy7uHM9ain5krwf
 - Clouds and weather come from Open-Meteo (free, no key; credit is in the footer): 16 days of hourly `cloud_cover` and `weather_code`, saved in localStorage `fc-wx` and refreshed when older than 3 hours and online. Location is saved in `fc-loc` (rounded to 0.01°); falls back to Rexburg.
 - Header status line (`#lightnow`) shows the current light and when it ends; tapping it opens More → Light (`.light-card`, today and tomorrow with cloud %).
 - In the Claude artifact the CSP blocks geolocation and the weather fetch, so it shows a clear sky at the default location. That's expected.
+
+## App icon
+- `icon-source.svg` is the master (golden-hour mountains seen through a lens iris, picked by Kody Nov 2026). `icon-192.png` and `icon-512.png` are rendered from it, scaled to 0.88 so it stays inside the maskable safe zone.
