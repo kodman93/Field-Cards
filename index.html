@@ -643,7 +643,8 @@ footer a { color: inherit; }
     parade: ["Saving the curb spot", "Flags and face paint", "The first float", "Bands and horses", "Candy flying", "Kids running for candy", "Grandparents watching", "The crowd from behind", "Sticky hands after"],
     gather: ["Hugs at the door", "Food on the counter", "Around the table", "Grandparents with each grandkid", "Cousins together", "The generations photo", "Kids playing outside", "The big group photo", "Hands holding the baby", "Waves goodbye in the driveway"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
-    session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"]
+    session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"],
+    drill: ["One subject from five distances and heights", "The horizon on the top third, then the bottom third", "A fence, road or trail leading to someone", "Someone framed in a doorway or window", "A portrait through grass, leaves or lights", "A landscape with near, middle and far", "One small subject in a big empty space", "Hands or a detail filling the frame", "Good light first, then someone walking into it", "A reflection in a puddle, window or lake", "Your best shot again, the other way: vertical or horizontal", "Break a rule on purpose"]
   };
   function shots(title, key) {
     return '<div class="note"><b>' + title + ' shot list:</b><ul><li>' + SHOTS[key].join('</li><li>') + '</li></ul></div>';
@@ -885,6 +886,29 @@ footer a { color: inherit; }
       t: "Get down to their eye level. Give them something to do or hold instead of a pose." }
   ];
 
+  var DRILL_SETUPS = [
+    { n: "Zoom with your feet", ap: "f/2.8", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Shoot one subject from far, half as far, as close as 1.5 ft, from your knees and from up high. Change nothing but where you stand. In Lightroom, pick the best one and notice why it works." },
+    { n: "Rule of thirds", ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Turn on the grid, then move Flex Spot onto a third line and put the eye or the horizon there instead of the center. Sky more interesting? Horizon low. Ground more interesting? Horizon high." },
+    { n: "Leading lines", ap: "f/8", iso: "100–800", ss: "1/125+", af: "AF-S · Single",
+      t: "Fences, roads, trails, rivers, wheel lines. Get low so the line starts in a bottom corner and runs toward the person or the mountains. Lines that run out of the frame pull the eye away." },
+    { n: "Frame within a frame", ap: "f/2.8–4", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Doorways, windows, branches, the tent opening. Focus on the person, not the frame, so the frame goes soft and points at them." },
+    { n: "Shoot through something", ap: "f/1.8–2", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Hold the lens a few inches from grass, leaves, a fence or Christmas lights and focus past them on the subject. At f/1.8 the near stuff melts into a soft wash of color. If focus grabs the leaves, put a small Flex Spot on the face." },
+    { n: "Near, middle and far", ap: "f/11", iso: "100–400", ss: "1/125+", af: "AF-S · Single",
+      t: "Something up front (a rock, flowers, a fence post), something in the middle, mountains behind. At f/11, focus about 25 ft out and everything from 13 ft to the mountains is sharp. Keep the front thing past 13 ft, or let it blur on purpose." },
+    { n: "Negative space", ap: "f/5.6–8", iso: "100–800", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Make the subject small: one kid on a snowy hill, a lone tree against the sky, someone at the edge of the lake. Put them on a third and leave the rest empty. Exposure comp +1 for snow or bright sky." },
+    { n: "Fill the frame", ap: "f/4", iso: "100–3200", ss: "1/250+", af: "AF-S · Flex Spot",
+      t: "Get as close as the 50 goes, about 1.5 ft, until the subject fills the frame: hands on a mug, boots, bark, frost, an eye. Use f/4 or more this close, because at f/1.8 almost nothing is sharp." },
+    { n: "Set the frame, then wait", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1 indoors, dial 2 outside. Find good light and a clean background first: a window, a doorway, a sunny patch. Frame it and wait for someone to walk in. You're watching the scene, not pointing the camera at people." },
+    { n: "Reflections and symmetry", ap: "f/8", iso: "100–800", ss: "1/125+", af: "AF-S · Single",
+      t: "Calm water, puddles, windows. The one time dead center works: put the waterline across the middle. Turn the polarizer until the reflection is brightest, or take it off." }
+  ];
+
   var TIPS = {
     hunt: ["Keep the camera on a chest strap clip so it's out in seconds. The rifle always comes first.", "Shoot the hunt, not just the harvest: the dark start, the glassing, the miles.", "Dawn and dusk are dim. Use Manual with Auto ISO and let ISO climb before the shutter drops below 1/250 for people.", "Keep harvest photos respectful: clean the blood, tuck the tongue, no straddling, no gut pile in the frame.", "Keep landmarks that give away a spot out of photos you share."],
     park: ["The 50 is not a wildlife lens. Stay 25 yards from bison and elk and 100 yards from bears and wolves.", "Get to sunrise spots 30 minutes early. The best color often comes before the sun clears the horizon.", "Geyser steam shows best on cold mornings with the sun behind or beside it.", "Stay on the boardwalks in thermal areas."],
@@ -903,7 +927,8 @@ footer a { color: inherit; }
     parade: ["Get there early for a curb spot on the sunny side.", "Shoot the crowd too. Faces watching are half the story.", "Candy throws happen fast. Use dial 2.", "Stay back from the floats and horses."],
     gather: ["Turn the dial to 1 when you walk in and leave it there indoors.", "Get the generations photo early, before anyone leaves.", "Put the camera down for stretches. People relax when it isn't always up, and the next shots get better.", "Hand the camera to a cousin for one with you in it."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
-    family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."]
+    family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."],
+    drill: ["Pick one drill per outing and stick with it. Repeating it is what makes it automatic.", "20-frame challenge: stop at 20 shots and make each one count.", "Turn on the grid: gear menu, Grid Line, Rule of 3rds Grid.", "Before you press the shutter, sweep the edges for poles, bright spots and cut-off hands or feet.", "Messy background? Take one step left or right, or get lower, before you shoot.", "Shoot your keepers both ways. Verticals suit cards and 8.5×11 prints.", "In Lightroom, crop (R) and press O to cycle the thirds overlays. For your best three, ask what you'd change if you reshot."]
   };
   function tips(title, key) {
     return '<div class="note"><b>' + title + ':</b><ul><li>' + TIPS[key].join('</li><li>') + '</li></ul></div>';
@@ -991,6 +1016,10 @@ footer a { color: inherit; }
     h += sec("Everyday", "g-day");
     SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Everyday", "everyday");
+    h += sec("50 mm composition drills", "g-drill");
+    h += tips("Practice", "drill");
+    DRILL_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Composition drills", "drill");
     h += sec("Dark and night", "g-night");
     h += '<p class="lede">On Dial M cards you set ISO and shutter yourself.</p>';
     NIGHT_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -1261,7 +1290,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "50 mm composition drills": "Drills", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
