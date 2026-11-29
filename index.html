@@ -441,6 +441,7 @@ footer a { color: inherit; }
   <footer>Starting points for 24 MP full frame. Adjust to your light and your lens. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.<div id="offline-status" style="margin-top:6px"></div></footer>
 </div>
 
+<script src="challenges.js"></script>
 <script>
 (function () {
   var TABS = [
@@ -1049,10 +1050,11 @@ footer a { color: inherit; }
     bokeh: [{ ap: "f/1.8", iso: "100–1600", ss: "1/250+", af: "AF-S · Flex Spot" }, { ap: "f/1.8", iso: "100–6400", ss: "1/125+", af: "AF-S · Flex Spot" }],
     low: [{ ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125", af: "AF-S · Single" }, { ma: true, ap: "f/1.8–2.8", iso: "100–12800", ss: "1/125", af: "AF-S · Single" }],
     sil: [{ ap: "f/8", iso: "100–400", ss: "1/500+", af: "AF-S · Single", x: ["Exposure comp –1 to –2"] }, { ap: "f/4", iso: "100–1600", ss: "1/250+", af: "AF-S · Single", x: ["Exposure comp –1 to –2"] }],
-    pet: [{ ma: true, ap: "f/2.8", iso: "100–1600", ss: "1/500", af: "AF-C · Flex Spot" }, { ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Flex Spot" }]
+    pet: [{ ma: true, ap: "f/2.8", iso: "100–1600", ss: "1/500", af: "AF-C · Flex Spot" }, { ma: true, ap: "f/2.8", iso: "100–6400", ss: "1/500", af: "AF-C · Flex Spot" }],
+    tripod: [{ m: true, ap: "f/8", iso: "100–800", ss: "2–30 s", af: "Manual focus · 2 s timer", x: ["Tripod, Steady Shot off"] }, { m: true, ap: "f/8", iso: "100–800", ss: "2–30 s", af: "Manual focus · 2 s timer", x: ["Tripod, Steady Shot off"] }]
   };
 
-  var CH_GROUPS = [["quick", "Quick games, one outing"], ["kids", "With the kids"], ["season", "Seasons and outings"], ["long", "Long games and prints"]];
+  var CH_GROUPS = [["w-h", "At home"], ["w-y", "In the yard"], ["w-hy", "At home or in the yard"], ["w-a", "Anywhere"], ["w-o", "Out and about"], ["quick", "Quick games, one outing"], ["kids", "With the kids"], ["season", "Seasons and outings"], ["long", "Long games and prints"]];
 
   var GAMES = [
     { g: "quick", v: "10 min", n: "Don't move", p: "general", k: "still", t: ["still"],
@@ -1208,7 +1210,7 @@ footer a { color: inherit; }
     { g: "quick", v: "Tourist", n: "Hometown tourist", p: "general", at: ["town"],
       r: ["Shoot your town like a visitor seeing it for the first time.", "Find what's special, odd or beautiful.", "At least 12 frames."],
       s: ["The welcome sign", "Main street", "A landmark", "Where locals eat", "The view people come for", "Something only locals know"] },
-    { g: "quick", v: "5 min", n: "Five-minute circle", p: "general", t: ["move"],
+    { g: "quick", v: "5 min", n: "Five-minute circle", p: "general", at: ["town", "out"], t: ["move"],
       r: ["Walk five minutes in any direction, then stop.", "Make 10 different photos without going past that point.", "No repeats."],
       s: ["Something at the turnaround", "Something you've never noticed", "The view back toward home", "A detail on the ground", "Someone you pass"] },
     { g: "quick", v: "Card", n: "Postcard", p: "general",
@@ -1333,6 +1335,22 @@ footer a { color: inherit; }
       s: ["The best people photo", "The best place photo", "The one you love for no reason"] }
   ];
 
+  /* Unique challenges from challenges.js join the same list. */
+  (function () {
+    var PCODE = { g: "general", p: "people", a: "action", d: "detail", s: "scene", b: "blur", k: "bokeh", l: "low", i: "sil", t: "tripod", e: "pet" };
+    var WCODE = { h: ["home"], y: ["yard"], hy: ["home", "yard"], o: ["town", "out"], a: null };
+    var TCODE = { C: "color", F: "faces", R: "far", M: "move" };
+    (window.FC_MORE || []).forEach(function (e, i) {
+      var mo = null;
+      if (e[3]) {
+        var ab = e[3].split("-").map(Number); mo = [];
+        for (var m = ab[0]; mo.length < 12; m = m % 12 + 1) { mo.push(m); if (m === ab[1]) break; }
+      }
+      GAMES.push({ g: "w-" + e[2], v: "#" + (i + 1), n: e[0], p: PCODE[e[1]] || "general", at: WCODE[e[2]], inOnly: e[2] === "h", mo: mo, c: true,
+        t: e[4] ? e[4].split("").map(function (c) { return TCODE[c]; }) : null, r: e[5].split("|"), s: e[6].split("|") });
+    });
+  })();
+
   /* Twist fields: n name, r rule. Optional: set settings changes, noc clashes with games that set their own frame count,
      k same idea as a game, no game tags it clashes with, at allowed place groups, inOnly indoor places only. */
   var TWISTS = [
@@ -1432,25 +1450,47 @@ footer a { color: inherit; }
     }
     return out;
   }
-  function gameCard(g) {
-    var indoorOnly = g.at && g.at.length === 1 && g.at[0] === "home";
-    var st = resolveSet(g, null, indoorOnly);
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function whenText(mo) { return mo.length === 1 ? MON[mo[0] - 1] : MON[mo[0] - 1] + "–" + MON[mo[mo.length - 1] - 1]; }
+  function whereText(g) {
+    if (!g.at) return "Anywhere, home included";
+    var p = [];
+    if (g.at.indexOf("home") >= 0) p.push("home");
+    if (g.at.indexOf("yard") >= 0) p.push("yard");
+    if (g.at.indexOf("town") >= 0 || g.at.indexOf("out") >= 0) p.push("out");
+    if (p.length === 1) return { home: "At home", yard: "In the yard", out: "Away from home" }[p[0]];
+    return cap(p.slice(0, -1).join(", ") + " or " + p[p.length - 1]);
+  }
+  function cardSet(g, t, p) {
+    if (p) return resolveSet(g, t, !!p.in);
+    var indoorOnly = g.inOnly || (g.at && g.at.length === 1 && g.at[0] === "home");
+    var st = resolveSet(g, t, indoorOnly);
     var inv = PROFILES[g.p][1], outv = PROFILES[g.p][0];
-    if (!indoorOnly && (!g.at || g.at.indexOf("home") >= 0 || g.at.indexOf("town") >= 0) && (inv.ap !== outv.ap || inv.iso !== outv.iso || inv.ss !== outv.ss)) {
+    var changed = t && t.set && (t.set.ap || t.set.iso || t.set.ss);
+    if (!indoorOnly && !changed && (!g.at || g.at.indexOf("home") >= 0 || g.at.indexOf("town") >= 0) && (inv.ap !== outv.ap || inv.iso !== outv.iso || inv.ss !== outv.ss)) {
       st.x = st.x.concat(["Indoors: " + inv.ap + ", Auto ISO " + inv.iso + ", " + inv.ss + (inv.slot ? " (dial " + inv.slot + ")" : "")]);
     }
+    return st;
+  }
+  function rulesFor(g, t, p) {
+    var r = g.r.slice();
+    r.push('<b>Where:</b> ' + (p ? cap(p.n) : whereText(g)) + '.');
+    if (g.mo) r.push('<b>When:</b> ' + whenText(g.mo) + '.');
+    if (t) r.push('<b>Twist:</b> ' + t.r);
+    return r;
+  }
+  function gameCard(g) {
     var tw = twistIdeas(g);
     return '<div class="card setup game" tabindex="0" aria-expanded="false"><div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + g.r[0] + '</span></div></div>' +
-      '<div class="gmore">' + listHTML("Rules", g.r, "ol") + listHTML(g.s.length > 12 ? "Prompts" : "Example shot list", g.s, "ul") +
-      '<div class="gsec gset"><small>Settings</small>' + setHTML(st) + '</div>' +
+      '<div class="gmore">' + listHTML("Rules", rulesFor(g, null, null), "ol") + listHTML(g.s.length > 12 ? "Prompts" : "Example shot list", g.s, "ul") +
+      '<div class="gsec gset"><small>Settings</small>' + setHTML(cardSet(g, null, null)) + '</div>' +
       (tw.length ? listHTML("Twists to try", tw.map(function (t) { return '<b>' + t.n + '.</b> ' + t.r; }), "ul") : '') + '</div></div>';
   }
-  function dealtHTML(g, t, p) {
-    var st = resolveSet(g, t, !!p.in);
-    var rules = g.r.concat(['<b>Twist:</b> ' + t.r, '<b>Where:</b> ' + cap(p.n) + '.']);
-    return '<div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + t.n + ' · ' + cap(p.n) + '</span></div></div>' +
-      listHTML("Rules", rules, "ol") + listHTML("Example shot list", g.s, "ul") +
-      '<div class="gsec gset"><small>Settings</small>' + setHTML(st) + '</div>';
+  function dealtHTML(g, t, p, remix) {
+    var sub = remix ? 'Remix · ' + t.n + ' · ' + cap(p.n) : whereText(g) + (t ? ' · Twist: ' + t.n : '');
+    return '<div class="row"><div class="val">' + g.v + '</div><div class="what"><b>' + g.n + '</b><span>' + sub + '</span></div></div>' +
+      listHTML("Rules", rulesFor(g, t, p), "ol") + listHTML(g.s.length > 12 ? "Prompts" : "Example shot list", g.s, "ul") +
+      '<div class="gsec gset"><small>Settings</small>' + setHTML(cardSet(g, t, p)) + '</div>';
   }
 
   var TIPS = {
@@ -1732,12 +1772,14 @@ footer a { color: inherit; }
     h += '<p class="lede">Ten minutes after each outing, in Lightroom Classic.</p>';
     REVIEW_ROWS.forEach(function (r) { h += row(r[0], r[1], r[2]); });
     h += sec("Challenges", "d-challenge");
-    h += '<p class="lede">Deal a challenge, play it, then tap Done for the next one. It mixes a game, a twist and a place, so there are tens of thousands. Every game below opens to its rules, a shot list and settings.</p>';
-    h += '<div class="card dealer" id="dealer"><div class="dealhead"><span class="lbl">Where are you?</span></div>' +
-      '<div class="wherebar">' + WHERE.map(function (w) { return '<button type="button" class="chip" data-where="' + w[0] + '">' + w[1] + '</button>'; }).join('') + '</div>' +
+    h += '<p class="lede">Tap Pick one for me for a challenge you can do without leaving home or the yard. Play it, then tap Done for the next one. New challenges come first and never repeat.</p>';
+    h += '<div class="card dealer" id="dealer">' +
+      '<div class="dbtns"><button type="button" class="pick" id="dealhome">Pick one for me</button><button type="button" class="ghost" id="dealany">Anywhere instead</button></div>' +
       '<div id="dealt" aria-live="polite"></div>' +
-      '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealskip">Skip</button></div>' +
+      '<div class="dbtns"><button type="button" class="pick" id="dealdone">Done, next</button><button type="button" class="ghost" id="dealtwist">Add a twist</button></div>' +
       '<div class="dmeta" id="dealmeta"></div></div>';
+    h += sec("Challenge library", "d-library");
+    h += '<p class="lede">Every challenge, by where you can do it. Tap one to open its rules, a shot list and settings.</p>';
     CH_GROUPS.forEach(function (grp) {
       h += '<p class="lede"><b>' + grp[1] + '</b></p>';
       GAMES.forEach(function (g) { if (g.g === grp[0]) h += gameCard(g); });
@@ -1878,7 +1920,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Challenge library": "Library", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -1943,69 +1985,87 @@ footer a { color: inherit; }
     c.click();
   });
 
-  /* ---------- challenge dealer: game + twist + place, no repeats once done ---------- */
+  /* ---------- challenge dealer: unique challenges first, home-or-yard picks, twists only on request ---------- */
   (function () {
     var box = document.getElementById("dealer");
     if (!box) return;
-    var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta");
-    var where = store("fc-where") || "any", cur = store("fc-deal"), done = {};
+    var dealt = document.getElementById("dealt"), meta = document.getElementById("dealmeta"), twistBtn = document.getElementById("dealtwist");
+    var mode = store("fc-mode") === "any" ? "any" : "home", done = {}, cur = null;
     try { (JSON.parse(store("fc-done") || "[]") || []).forEach(function (k) { done[k] = 1; }); } catch (e) {}
-    function keyOf(c) { return c[0].id + "|" + c[1].id + "|" + c[2].id; }
-    function pool(skipDone) {
-      var m = new Date().getMonth() + 1, out = [];
+    function month() { return new Date().getMonth() + 1; }
+    function homeOK(g) { return !g.at || g.at.indexOf("home") >= 0 || g.at.indexOf("yard") >= 0; }
+    function inMode(g) { return (!g.mo || g.mo.indexOf(month()) >= 0) && (mode === "any" || homeOK(g)); }
+    function fresh() { return PLAY.filter(function (g) { return inMode(g) && !done[g.id]; }); }
+    function keyOf(c) { return c.g.id + "|" + (c.t ? c.t.id : "") + "|" + (c.p ? c.p.id : ""); }
+    function remixes() {
+      var m = month(), out = [];
       PLAY.forEach(function (g) {
+        if (!inMode(g)) return;
         PLACES.forEach(function (p) {
-          if (where !== "any" && p.w !== where) return;
+          if (mode !== "any" && p.w !== "home" && p.w !== "yard") return;
           if (!placeOK(g, p, m)) return;
           TWISTS.forEach(function (t) {
-            if (!fits(g, t, p)) return;
-            var c = [g, t, p];
-            if (!skipDone || !done[keyOf(c)]) out.push(c);
+            var c = { g: g, t: t, p: p, remix: true };
+            if (t.id !== "straight-up" && fits(g, t, p) && !done[keyOf(c)]) out.push(c);
           });
         });
       });
       return out;
     }
-    function byKey(k) {
-      var parts = (k || "").split("|"), c = [null, null, null];
-      [PLAY, TWISTS, PLACES].forEach(function (list, i) { list.forEach(function (o) { if (o.id === parts[i]) c[i] = o; }); });
-      return c[0] && c[1] && c[2] ? c : null;
+    function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+    function fromKey(k) {
+      var s = (k || "").split("|"), g = find(PLAY, s[0]);
+      if (!g) return null;
+      var c = { g: g, t: s[1] ? find(TWISTS, s[1]) : null, p: s[2] ? find(PLACES, s[2]) : null };
+      c.remix = !!(c.t && c.p);
+      return c;
     }
-    function label() { return WHERE.filter(function (w) { return w[0] === where; })[0][1].toLowerCase(); }
     function count() {
-      var n = pool(false).length, d = Object.keys(done).length;
-      meta.textContent = n.toLocaleString("en-US") + " challenges " + (where === "any" ? "anywhere" : "for " + label()) + " this month · " + d + " done";
+      var f = fresh().length, d = Object.keys(done).length;
+      meta.textContent = (f ? f + " new challenges left " : "Every new challenge here is done, so remixes keep coming ") +
+        (mode === "any" ? "anywhere" : "at home or in the yard") + " this month · " + d + " done";
     }
-    function deal() {
-      var list = pool(true).filter(function (c) { return keyOf(c) !== cur; });
-      if (!list.length) { dealt.innerHTML = '<p class="dsub">You have played every challenge here this month. Pick another place.</p>'; count(); return; }
-      var c = list[Math.floor(Math.random() * list.length)];
-      cur = keyOf(c); store("fc-deal", cur);
-      dealt.innerHTML = dealtHTML(c[0], c[1], c[2]);
+    function show() {
+      dealt.innerHTML = dealtHTML(cur.g, cur.t, cur.p, cur.remix);
+      store("fc-deal", keyOf(cur));
+      twistBtn.textContent = cur.t ? "Different twist" : "Add a twist";
       count();
     }
-    function pressWhere() {
-      Array.prototype.forEach.call(box.querySelectorAll("[data-where]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-where") === where ? "true" : "false"); });
+    function deal() {
+      var list = fresh().filter(function (g) { return !cur || g !== cur.g; });
+      if (list.length) cur = { g: list[Math.floor(Math.random() * list.length)], t: null, p: null, remix: false };
+      else {
+        var r = remixes().filter(function (c) { return !cur || keyOf(c) !== keyOf(cur); });
+        if (!r.length) { dealt.innerHTML = '<p class="dsub">Nothing left to deal here this month. Try Anywhere instead.</p>'; count(); return; }
+        cur = r[Math.floor(Math.random() * r.length)];
+      }
+      show();
     }
-    box.querySelector(".wherebar").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-where]");
-      if (!b || b.getAttribute("data-where") === where) return;
-      where = b.getAttribute("data-where"); store("fc-where", where); pressWhere(); deal();
-    });
     function next() {
       deal();
-      var top = box.getBoundingClientRect().top;
-      if (top < 0) box.scrollIntoView({ block: "start" });
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
     }
+    document.getElementById("dealhome").addEventListener("click", function () { mode = "home"; store("fc-mode", mode); next(); });
+    document.getElementById("dealany").addEventListener("click", function () { mode = "any"; store("fc-mode", mode); next(); });
     document.getElementById("dealdone").addEventListener("click", function () {
-      if (cur) { done[cur] = 1; store("fc-done", JSON.stringify(Object.keys(done))); }
+      if (cur) { done[cur.remix ? keyOf(cur) : cur.g.id] = 1; store("fc-done", JSON.stringify(Object.keys(done))); }
       next();
     });
-    document.getElementById("dealskip").addEventListener("click", next);
-    pressWhere();
-    var c = byKey(cur), m = new Date().getMonth() + 1;
-    if (c && !done[cur] && (where === "any" || c[2].w === where) && placeOK(c[0], c[2], m) && fits(c[0], c[1], c[2])) { dealt.innerHTML = dealtHTML(c[0], c[1], c[2]); count(); }
-    else deal();
+    twistBtn.addEventListener("click", function () {
+      if (!cur) return;
+      var indoorOK = cur.p ? !!cur.p.in : (cur.g.inOnly || !cur.g.at || cur.g.at.indexOf("home") >= 0);
+      var opts = TWISTS.filter(function (t) {
+        if (t.id === "straight-up" || t === cur.t) return false;
+        if (cur.p) return fits(cur.g, t, cur.p);
+        return twistOK(cur.g, t) && (!t.inOnly || indoorOK);
+      });
+      if (!opts.length) return;
+      cur.t = opts[Math.floor(Math.random() * opts.length)];
+      show();
+    });
+    cur = fromKey(store("fc-deal"));
+    if (cur && inMode(cur.g) && !done[cur.remix ? keyOf(cur) : cur.g.id]) show();
+    else { cur = null; deal(); }
   })();
 
   /* ---------- search every card ---------- */
