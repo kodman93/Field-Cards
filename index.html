@@ -696,6 +696,7 @@ footer a { color: inherit; }
     parade: ["Saving the curb spot", "Flags and face paint", "The first float", "Bands and horses", "Candy flying", "Kids running for candy", "Grandparents watching", "The crowd from behind", "Sticky hands after"],
     gather: ["Hugs at the door", "Food on the counter", "Around the table", "Grandparents with each grandkid", "Cousins together", "The generations photo", "Kids playing outside", "The big group photo", "Hands holding the baby", "Waves goodbye in the driveway"],
     shop: ["Bundled up heading out", "The list", "Kids spotting the toy aisle", "Faces at the window displays", "Bags getting heavier", "The hot cocoa break", "The Santa line and the reaction", "Downtown lights at blue hour", "Tired kids in the truck", "Wrapping at the kitchen table"],
+    ski: ["Loading skis in the truck", "Boots and helmets in the lodge", "Passes clipped on jackets", "The first ride up the magic carpet", "Her first push-off on the bunny hill", "The first wobbly turn", "Her first run to the bottom, and the high-five", "Kids coming at you, snow spraying", "Goggles up, red cheeks", "Hot cocoa in the lodge", "The last run as the lifts close", "Tired kids asleep on the drive home"],
     skytrip: ["Sunset over the lava fields", "Blue hour at camp", "The first stars", "The Milky Way over a landmark", "The family looking up, headlamps off", "Star trails over the tent", "Dawn frost"],
     session: ["Everyone together, the safe shot first", "Each kid alone", "Each parent with each kid", "Just the two of you", "Walking away holding hands", "Hands and details", "Outtakes and laughs between shots"],
     drill: ["One subject from five distances and heights", "The horizon on the top third, then the bottom third", "A fence, road or trail leading to someone", "Someone framed in a doorway or window", "A portrait through grass, leaves or lights", "A landscape with near, middle and far", "One small subject in a big empty space", "Hands or a detail filling the frame", "Good light first, then someone walking into it", "A reflection in a puddle, window or lake", "Your best shot again, the other way: vertical or horizontal", "Break a rule on purpose"],
@@ -938,6 +939,23 @@ footer a { color: inherit; }
       t: "Dial 1. Ask first, since many Santa sets don't allow your own camera. The line and the reaction often beat the posed photo." },
     { n: "Wrapping at home", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
       t: "Dial 1. Hands, tape, paper everywhere, and whoever ends up in the box." }
+  ];
+
+  var SKI_SETUPS = [
+    { n: "Kids skiing down toward you", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2 and exposure comp +1. Sit off to the side of the run-out and burst as they come at you. In full sun, spin the shutter to 1/2000–1/4000 or close to f/8." },
+    { n: "Her first run on the bunny hill", ma: true, slot: "2", ap: "f/4", iso: "100–6400", ss: "1/1000", af: "AF-C · Cont Hi",
+      t: "Dial 2. Get the push-off, the first wobbly turn and the stop at the bottom. Agree with her beforehand whether falls are fair game." },
+    { n: "Snow spray on a turn or stop", ma: true, ap: "f/5.6", iso: "100–1600", ss: "1/2000", af: "AF-C · Cont Hi",
+      t: "Get low near where they stop. Sun behind the spray makes it glow. 1/2000 freezes every grain." },
+    { n: "Magic carpet and lift line", ma: true, ap: "f/4", iso: "100–3200", ss: "1/500", af: "AF-C · Single",
+      t: "From the bottom, shoot them riding up with the slope behind. Wait for the wave." },
+    { n: "Goggles up at the bottom", ap: "f/2.8", iso: "100–800", ss: "1/500+", af: "AF-S · Flex Spot",
+      t: "Faces hide behind goggles, so catch the moment they push them up. Red cheeks and grins. Exposure comp +1." },
+    { n: "Gearing up in the lodge", ma: true, slot: "1", ap: "f/2.8", iso: "100–3200", ss: "1/250", af: "AF-C · Wide + Face",
+      t: "Dial 1. Boots buckling, helmets on, mittens. Sit them by a window for the best light." },
+    { n: "Family at the bottom of the run", ap: "f/8", iso: "100–400", ss: "1/250+", af: "AF-S · 10 s timer",
+      t: "Exposure comp +1. Put the mountain behind everyone. A fence post or the snow bank works as a tripod with Self-timer (Cont.)." }
   ];
 
   var SKY_SETUPS = [
@@ -1581,6 +1599,7 @@ footer a { color: inherit; }
     parade: ["Get there early for a curb spot on the sunny side.", "Shoot the crowd too. Faces watching are half the story.", "Candy throws happen fast. Use dial 2.", "Stay back from the floats and horses."],
     gather: ["Turn the dial to 1 when you walk in and leave it there indoors.", "Get the generations photo early, before anyone leaves.", "Put the camera down for stretches. People relax when it isn't always up, and the next shots get better.", "Hand the camera to a cousin for one with you in it."],
     shop: ["Stores are dim and the light is mixed. Dial 1 handles it: f/2.8, 1/250 and Auto ISO.", "Keep the camera on a strap with the cap off. Crowds and moments move fast.", "Ask before photographing store staff or Santa up close.", "Downtown lights look best right after sunset, not in full dark.", "Keep the gifts out of frame when the kids are in it, so the photos don't spoil the surprise."],
+    ski: ["Sit at the bottom, off to the side of the run-out and out of the lift lanes, so skiers stopping can't slide into you.", "Dial 2 is set for this: f/4, 1/1000, AF-C, burst. Everyone comes straight toward you, which AF-C handles well.", "Snow fools the meter. Exposure comp +1 to +1.7 so it stays white.", "Full sun on snow is too bright for f/4 at 1/1000, even at ISO 100. Spin the shutter to 1/2000–1/4000 or close to f/8. The polarizer also helps here, and it deepens the blue sky.", "Cold drains batteries fast. Keep two spares in an inside pocket.", "Zip the camera in a bag before going into the lodge and let it warm up so it doesn't fog."],
     sky: ["Craters of the Moon, about two hours west, is a certified dark sky park.", "Plan around the new moon. The Milky Way's bright core shows best from late spring through summer.", "Focus on a bright star with Focus Magnifier, then tape the focus ring so it can't move.", "Batteries drain fast on cold nights. Keep spares warm."],
     family: ["Give prompts instead of poses: walk toward me, squeeze in tight, whisper something, look at the youngest.", "Take the safe shot of everyone looking at the camera first, then loosen up.", "Open shade or golden hour. Avoid midday sun on faces.", "Use the 10 s timer and Self-timer (Cont.) on a tripod so you're in it too."],
     drill: ["Pick one drill per outing and stick with it. Repeating it is what makes it automatic.", "20-frame challenge: stop at 20 shots and make each one count.", "Turn on the grid: gear menu, Grid Line, Rule of 3rds Grid.", "Before you press the shutter, sweep the edges for poles, bright spots and cut-off hands or feet.", "Messy background? Take one step left or right, or get lower, before you shoot.", "Shoot your keepers both ways. Verticals suit cards and 8.5×11 prints.", "In Lightroom, crop (R) and press O to cycle the thirds overlays. For your best three, ask what you'd change if you reshot."],
@@ -1738,6 +1757,10 @@ footer a { color: inherit; }
     h += tips("Out shopping", "shop");
     SHOP_SETUPS.forEach(function (s) { h += setupCard(s); });
     h += shots("Christmas shopping", "shop");
+    h += sec("Ski day", "g-ski");
+    h += tips("At the bottom of the hill", "ski");
+    SKI_SETUPS.forEach(function (s) { h += setupCard(s); });
+    h += shots("Ski day", "ski");
     h += sec("Hunting season", "g-hunt");
     h += tips("In the field", "hunt");
     HUNT_SETUPS.forEach(function (s) { h += setupCard(s); });
@@ -2013,7 +2036,7 @@ footer a { color: inherit; }
   var SHORT = {
     "Dark and night": "Night", "Indoors and holidays": "Indoors", "Outdoors and seasons": "Outdoors",
     "Night and low light": "Night", "Your printers": "Printers", "How much is sharp with your 50 mm": "Sharp zone",
-    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Challenge library": "Library", "Camera school": "School", "Your progress": "Progress", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Christmas shopping": "Shopping", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
+    "By what you want sharp": "What's sharp", "Landscape focus distance": "Landscape focus", "Your dial slots": "Dial slots", "Your lenses": "Lenses", "Focus and depth": "Depth", "Camera handling": "Handling", "Lightroom review": "Review", "Challenge library": "Library", "Camera school": "School", "Your progress": "Progress", "Camera settings": "Camera", "Christmas tree trip": "Christmas tree", "Christmas shopping": "Shopping", "Ski day": "Skiing", "Hunting season": "Hunting", "Yellowstone and Tetons": "Yellowstone", "Fishing trip": "Fishing", "Sand dunes": "Dunes", "Backyard summer": "Backyard", "Winter at home": "Winter", "Fall outings": "Fall", "Camping weekends": "Camping", "Lake and river days": "Lake", "Farm country": "Farm", "Family get-togethers": "Get-togethers", "Storms and weather": "Weather", "Shed hunting": "Sheds", "Light today": "Light", "Dark sky trip": "Stars", "Family portraits": "Family"
   };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
